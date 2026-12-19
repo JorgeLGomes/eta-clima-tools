@@ -1,5 +1,10 @@
 # Changelog
 
+## Em desenvolvimento
+
+- Tag `stable`, movida pelo workflow `stable.yml` para a versão de cada release publicada;
+  o README instala por `@stable`.
+
 ## 0.1.0 (2026-12-19)
 
 Primeira versão.
