@@ -1,6 +1,8 @@
 # Changelog
 
-## 0.1.0.dev0 (em desenvolvimento)
+## 0.1.0 (2026-12-19)
+
+Primeira versão.
 
 - Estrutura do pacote e comando `eta-clima` (catalogo, variaveis, info, recorte, baixar, cache).
 - Descoberta dos arquivos pelo catálogo STAC `EtaCCDay_CMIP5-1`, com cache de um dia.
