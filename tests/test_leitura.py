@@ -1,0 +1,109 @@
+"""Os dois modos de leitura contra um servidor local com Range."""
+import json
+import os
+
+import netCDF4
+import numpy as np
+import pytest
+
+from eta_clima_tools import catalogo, leitura, local, recorte
+from eta_clima_tools.leitura import Area
+from conftest import LAT, LON, valor
+
+
+@pytest.fixture
+def itens(servidor):
+    with open(servidor["raiz"] / "stac" / "collections" / "Teste" / "items") as fh:
+        return [catalogo.item_de_feature(f) for f in json.load(fh)["features"]]
+
+
+def _le(path, var="pr"):
+    with netCDF4.Dataset(path) as nc:
+        t = netCDF4.num2date(nc["time"][:], nc["time"].units, nc["time"].calendar)
+        return nc[var][:].filled(np.nan), nc["lat"][:], nc["lon"][:], t, nc["time"].calendar
+
+
+def test_meta_360_day(servidor):
+    p = servidor["arquivos"][("RCP4.5", 2006, 2008)]
+    url = f"{servidor['base']}/data/pr/{p.name}"
+    meta = leitura.carregar_meta(url, "pr")
+    assert meta.chunks == (1, 20, 24) and meta.shape[0] == 3 * 360
+    assert leitura.calendario(meta) == "360_day"
+    sel, _ = leitura.selecao(meta, Area.ponto(-40.0, -20.0))
+    assert leitura.fracao_blocos(meta, sel) == 1.0
+    assert leitura.escolhe_modo(meta, sel) == "local"
+    sel, _ = leitura.selecao(meta, Area.caixa(-50, -25, -40, -15), "2007-02-30", "2007-02-30")
+    assert leitura.escolhe_modo(meta, sel) == "remoto"
+
+
+@pytest.mark.parametrize("modo", ["remoto", "local"])
+def test_recorte_ponto_junta_historico_e_rcp(servidor, itens, tmp_path, modo):
+    out = recorte.recortar("pr", "SEB-05", "HadGEM2-ES", "rcp45", "2005-12-01", "2006-01-30",
+                           Area.ponto(LON[5], LAT[7]), saida=str(tmp_path / "o"), modo=modo,
+                           itens=itens, pasta_local=str(tmp_path / "copias"), quiet=True)
+    v, lat, lon, t, cal = _le(out[0])
+    assert cal == "360_day" and v.shape == (60, 1, 1)
+    assert (t[0].year, t[0].month, t[0].day) == (2005, 12, 1)
+    assert (t[-1].year, t[-1].month, t[-1].day) == (2006, 1, 30)
+    # dez/2005 = últimos 30 dias do histórico (1080 dias); jan/2006 = primeiros 30 do RCP
+    esperado = np.concatenate([valor(np.arange(1050, 1080), 7, 5), valor(np.arange(30), 7, 5)])
+    np.testing.assert_allclose(v[:, 0, 0], esperado, rtol=1e-6)
+    assert (len(local.listar(str(tmp_path / "copias"))) == 2) == (modo == "local")
+
+
+def test_recorte_area_remoto_e_local_iguais(servidor, itens, tmp_path):
+    kw = dict(area=Area.caixa(-50, -24, -44, -18), itens=itens, quiet=True,
+              pasta_local=str(tmp_path / "copias"))
+    a = recorte.recortar("pr", "SEB-05", "HadGEM2-ES", "rcp45", "2007-02-25", "2007-03-05",
+                         saida=str(tmp_path / "a.nc"), modo="remoto", **kw)[0]
+    b = recorte.recortar("pr", "SEB-05", "HadGEM2-ES", "rcp45", "2007-02-25", "2007-03-05",
+                         saida=str(tmp_path / "b.nc"), modo="local", **kw)[0]
+    va, la, lo, ta, _ = _le(a)
+    vb, *_ = _le(b)
+    assert va.shape[0] == 11  # 25..30 de fevereiro + 1..5 de março
+    np.testing.assert_array_equal(va, vb)
+    j0 = int(np.nonzero(LAT >= -24)[0][0])
+    i0 = int(np.nonzero(LON >= -50)[0][0])
+    assert va[0, 0, 0] == valor(360 + 30 + 24, j0, i0)
+
+
+def test_download_retoma(servidor, tmp_path):
+    p = servidor["arquivos"][("Historical", 2003, 2005)]
+    url = f"{servidor['base']}/data/pr/{p.name}"
+    pasta = str(tmp_path / "copias")
+    parte = 2**16
+    destino = local.caminho_local(url, pasta)
+    os.makedirs(os.path.dirname(destino))
+    total = p.stat().st_size
+    original = p.read_bytes()
+    # simula um download interrompido: metade das partes gravadas, o resto lixo
+    n = -(-total // parte)
+    feitas = list(range(0, n, 2))
+    buf = bytearray(b"\xff" * total)
+    for i in feitas:
+        buf[i * parte:(i + 1) * parte] = original[i * parte:(i + 1) * parte]
+    with open(destino + ".part", "wb") as fh:
+        fh.write(buf)
+    nst_info = local.nst.filesystem().info(url)
+    with open(destino + ".estado.json", "w") as fh:
+        json.dump({"url": url, "validador": str(nst_info["ETag"]), "tamanho": total,
+                   "parte": parte, "feitas": feitas}, fh)
+    import hashlib
+    out = local.baixar(url, sha256=hashlib.sha256(original).hexdigest(), pasta=pasta,
+                       parte=parte, quiet=True)
+    assert open(out, "rb").read() == original
+    assert not os.path.exists(destino + ".estado.json")
+
+
+def test_download_sha_errado(servidor, tmp_path):
+    p = servidor["arquivos"][("Historical", 2003, 2005)]
+    url = f"{servidor['base']}/data/pr/{p.name}"
+    with pytest.raises(local.DownloadError, match="SHA-256"):
+        local.baixar(url, sha256="0" * 64, pasta=str(tmp_path), quiet=True)
+    assert not local.tem_copia(url, str(tmp_path))
+
+
+def test_catalogo_por_http(servidor):
+    its = catalogo.itens(servidor["stac"], "Teste", ttl=0)
+    assert [(i.cenario, i.inicio) for i in its] == [("historical", 2003), ("rcp45", 2006)]
+    assert its[0].ativos["pr"].sha256

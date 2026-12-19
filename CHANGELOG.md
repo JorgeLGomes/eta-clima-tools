@@ -1,0 +1,10 @@
+# Changelog
+
+## 0.1.0.dev0 (em desenvolvimento)
+
+- Estrutura do pacote e comando `eta-clima` (catalogo, variaveis, info, recorte, baixar, cache).
+- Descoberta dos arquivos pelo catálogo STAC `EtaCCDay_CMIP5-1`, com cache de um dia.
+- Junção automática do histórico com o RCP quando o período começa antes de 2006.
+- Calendários não padrão (`360_day`) com cftime no recorte.
+- Modo remoto (blocos por HTTP Range, núcleo do netcdf-subset-tools) e modo local
+  (download paralelo com retomada e verificação de SHA-256), com escolha automática.

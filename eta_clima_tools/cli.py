@@ -1,0 +1,172 @@
+"""Linha de comando: eta-clima.
+
+    eta-clima catalogo [--dominio SAM-20] [--gcm BESM] [--cenario rcp45]
+    eta-clima variaveis --dominio SAM-20 --gcm BESM --cenario rcp45
+    eta-clima info --var pr --dominio SEB-05 --gcm HadGEM2-ES --cenario rcp45 --periodo 2071
+    eta-clima recorte --var pr --dominio SAM-20 --gcm BESM --cenario rcp45 \\
+        --inicio 2071 --fim 2080 --ponto -46.6 -23.5 -o saida/
+    eta-clima baixar --var pr --dominio SAM-20 --gcm BESM --cenario rcp45 --inicio 2071 --fim 2099
+    eta-clima cache [--limpar]
+"""
+from __future__ import annotations
+
+import argparse
+import sys
+
+from netcdf_subset_tools import subset as nst
+
+from . import __version__, catalogo, leitura, local, recorte, tempo
+from .leitura import Area
+
+ERROS = (catalogo.CatalogoError, leitura.LeituraError, local.DownloadError, tempo.TempoError,
+         nst.SubsetError, nst.ConvertError)
+
+
+def _comuns(p, periodo=True):
+    p.add_argument("--dominio", "-d", required=True, help="SAM-20 ou SEB-05")
+    p.add_argument("--gcm", "-g", required=True, help="BESM, CanESM2, MIROC5 ou HadGEM2-ES")
+    p.add_argument("--cenario", "-c", required=True, help="historical, rcp45 ou rcp85")
+    if periodo:
+        p.add_argument("--var", "-v", required=True, help="variável (pr, tas, tasmax...)")
+        p.add_argument("--inicio", "-i", required=True, help="AAAA, AAAA-MM ou AAAA-MM-DD")
+        p.add_argument("--fim", "-f", required=True, help="AAAA, AAAA-MM ou AAAA-MM-DD (inclusive)")
+
+
+def parser() -> argparse.ArgumentParser:
+    ap = argparse.ArgumentParser(prog="eta-clima", description=(
+        "Extração das projeções do modelo Eta (CMIP5) do data.inpe.br, com leitura remota "
+        "por blocos ou por cópia local do arquivo."))
+    ap.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+
+    p = sub.add_parser("catalogo", help="lista domínios, GCMs, cenários e períodos do catálogo STAC")
+    p.add_argument("--dominio", "-d")
+    p.add_argument("--gcm", "-g")
+    p.add_argument("--cenario", "-c")
+
+    p = sub.add_parser("variaveis", help="variáveis disponíveis numa combinação")
+    _comuns(p, periodo=False)
+
+    p = sub.add_parser("info", help="layout dos blocos, calendário e custo de leitura de um arquivo")
+    _comuns(p, periodo=False)
+    p.add_argument("--var", "-v", required=True)
+    p.add_argument("--periodo", "-p", required=True, help="um ano dentro do período do arquivo")
+
+    p = sub.add_parser("recorte", help="recorta por área e período")
+    _comuns(p)
+    g = p.add_mutually_exclusive_group()
+    g.add_argument("--bbox", nargs=4, type=float, metavar=("LON_MIN", "LAT_MIN", "LON_MAX", "LAT_MAX"))
+    g.add_argument("--ponto", nargs=2, type=float, metavar=("LON", "LAT"))
+    p.add_argument("--modo", "-m", choices=("auto", "remoto", "local"), default="auto",
+                   help="auto (padrão): local quando a leitura tocaria muitos blocos do arquivo")
+    p.add_argument("--formatos", "-F", nargs="+", default=["nc"], metavar="FMT",
+                   help=f"formatos de saída: {', '.join(nst.FORMATS)}")
+    p.add_argument("-o", "--saida", default=".", help="pasta de saída ou nome .nc")
+    p.add_argument("--conexoes", "-j", type=int, help="conexões simultâneas")
+    p.add_argument("-q", "--quiet", action="store_true")
+
+    p = sub.add_parser("baixar", help="baixa os arquivos inteiros para a cópia local")
+    _comuns(p)
+    p.add_argument("--conexoes", "-j", type=int, help=f"conexões simultâneas (padrão {local.CONEXOES})")
+    p.add_argument("-q", "--quiet", action="store_true")
+
+    p = sub.add_parser("cache", help="cópias locais e cache de metadados")
+    p.add_argument("--limpar", action="store_true", help="apaga as cópias locais")
+    p.add_argument("--limpar-metadados", action="store_true", help="apaga o cache de catálogo e índices")
+    return ap
+
+
+def _area(a) -> Area | None:
+    if getattr(a, "ponto", None):
+        return Area.ponto(*a.ponto)
+    if getattr(a, "bbox", None):
+        return Area.caixa(*a.bbox)
+    return None
+
+
+def cmd_catalogo(a):
+    combos = catalogo.combinacoes(catalogo.filtrar(catalogo.itens(), a.dominio, a.gcm, a.cenario))
+    if not combos:
+        print("nenhum item com esses filtros")
+        return 1
+    print(f"{'domínio':8} {'GCM':11} {'cenário':10} períodos")
+    for (d, g, c), its in sorted(combos.items()):
+        print(f"{d:8} {g:11} {c:10} " + ", ".join(f"{i.inicio}-{i.fim}" for i in its))
+    return 0
+
+
+def cmd_variaveis(a):
+    its = catalogo.filtrar(catalogo.itens(), a.dominio, a.gcm, a.cenario)
+    if not its:
+        raise catalogo.CatalogoError("nenhum item com esses filtros")
+    vars_ = sorted(set.intersection(*(set(i.ativos) for i in its)))
+    print(" ".join(vars_))
+    return 0
+
+
+def cmd_info(a):
+    ano = int(a.periodo[:4])
+    ativo = catalogo.arquivos(catalogo.itens(), a.var, a.dominio, a.gcm, a.cenario, ano, ano)[0]
+    meta = leitura.carregar_meta(ativo.href, a.var)
+    t = meta.times
+    print(f"arquivo:     {ativo.nome}")
+    print(f"tamanho:     {(ativo.tamanho or 0) / 1e9:.2f} GB")
+    print(f"dimensões:   {dict(zip(meta.dims, meta.shape))}")
+    print(f"blocos:      {meta.chunks}  ({meta.n_chunks} blocos, filtros {', '.join(meta.filters)})")
+    print(f"calendário:  {leitura.calendario(meta)}  ({t[0]} a {t[-1]})")
+    print(f"unidades:    {meta.attrs.get('units', '')}")
+    sel, _ = leitura.selecao(meta, Area.ponto(*_centro(meta)))
+    mb = leitura.bytes_estimados(meta, sel, ativo.tamanho) / 1e6
+    print(f"série inteira num ponto, modo remoto: ~{mb:,.0f} MB "
+          f"({leitura.fracao_blocos(meta, sel):.0%} dos blocos); "
+          f"modo auto usaria: {leitura.escolhe_modo(meta, sel)}")
+    return 0
+
+
+def _centro(meta):
+    lon = meta.coords[meta.axes["X"]]
+    lat = meta.coords[meta.axes["Y"]]
+    return float(lon[len(lon) // 2]), float(lat[len(lat) // 2])
+
+
+def cmd_recorte(a):
+    out = recorte.recortar(a.var, a.dominio, a.gcm, a.cenario, a.inicio, a.fim, _area(a),
+                           saida=a.saida, modo=a.modo, formatos=a.formatos,
+                           conexoes=a.conexoes, quiet=a.quiet)
+    for f in out:
+        print(f)
+    return 0
+
+
+def cmd_baixar(a):
+    ativos = catalogo.arquivos(catalogo.itens(), a.var, a.dominio, a.gcm, a.cenario,
+                               int(a.inicio[:4]), int(a.fim[:4]))
+    for at in ativos:
+        print(local.baixar(at.href, tamanho=at.tamanho, sha256=at.sha256,
+                           conexoes=a.conexoes, quiet=a.quiet))
+    return 0
+
+
+def cmd_cache(a):
+    if a.limpar:
+        print(f"{local.limpar()} arquivo(s) apagado(s) de {local.DADOS_DIR}")
+    if a.limpar_metadados:
+        print(f"{nst.clear_cache()} entrada(s) apagada(s) de {nst.CACHE_DIR}")
+    if not (a.limpar or a.limpar_metadados):
+        lst = local.listar()
+        for p, n in lst:
+            print(f"{n / 1e9:8.2f} GB  {p}")
+        print(f"{len(lst)} arquivo(s) em {local.DADOS_DIR}")
+    return 0
+
+
+def main(argv=None) -> int:
+    a = parser().parse_args(argv)
+    try:
+        return globals()[f"cmd_{a.cmd}"](a)
+    except ERROS as e:
+        print(f"erro: {e}", file=sys.stderr)
+        return 2
+    except KeyboardInterrupt:
+        print("\ninterrompido (o download continua de onde parou na próxima vez)", file=sys.stderr)
+        return 130
