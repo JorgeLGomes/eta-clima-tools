@@ -1,6 +1,6 @@
 # eta-clima-tools
 
-Extração, conversão e serviços climáticos para as projeções do modelo Eta (CMIP5)
+Extração, conversão e serviços climáticos para as projeções do modelo Eta
 publicadas no [data.inpe.br](https://data.inpe.br/dados/modelo-eta/).
 
 A descoberta dos arquivos é feita pelo catálogo STAC (coleção `EtaCCDay_CMIP5-1`):
