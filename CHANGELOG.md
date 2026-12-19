@@ -1,6 +1,6 @@
 # Changelog
 
-## Em desenvolvimento
+## 0.1.1 (2026-12-19)
 
 - Espaço em disco: antes de baixar uma cópia, o espaço livre é conferido. Sem espaço, o modo
   `auto` passa para o remoto e avisa, e o modo `local` para com uma mensagem clara (também
