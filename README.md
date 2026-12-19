@@ -12,9 +12,9 @@ A leitura remota por blocos HDF5, o cache e as conversões vêm do
 [netcdf-subset-tools](https://github.com/JorgeLGomes/netcdf-subset-tools), usado
 como biblioteca base.
 
-> Estado: versão inicial (0.1.0.dev0). O recorte e os dois modos de leitura já
-> funcionam. Os serviços climáticos (climatologias, anomalias, conjunto de GCMs e
-> índices ETCCDI) e a API HTTP vêm nas próximas etapas.
+> Estado: versão inicial (0.1.0.dev0). O recorte, os dois modos de leitura, as
+> agregações, as climatologias e as anomalias já funcionam. O conjunto de GCMs, os
+> índices ETCCDI e a API HTTP vêm nas próximas etapas.
 
 ## Dois modos de leitura
 
@@ -57,12 +57,33 @@ eta-clima recorte -v pr -d SEB-05 -g HadGEM2-ES -c rcp45 \
 # série de 1991 a 2050 num ponto: junta o histórico com o RCP4.5 sozinho
 eta-clima recorte -v tas -d SAM-20 -g BESM -c rcp45 -i 1991 -f 2050 --ponto -46.6 -23.5 -o saida/
 
+# climatologia sazonal de 2071-2099 e anomalia percentual em relação a 1981-2005
+# (a referência sai do histórico do mesmo GCM)
+eta-clima clima -v pr -d SAM-20 -g BESM -c rcp45 -p 2071-2099 -r 1981-2005 \
+    --freq sazonal --anomalia percentual --bbox -50 -25 -40 -15 -F nc png -o saida/
+
 # baixar antes (por exemplo, à noite) e recortar depois sem rede
 eta-clima baixar -v pr -d SAM-20 -g MIROC5 -c rcp85 -i 2071 -f 2099
 eta-clima cache
 ```
 
-Como biblioteca:
+## Serviços climáticos
+
+`eta-clima clima` recorta a série diária (no modo auto, um período de 30 anos vai pela
+cópia local), agrega e calcula a climatologia e, com `--referencia`, a anomalia.
+
+- `--freq`: `mensal` (12 campos), `sazonal` (DJF, MAM, JJA, SON) ou `anual`.
+- `--estat`: soma para `pr`, `prsn`, `evspsbl` e `mrros` (totais em mm), média para o resto;
+  `max` e `min` também valem.
+- Períodos incompletos são descartados (ex.: o DJF que começaria em dezembro do ano
+  anterior ao período).
+- `--anomalia absoluta` (futuro − referência) ou `percentual` (variação em %).
+- O NetCDF sai com `cell_methods` e `climatology_bounds` (CF), no calendário do arquivo.
+
+As funções estão em `eta_clima_tools.clima` (`agregar`, `climatologia`, `anomalia`)
+e trabalham com qualquer DataArray diário do xarray.
+
+## Como biblioteca
 
 ```python
 from eta_clima_tools import recortar, Area
@@ -86,8 +107,10 @@ arquivos = recortar("pr", "SAM-20", "BESM", "rcp45", "2071", "2080",
 ## Limitações conhecidas
 
 - Nas conversões para outros formatos (csv, tif, png...), os arquivos com calendário
-  `360_day` ainda saem sem rótulo de data, porque a biblioteca base usa pandas para o
-  tempo. O NetCDF sai correto. A correção está prevista para a próxima etapa.
+  `360_day` saem sem rótulo de data com o netcdf-subset-tools v1.17. A correção está
+  no PR 1 do netcdf-subset-tools e chega aqui quando a v1.18 for lançada.
+- Nos mapas de climatologia, o título mostra a data inicial do período (ex.:
+  01/03/2071 para MAM) em vez do nome da estação.
 - As unidades vêm como no arquivo original (`mm/dia`, `grau Celsius`).
 
 ## Testes
