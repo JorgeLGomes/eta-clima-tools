@@ -39,8 +39,11 @@ no fim.
 ## Instalação
 
 ```bash
-pip install "eta-clima-tools[all] @ git+https://github.com/JorgeLGomes/eta-clima-tools@v0.1.0"
+pip install "eta-clima-tools[all] @ git+https://github.com/JorgeLGomes/eta-clima-tools@stable"
 ```
+
+A tag `stable` aponta sempre para a última versão publicada. Para fixar uma versão,
+troque `@stable` pela tag dela, por exemplo `@v0.1.0`.
 
 O extra `[gis]` traz o rasterio (tif, cog, xml, wms) e o `[mapas]`, o matplotlib (png).
 
@@ -132,7 +135,7 @@ anomalias, `_concordancia`.
 ## API HTTP
 
 ```bash
-pip install "eta-clima-tools[api] @ git+https://github.com/JorgeLGomes/eta-clima-tools@v0.1.0"
+pip install "eta-clima-tools[api] @ git+https://github.com/JorgeLGomes/eta-clima-tools@stable"
 uvicorn eta_clima_tools.api:app --host 0.0.0.0 --port 8000
 # ou: docker build -t eta-clima-api . && docker run -p 8000:8000 -v $PWD/dados:/dados eta-clima-api
 ```
