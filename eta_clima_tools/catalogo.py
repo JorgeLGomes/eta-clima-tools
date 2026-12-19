@@ -1,7 +1,7 @@
 """Descoberta dos arquivos pelo catálogo STAC do data.inpe.br.
 
-A coleção EtaCCDay_CMIP5-1 tem um item por combinação de domínio, GCM, cenário e
-período (ex.: SAM-20 × BESM × rcp45 × 2071-2099). Cada item traz um ativo (arquivo
+A coleção EtaCCDay_CMIP5-1 tem um item por simulação do modelo Eta: domínio, modelo
+forçante (o GCM que dá as condições de contorno), cenário e período (ex.: SAM-20 × BESM × rcp45 × 2071-2099). Cada item traz um ativo (arquivo
 NetCDF) por variável. Não há listagem de diretório no servidor: a descoberta é só
 pelo STAC. A lista de itens fica em cache local por um dia.
 """
@@ -44,12 +44,16 @@ class Ativo:
 class Item:
     id: str
     dominio: str      # SAM-20, SEB-05
-    gcm: str          # BESM, CanESM2, MIROC5, HadGEM2-ES
+    gcm: str          # modelo forçante: BESM, CanESM2, MIROC5, HadGEM2-ES
     cenario: str      # historical, rcp45, rcp85
     inicio: int       # ano
     fim: int          # ano
     bbox: tuple
     ativos: dict = field(default_factory=dict)  # variável -> Ativo
+
+    @property
+    def simulacao(self) -> str:
+        return simulacao(self.gcm)
 
     @property
     def chave(self) -> tuple:
@@ -69,8 +73,18 @@ def normaliza_dominio(d: str) -> str:
     return d.upper().replace("_", "-")
 
 
+def simulacao(gcm: str) -> str:
+    """Nome da simulação do Eta com esse modelo forçante: Eta-BESM, Eta-HadGEM2-ES..."""
+    return f"Eta-{forcante(gcm)}"
+
+
+def forcante(nome: str) -> str:
+    """Modelo forçante a partir de 'BESM' ou 'Eta-BESM'."""
+    return re.sub(r"^eta[-_]", "", str(nome), flags=re.I)
+
+
 def _norm_gcm(g: str) -> str:
-    return g.lower().replace("_", "-")
+    return forcante(g).lower().replace("_", "-")
 
 
 def parse_id(item_id: str) -> tuple[str, str, str, int, int]:
@@ -165,7 +179,7 @@ def arquivos(lista: list[Item], variavel: str, dominio: str, gcm: str, cenario: 
              ano_ini: int, ano_fim: int) -> list[Ativo]:
     """Arquivos da variável que cobrem os anos pedidos, em ordem de tempo.
 
-    Num cenário RCP, anos anteriores a 2006 vêm do histórico do mesmo GCM, então um
+    Num cenário RCP, anos anteriores a 2006 vêm do histórico da mesma simulação Eta, então um
     período como 1981-2040 junta o histórico com o RCP sem o usuário precisar pedir."""
     if ano_ini > ano_fim:
         raise CatalogoError(f"período invertido: {ano_ini} a {ano_fim}")
@@ -174,8 +188,9 @@ def arquivos(lista: list[Item], variavel: str, dominio: str, gcm: str, cenario: 
     if cen != "historical":
         cands += filtrar(lista, dominio, gcm, "historical")
     if not cands:
-        disp = sorted({f"{i.dominio}/{i.gcm}/{i.cenario}" for i in lista})
-        raise CatalogoError(f"nenhum item para {dominio}/{gcm}/{cen}. Disponíveis: {', '.join(disp)}")
+        disp = sorted({f"{i.dominio}/{i.simulacao}/{i.cenario}" for i in lista})
+        raise CatalogoError(f"nenhuma simulação {dominio}/{simulacao(gcm)}/{cen}. "
+                            f"Disponíveis: {', '.join(disp)}")
     cands = sorted((i for i in cands if i.fim >= ano_ini and i.inicio <= ano_fim),
                    key=lambda i: i.inicio)
     out, ano = [], ano_ini
@@ -193,4 +208,4 @@ def arquivos(lista: list[Item], variavel: str, dominio: str, gcm: str, cenario: 
             return out
     cobertos = ", ".join(f"{i.inicio}-{i.fim}" for i in cands) or "nenhum"
     raise CatalogoError(f"os anos {ano}-{ano_fim} não estão no catálogo para "
-                        f"{dominio}/{gcm}/{cen} (períodos disponíveis: {cobertos})")
+                        f"{dominio}/{simulacao(gcm)}/{cen} (períodos disponíveis: {cobertos})")

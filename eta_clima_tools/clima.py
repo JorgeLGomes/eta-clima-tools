@@ -166,19 +166,74 @@ def anomalia(futuro: xr.DataArray, referencia: xr.DataArray, tipo: str = "absolu
     return out
 
 
-def gravar(da: xr.DataArray, caminho: str, global_attrs: dict | None = None) -> str:
-    """NetCDF4 com o resultado, mantendo o calendário do arquivo de origem."""
-    ds = da.to_dataset(name=da.name or "valor")
+def gravar(obj, caminho: str, global_attrs: dict | None = None) -> str:
+    """NetCDF4 com o resultado (DataArray ou Dataset), no calendário de origem."""
+    ds = obj.to_dataset(name=obj.name or "valor") if isinstance(obj, xr.DataArray) else obj.copy()
     ds.attrs.update(global_attrs or {})
     if "limite_fim" in ds.coords:
-        lim = np.array([[a, b] for a, b in zip(da.indexes["time"], ds["limite_fim"].values)], dtype=object)
+        lim = np.array([[a, b] for a, b in zip(ds.indexes["time"], ds["limite_fim"].values)], dtype=object)
         ds = ds.drop_vars("limite_fim")
         ds["climatology_bounds"] = (("time", "nv"), lim)
         ds["time"].attrs["climatology"] = "climatology_bounds"
-    enc = {ds[da.name].name: {"zlib": True, "complevel": 4}}
-    t0 = da.indexes["time"][0]
-    enc["time"] = {"units": f"days since {t0.year:04d}-01-01", "calendar": _calendario(da)}
+    enc = {v: {"zlib": True, "complevel": 4} for v in ds.data_vars if v != "climatology_bounds"}
+    t0 = ds.indexes["time"][0]
+    enc["time"] = {"units": f"days since {t0.year:04d}-01-01", "calendar": _calendario(ds)}
     if "climatology_bounds" in ds:
         enc["climatology_bounds"] = {"units": enc["time"]["units"], "calendar": enc["time"]["calendar"]}
     ds.to_netcdf(caminho, encoding=enc)
     return caminho
+
+
+def conjunto(membros: dict, anomalia: bool = False) -> xr.Dataset:
+    """Estatísticas de um conjunto de simulações do modelo Eta (membros nomeados pela
+    simulação, ex.: Eta-BESM, Eta-HadGEM2-ES): média, desvio padrão, mínimo e máximo e,
+    para anomalias, a concordância de sinal (% dos membros com o mesmo sinal da média).
+
+    Os membros podem ter calendários diferentes (360_day no Eta-HadGEM2-ES, herdado do
+    modelo forçante): os campos são casados mês com mês (ou estação com estação), e o
+    eixo de tempo do resultado é o do primeiro membro."""
+    if len(membros) < 2:
+        raise ClimaError("o conjunto precisa de pelo menos 2 simulações do Eta")
+    nomes = list(membros)
+    ref = membros[nomes[0]]
+    meses = [t.month for t in ref.indexes["time"]]
+    alinhados = []
+    for g in nomes:
+        m = membros[g]
+        if [t.month for t in m.indexes["time"]] != meses:
+            raise ClimaError(f"{g}: períodos (meses/estações) diferentes dos de {nomes[0]}")
+        for d in ref.dims:
+            if d == "time":
+                continue
+            if m.sizes.get(d) != ref.sizes[d] or (
+                    d in ref.coords and not np.allclose(m[d].values, ref[d].values, atol=1e-4)):
+                raise ClimaError(f"{g}: grade diferente da de {nomes[0]} na dimensão {d}")
+        m = m.drop_vars([c for c in m.coords if c not in m.dims], errors="ignore")
+        alinhados.append(m.assign_coords({d: ref[d] for d in ref.dims if d in ref.coords}))
+    pilha = xr.concat(alinhados, dim=xr.DataArray(nomes, dims="membro", name="membro"))
+    nome = ref.name or "valor"
+    unid = ref.attrs.get("units", "")
+    base_attrs = {k: v for k, v in ref.attrs.items() if k not in ("long_name", "units")}
+    ln = ref.attrs.get("long_name", nome)
+    ds = xr.Dataset({
+        f"{nome}_media": pilha.mean("membro", skipna=False).assign_attrs(
+            {**base_attrs, "long_name": f"média do conjunto Eta: {ln}", "units": unid}),
+        f"{nome}_desvio": pilha.std("membro", ddof=1, skipna=False).assign_attrs(
+            {"long_name": f"desvio padrão entre as simulações do conjunto Eta: {ln}", "units": unid}),
+        f"{nome}_min": pilha.min("membro", skipna=False).assign_attrs(
+            {"long_name": f"mínimo entre as simulações do conjunto Eta: {ln}", "units": unid}),
+        f"{nome}_max": pilha.max("membro", skipna=False).assign_attrs(
+            {"long_name": f"máximo entre as simulações do conjunto Eta: {ln}", "units": unid}),
+    })
+    if anomalia:
+        sinal = np.sign(ds[f"{nome}_media"])
+        conc = 100.0 * (np.sign(pilha) == sinal).sum("membro") / len(nomes)
+        ds[f"{nome}_concordancia"] = conc.where(ds[f"{nome}_media"].notnull()).assign_attrs(
+            {"long_name": f"concordância de sinal entre as simulações do conjunto Eta: {ln}", "units": "%"})
+    if "limite_fim" in ref.coords:
+        ds = ds.assign_coords(limite_fim=ref["limite_fim"])
+    if "estacao" in ref.coords:
+        ds = ds.assign_coords(estacao=ref["estacao"])
+    ds.attrs["membros"] = ", ".join(nomes)
+    ds.attrs["n_membros"] = len(nomes)
+    return ds

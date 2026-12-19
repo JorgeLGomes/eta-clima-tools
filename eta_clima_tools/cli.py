@@ -1,15 +1,17 @@
 """Linha de comando: eta-clima.
 
-    eta-clima catalogo [--dominio SAM-20] [--gcm BESM] [--cenario rcp45]
-    eta-clima variaveis --dominio SAM-20 --gcm BESM --cenario rcp45
-    eta-clima info --var pr --dominio SEB-05 --gcm HadGEM2-ES --cenario rcp45 --periodo 2071
-    eta-clima recorte --var pr --dominio SAM-20 --gcm BESM --cenario rcp45 \\
+    eta-clima catalogo [--dominio SAM-20] [--simulacao Eta-BESM] [--cenario rcp45]
+    eta-clima variaveis --dominio SAM-20 --simulacao Eta-BESM --cenario rcp45
+    eta-clima info --var pr --dominio SEB-05 --simulacao Eta-HadGEM2-ES --cenario rcp45 --periodo 2071
+    eta-clima recorte --var pr --dominio SAM-20 --simulacao Eta-BESM --cenario rcp45 \\
         --inicio 2071 --fim 2080 --ponto -46.6 -23.5 -o saida/
-    eta-clima clima --var pr --dominio SAM-20 --gcm BESM --cenario rcp45 \\
+    eta-clima clima --var pr --dominio SAM-20 --simulacao Eta-BESM --cenario rcp45 \\
         --periodo 2071-2099 --referencia 1981-2005 --freq sazonal --anomalia percentual -F nc png
-    eta-clima indices --dominio SAM-20 --gcm BESM --cenario rcp85 --periodo 2071-2099 \\
+    eta-clima indices --dominio SAM-20 --simulacao Eta-BESM --cenario rcp85 --periodo 2071-2099 \\
         --indices CDD Rx5day TX90p --base 1961-1990 --media --bbox -50 -25 -40 -15
-    eta-clima baixar --var pr --dominio SAM-20 --gcm BESM --cenario rcp45 --inicio 2071 --fim 2099
+    eta-clima conjunto --alvo pr --dominio SAM-20 --cenario rcp85 --periodo 2071-2099 \\
+        --referencia 1981-2005 --freq sazonal --anomalia percentual --bbox -50 -25 -40 -15
+    eta-clima baixar --var pr --dominio SAM-20 --simulacao Eta-BESM --cenario rcp45 --inicio 2071 --fim 2099
     eta-clima cache [--limpar]
 """
 from __future__ import annotations
@@ -28,7 +30,9 @@ ERROS = (catalogo.CatalogoError, clima.ClimaError, indices.IndiceError, leitura.
 
 def _comuns(p, periodo=True):
     p.add_argument("--dominio", "-d", required=True, help="SAM-20 ou SEB-05")
-    p.add_argument("--gcm", "-g", required=True, help="BESM, CanESM2, MIROC5 ou HadGEM2-ES")
+    p.add_argument("--simulacao", "--gcm", "-g", dest="gcm", required=True,
+                   help="simulação do Eta pelo modelo forçante: Eta-BESM, Eta-CanESM2, Eta-MIROC5 ou "
+                        "Eta-HadGEM2-ES (o prefixo Eta- é opcional)")
     p.add_argument("--cenario", "-c", required=True, help="historical, rcp45 ou rcp85")
     if periodo:
         p.add_argument("--var", "-v", required=True, help="variável (pr, tas, tasmax...)")
@@ -43,9 +47,9 @@ def parser() -> argparse.ArgumentParser:
     ap.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
-    p = sub.add_parser("catalogo", help="lista domínios, GCMs, cenários e períodos do catálogo STAC")
+    p = sub.add_parser("catalogo", help="lista as simulações do Eta (domínio, modelo forçante, cenário e períodos)")
     p.add_argument("--dominio", "-d")
-    p.add_argument("--gcm", "-g")
+    p.add_argument("--simulacao", "--gcm", "-g", dest="gcm")
     p.add_argument("--cenario", "-c")
 
     p = sub.add_parser("variaveis", help="variáveis disponíveis numa combinação")
@@ -105,6 +109,27 @@ def parser() -> argparse.ArgumentParser:
     p.add_argument("--conexoes", "-j", type=int)
     p.add_argument("-q", "--quiet", action="store_true")
 
+    p = sub.add_parser("conjunto", help="conjunto de simulações do Eta: média, dispersão e concordância de sinal")
+    p.add_argument("--alvo", "-a", required=True, help="variável (pr, tas...) ou índice ETCCDI (CDD, TX90p...)")
+    p.add_argument("--dominio", "-d", required=True)
+    p.add_argument("--cenario", "-c", required=True)
+    p.add_argument("--membros", "--gcms", "-g", dest="membros", nargs="+",
+                   help="simulações do Eta (ex.: Eta-BESM Eta-MIROC5); padrão: todas as disponíveis")
+    p.add_argument("--periodo", "-p", required=True, help="AAAA-AAAA")
+    p.add_argument("--referencia", "-r", help="AAAA-AAAA: gera a anomalia e a concordância de sinal")
+    p.add_argument("--anomalia", choices=("absoluta", "percentual"), default="absoluta")
+    p.add_argument("--freq", choices=tuple(clima.FREQS), default="mensal", help="só para variáveis")
+    p.add_argument("--estat", choices=clima.ESTATS)
+    p.add_argument("--base", "-b", default="1961-1990", help="período base dos índices de percentil")
+    g = p.add_mutually_exclusive_group()
+    g.add_argument("--bbox", nargs=4, type=float, metavar=("LON_MIN", "LAT_MIN", "LON_MAX", "LAT_MAX"))
+    g.add_argument("--ponto", nargs=2, type=float, metavar=("LON", "LAT"))
+    p.add_argument("--modo", "-m", choices=("auto", "remoto", "local"), default="auto")
+    p.add_argument("--formatos", "-F", nargs="+", default=["nc"], metavar="FMT")
+    p.add_argument("-o", "--saida", default=".", help="pasta de saída")
+    p.add_argument("--conexoes", "-j", type=int)
+    p.add_argument("-q", "--quiet", action="store_true")
+
     p = sub.add_parser("baixar", help="baixa os arquivos inteiros para a cópia local")
     _comuns(p)
     p.add_argument("--conexoes", "-j", type=int, help=f"conexões simultâneas (padrão {local.CONEXOES})")
@@ -129,9 +154,9 @@ def cmd_catalogo(a):
     if not combos:
         print("nenhum item com esses filtros")
         return 1
-    print(f"{'domínio':8} {'GCM':11} {'cenário':10} períodos")
+    print(f"{'domínio':8} {'simulação':15} {'cenário':10} períodos")
     for (d, g, c), its in sorted(combos.items()):
-        print(f"{d:8} {g:11} {c:10} " + ", ".join(f"{i.inicio}-{i.fim}" for i in its))
+        print(f"{d:8} {catalogo.simulacao(g):15} {c:10} " + ", ".join(f"{i.inicio}-{i.fim}" for i in its))
     return 0
 
 
@@ -191,6 +216,15 @@ def cmd_indices(a):
     out = servicos.produto_indices(a.indices, a.dominio, a.gcm, a.cenario, a.periodo, a.base,
                                    _area(a), a.media, a.saida, a.formatos, a.modo, a.conexoes,
                                    a.quiet)
+    for f in out:
+        print(f)
+    return 0
+
+
+def cmd_conjunto(a):
+    out = servicos.produto_conjunto(a.alvo, a.dominio, a.cenario, a.periodo, a.membros, a.freq, a.estat,
+                                    _area(a), a.referencia, a.anomalia, a.base, a.saida, a.formatos,
+                                    a.modo, a.conexoes, a.quiet)
     for f in out:
         print(f)
     return 0

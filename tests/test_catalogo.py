@@ -65,5 +65,11 @@ def test_arquivos_erros(itens):
         catalogo.arquivos(itens, "pr", "SAM-20", "BESM", "historical", 2000, 2010)
     with pytest.raises(CatalogoError, match="variável"):
         catalogo.arquivos(itens, "xyz", "SAM-20", "BESM", "rcp45", 2071, 2072)
-    with pytest.raises(CatalogoError, match="nenhum item"):
+    with pytest.raises(CatalogoError, match="nenhuma simulação"):
         catalogo.arquivos(itens, "pr", "SAM-20", "GFDL", "rcp45", 2071, 2072)
+
+
+def test_nome_da_simulacao(itens):
+    assert catalogo.simulacao("BESM") == catalogo.simulacao("Eta-BESM") == "Eta-BESM"
+    assert catalogo.forcante("eta-HadGEM2-ES") == "HadGEM2-ES"
+    assert catalogo.filtrar(itens, "SAM-20", "Eta-MIROC5", "rcp85")[0].simulacao == "Eta-MIROC5"
