@@ -30,6 +30,8 @@ def planejar(variavel: str, dominio: str, gcm: str, cenario: str, inicio: str, f
         if meta.axes.get("T") in meta.dims and len(sel[meta.dims.index(meta.axes["T"])]) == 0:
             continue
         m = leitura.escolhe_modo(meta, sel, modo, local.tem_copia(a.href, pasta_local))
+        if m == "local" and modo == "auto" and not local.cabe(a.href, a.tamanho, pasta_local):
+            m = "remoto"  # sem espaço para a cópia: lê só os blocos
         plano.append((a, meta, sel, new_lon, m))
     if not plano:
         raise leitura.LeituraError(f"nenhum tempo entre {inicio} e {fim}")
@@ -55,7 +57,8 @@ def recortar(variavel: str, dominio: str, gcm: str, cenario: str, inicio: str, f
 
     modo: "remoto" (só os blocos necessários), "local" (baixa o arquivo inteiro e lê
     da cópia) ou "auto" (local quando a leitura tocaria mais de LIMITE_LOCAL dos
-    blocos do arquivo, ou quando a cópia já existe)."""
+    blocos do arquivo, ou quando a cópia já existe; remoto se não houver espaço para
+    a cópia)."""
     log = log or (lambda msg: None if quiet else print(msg, file=sys.stderr))
     plano = planejar(variavel, dominio, gcm, cenario, inicio, fim, area, modo, itens, pasta_local)
     partes = []
@@ -67,7 +70,11 @@ def recortar(variavel: str, dominio: str, gcm: str, cenario: str, inicio: str, f
             partes.append(Parte(meta, sel, new_lon, caminho))
         else:
             mb = leitura.bytes_estimados(meta, sel, a.tamanho) / 1e6
-            log(f"{a.nome}: modo remoto (~{mb:,.0f} MB)")
+            motivo = ""
+            if modo == "auto" and leitura.fracao_blocos(meta, sel) > leitura.LIMITE_LOCAL:
+                motivo = (f"; sem espaço para a cópia local em {pasta_local or local.DADOS_DIR}, "
+                          f"{local.espaco_livre(pasta_local) / 1e9:,.1f} GB livres")
+            log(f"{a.nome}: modo remoto (~{mb:,.0f} MB{motivo})")
             partes.append(Parte(meta, sel, new_lon, None))
 
     if saida.endswith(".nc"):

@@ -30,11 +30,20 @@ número de dias, não do tamanho da área. Veja a [medição](docs/medicao_bloco
 |------|---------|----------|
 | `remoto` | só os blocos necessários, por HTTP Range | mapas e recortes de área em períodos curtos |
 | `local` | baixa o arquivo inteiro (em partes paralelas, com retomada) e lê da cópia | séries longas num ponto, serviços climáticos |
-| `auto` (padrão) | `local` quando o recorte tocaria mais de 25% dos blocos do arquivo, ou quando a cópia já existe | |
+| `auto` (padrão) | `local` quando o recorte tocaria mais de 25% dos blocos do arquivo, ou quando a cópia já existe; `remoto` se não houver espaço para a cópia | |
 
-As cópias ficam em `~/.cache/eta_clima/arquivos` (ou `$ETA_CLIMA_DADOS`). Um download
-interrompido continua de onde parou, e o SHA-256 informado pelo catálogo é conferido
-no fim.
+As cópias ficam em `~/.cache/eta_clima/arquivos`, ou na pasta de `--dados DIR` ou de
+`$ETA_CLIMA_DADOS`. Cada arquivo tem de 1,4 a 6 GB, então em servidores com cota pequena
+no home aponte para uma área de projeto:
+
+```bash
+export ETA_CLIMA_DADOS=/p/projetos/.../eta_dados     # ou --dados /p/projetos/.../eta_dados
+```
+
+Antes de baixar, o espaço livre é conferido (com folga de 512 MB). Sem espaço, o modo
+`auto` lê só os blocos (remoto) e avisa; o modo `local` para com uma mensagem que diz
+quanto falta. Um download interrompido continua de onde parou (também depois de mover
+a pasta inteira), e o SHA-256 informado pelo catálogo é conferido no fim.
 
 ## Instalação
 
@@ -188,7 +197,8 @@ arquivos = recortar("pr", "SAM-20", "Eta-BESM", "rcp45", "2071", "2080",
 |----------|--------|-----|
 | `ETA_STAC_URL` | `https://data.inpe.br/bdc/stac/v1` | catálogo STAC |
 | `ETA_STAC_COLECAO` | `EtaCCDay_CMIP5-1` | coleção |
-| `ETA_CLIMA_DADOS` | `~/.cache/eta_clima/arquivos` | cópias locais |
+| `ETA_CLIMA_DADOS` | `~/.cache/eta_clima/arquivos` | cópias locais (o mesmo que `--dados`) |
+| `ETA_CLIMA_FOLGA_MB` | `512` | espaço que deve sobrar no disco depois de uma cópia |
 | `ETA_CLIMA_CONEXOES` | `4` | conexões do download |
 | `ETA_CLIMA_PARTE_MB` | `16` | tamanho de cada parte do download |
 | `ETA_LIMITE_LOCAL` | `0.25` | fração de blocos a partir da qual o modo auto usa a cópia local |

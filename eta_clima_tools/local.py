@@ -6,11 +6,13 @@ download interrompido continua de onde parou. Se o arquivo mudar no servidor (ET
 diferente), o download recomeça. No fim, o tamanho e, quando o catálogo informa, o
 SHA-256 são conferidos antes de o arquivo ganhar o nome definitivo.
 
-Pasta das cópias: $ETA_CLIMA_DADOS ou ~/.cache/eta_clima/arquivos, com uma
-subpasta por variável.
+Pasta das cópias: --dados no comando, $ETA_CLIMA_DADOS ou ~/.cache/eta_clima/arquivos,
+com uma subpasta por variável. Antes de baixar, o espaço livre da pasta é conferido
+(com uma folga de $ETA_CLIMA_FOLGA_MB, padrão 512 MB).
 """
 from __future__ import annotations
 
+import errno
 import hashlib
 import json
 import os
@@ -23,10 +25,80 @@ DADOS_DIR = os.environ.get("ETA_CLIMA_DADOS") or os.path.join(
     "eta_clima", "arquivos")
 PARTE = int(os.environ.get("ETA_CLIMA_PARTE_MB", "16")) * 2**20
 CONEXOES = int(os.environ.get("ETA_CLIMA_CONEXOES", "4"))
+FOLGA = int(os.environ.get("ETA_CLIMA_FOLGA_MB", "512")) * 2**20
 
 
 class DownloadError(Exception):
     pass
+
+
+class SemEspaco(DownloadError):
+    pass
+
+
+def _gb(n: float) -> str:
+    return f"{n / 1e9:,.1f} GB"
+
+
+def _existente(path: str) -> str:
+    """A pasta existente mais próxima de path (para medir o espaço antes de criá-la)."""
+    path = os.path.abspath(path)
+    while not os.path.isdir(path):
+        pai = os.path.dirname(path)
+        if pai == path:
+            break
+        path = pai
+    return path
+
+
+def espaco_livre(pasta: str | None = None) -> int:
+    return shutil.disk_usage(_existente(pasta or DADOS_DIR)).free
+
+
+def _estado(destino: str) -> dict | None:
+    est_path = destino + ".estado.json"
+    if not (os.path.isfile(est_path) and os.path.isfile(destino + ".part")):
+        return None
+    try:
+        with open(est_path, encoding="utf-8") as fh:
+            return json.load(fh)
+    except (OSError, ValueError):
+        return None
+
+
+def _ja_baixado(estado: dict | None, total: int) -> int:
+    if not estado or estado.get("tamanho") != total or not estado.get("parte"):
+        return 0
+    parte = estado["parte"]
+    return sum(min(parte, total - i * parte) for i in estado.get("feitas", []))
+
+
+def falta_baixar(url: str, tamanho: int, pasta: str | None = None) -> int:
+    """Bytes que ainda faltam para a cópia local (0 se ela já existe)."""
+    destino = caminho_local(url, pasta)
+    if os.path.isfile(destino):
+        return 0
+    return tamanho - _ja_baixado(_estado(destino), tamanho)
+
+
+def cabe(url: str, tamanho: int | None, pasta: str | None = None) -> bool:
+    """Se há espaço na pasta de cópias para terminar de baixar o arquivo."""
+    if not tamanho:
+        return True
+    falta = falta_baixar(url, int(tamanho), pasta)
+    return falta == 0 or falta + FOLGA <= espaco_livre(pasta)
+
+
+def _msg_sem_espaco(url, pasta, falta, livre, ja) -> str:
+    nome = url.rsplit("/", 1)[-1]
+    msg = (f"sem espaço para a cópia local de {nome}: faltam {_gb(falta)} e há {_gb(livre)} "
+           f"livres em {pasta or DADOS_DIR}. Aponte as cópias para outra pasta com --dados DIR "
+           f"(ou a variável ETA_CLIMA_DADOS), libere espaço ou use --modo remoto.")
+    if ja:
+        msg += (f" O que já foi baixado ({_gb(ja)}) fica em {caminho_local(url, pasta)}.part e o "
+                f"download continua de onde parou; ao trocar de pasta, mova a subpasta "
+                f"{nome.split('_', 1)[0]}/ junto.")
+    return msg
 
 
 def caminho_local(url: str, pasta: str | None = None) -> str:
@@ -73,13 +145,13 @@ def baixar(url: str, *, tamanho: int | None = None, sha256: str | None = None,
     validador = str(info.get("ETag") or f"{info.get('Last-Modified')}|{total}")
 
     tmp, est_path = destino + ".part", destino + ".estado.json"
-    estado = None
-    if os.path.isfile(est_path) and os.path.isfile(tmp):
-        try:
-            with open(est_path, encoding="utf-8") as fh:
-                estado = json.load(fh)
-        except (OSError, ValueError):
-            estado = None
+    estado = _estado(destino)
+    if estado and (estado.get("validador") != validador or estado.get("parte") != parte):
+        estado = None
+    ja = _ja_baixado(estado, total)
+    livre = espaco_livre(os.path.dirname(destino))
+    if total - ja + FOLGA > livre:
+        raise SemEspaco(_msg_sem_espaco(url, pasta, total - ja, livre, ja))
     if not estado or estado.get("validador") != validador or estado.get("tamanho") != total \
             or estado.get("parte") != parte:
         estado = {"url": url, "validador": validador, "tamanho": total, "parte": parte, "feitas": []}
@@ -92,6 +164,32 @@ def baixar(url: str, *, tamanho: int | None = None, sha256: str | None = None,
     faltam = [i for i in range(n) if i not in feitas]
     prog = nst.Progress(total, quiet)
     prog.add(sum(min(parte, total - i * parte) for i in feitas))
+    try:
+        _baixa_partes(url, tmp, est_path, estado, feitas, faltam, parte, total, conexoes, prog)
+    except OSError as e:
+        if e.errno != errno.ENOSPC:
+            raise
+        ja = _ja_baixado(estado, total)
+        raise SemEspaco(_msg_sem_espaco(url, pasta, total - ja, espaco_livre(os.path.dirname(destino)),
+                                        ja)) from e
+    prog.close()
+
+    if os.path.getsize(tmp) != total:
+        raise DownloadError(f"{tmp}: tamanho final {os.path.getsize(tmp)} ≠ {total}")
+    if verificar and sha256:
+        got = _sha256(tmp)
+        if got != sha256:
+            os.remove(tmp)
+            os.remove(est_path)
+            raise DownloadError(f"SHA-256 não confere em {url} (baixe de novo)")
+    os.replace(tmp, destino)
+    os.remove(est_path)
+    with open(destino + ".json", "w", encoding="utf-8") as fh:
+        json.dump({"url": url, "validador": validador, "tamanho": total, "sha256": sha256}, fh)
+    return destino
+
+
+def _baixa_partes(url, tmp, est_path, estado, feitas, faltam, parte, total, conexoes, prog):
     with open(tmp, "r+b") as fh:
         for k in range(0, len(faltam), conexoes):
             lote = faltam[k:k + conexoes]
@@ -109,21 +207,6 @@ def baixar(url: str, *, tamanho: int | None = None, sha256: str | None = None,
             feitas.update(lote)
             estado["feitas"] = sorted(feitas)
             _grava_estado(est_path, estado)
-    prog.close()
-
-    if os.path.getsize(tmp) != total:
-        raise DownloadError(f"{tmp}: tamanho final {os.path.getsize(tmp)} ≠ {total}")
-    if verificar and sha256:
-        got = _sha256(tmp)
-        if got != sha256:
-            os.remove(tmp)
-            os.remove(est_path)
-            raise DownloadError(f"SHA-256 não confere em {url} (baixe de novo)")
-    os.replace(tmp, destino)
-    os.remove(est_path)
-    with open(destino + ".json", "w", encoding="utf-8") as fh:
-        json.dump({"url": url, "validador": validador, "tamanho": total, "sha256": sha256}, fh)
-    return destino
 
 
 def listar(pasta: str | None = None) -> list[tuple[str, int]]:
