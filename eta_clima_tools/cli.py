@@ -12,11 +12,12 @@
     eta-clima conjunto --alvo pr --dominio SAM-20 --cenario rcp85 --periodo 2071-2099 \\
         --referencia 1981-2005 --freq sazonal --anomalia percentual --bbox -50 -25 -40 -15
     eta-clima baixar --var pr --dominio SAM-20 --simulacao Eta-BESM --cenario rcp45 --inicio 2071 --fim 2099
-    eta-clima cache [--limpar]
+    eta-clima cache [--limpar] [--dados DIR]
 """
 from __future__ import annotations
 
 import argparse
+import os
 import sys
 
 from netcdf_subset_tools import subset as nst
@@ -138,6 +139,12 @@ def parser() -> argparse.ArgumentParser:
     p = sub.add_parser("cache", help="cópias locais e cache de metadados")
     p.add_argument("--limpar", action="store_true", help="apaga as cópias locais")
     p.add_argument("--limpar-metadados", action="store_true", help="apaga o cache de catálogo e índices")
+
+    for nome, p in sub.choices.items():
+        if nome not in ("catalogo", "variaveis"):
+            p.add_argument("--dados", metavar="DIR",
+                           help="pasta das cópias locais dos arquivos inteiros (padrão: $ETA_CLIMA_DADOS "
+                                "ou ~/.cache/eta_clima/arquivos)")
     return ap
 
 
@@ -248,12 +255,14 @@ def cmd_cache(a):
         lst = local.listar()
         for p, n in lst:
             print(f"{n / 1e9:8.2f} GB  {p}")
-        print(f"{len(lst)} arquivo(s) em {local.DADOS_DIR}")
+        print(f"{len(lst)} arquivo(s) em {local.DADOS_DIR} ({local.espaco_livre() / 1e9:,.1f} GB livres)")
     return 0
 
 
 def main(argv=None) -> int:
     a = parser().parse_args(argv)
+    if getattr(a, "dados", None):
+        local.DADOS_DIR = os.path.abspath(os.path.expanduser(a.dados))
     try:
         return globals()[f"cmd_{a.cmd}"](a)
     except ERROS as e:

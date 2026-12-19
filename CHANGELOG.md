@@ -2,6 +2,11 @@
 
 ## Em desenvolvimento
 
+- Espaço em disco: antes de baixar uma cópia, o espaço livre é conferido. Sem espaço, o modo
+  `auto` passa para o remoto e avisa, e o modo `local` para com uma mensagem clara (também
+  quando o disco enche no meio do download, que continua de onde parou).
+- Opção `--dados DIR` para a pasta das cópias locais (o mesmo que `ETA_CLIMA_DADOS`), e o
+  `eta-clima cache` mostra o espaço livre.
 - Tag `stable`, movida pelo workflow `stable.yml` para a versão de cada release publicada;
   o README instala por `@stable`.
 

@@ -139,3 +139,58 @@ def test_indices_ponta_a_ponta(servidor, itens, tmp_path):
     np.testing.assert_allclose(rx.values.ravel(), [valor(360 * k + 359, 7, 5) for k in range(3)], rtol=1e-6)
     r95 = clima.abrir(out[1])
     assert r95.attrs["periodo_base"] == "2003-2005" and r95.sizes["time"] == 3
+
+
+def _sem_disco(monkeypatch, livre=10_000):
+    import collections
+    uso = collections.namedtuple("uso", "total used free")
+    monkeypatch.setattr(local.shutil, "disk_usage", lambda p: uso(10**12, 10**12 - livre, livre))
+
+
+def test_download_sem_espaco_avisa_antes(servidor, tmp_path, monkeypatch):
+    p = servidor["arquivos"][("Historical", 2003, 2005)]
+    url = f"{servidor['base']}/data/pr/{p.name}"
+    _sem_disco(monkeypatch)
+    with pytest.raises(local.SemEspaco, match="--dados"):
+        local.baixar(url, pasta=str(tmp_path / "copias"), quiet=True)
+    assert not os.path.exists(local.caminho_local(url, str(tmp_path / "copias")) + ".part")
+
+
+def test_download_disco_cheio_no_meio(servidor, tmp_path, monkeypatch):
+    p = servidor["arquivos"][("Historical", 2003, 2005)]
+    url = f"{servidor['base']}/data/pr/{p.name}"
+    pasta = str(tmp_path / "copias")
+    chamadas = {"n": 0}
+    real = local.os.fsync
+
+    def fsync(fd):
+        chamadas["n"] += 1
+        if chamadas["n"] == 2:
+            raise OSError(28, "No space left on device")
+        real(fd)
+    monkeypatch.setattr(local.os, "fsync", fsync)
+    with pytest.raises(local.SemEspaco, match="continua de onde parou"):
+        local.baixar(url, pasta=pasta, parte=2**16, conexoes=2, quiet=True)
+    monkeypatch.setattr(local.os, "fsync", real)
+    out = local.baixar(url, pasta=pasta, parte=2**16, conexoes=2, quiet=True)
+    assert open(out, "rb").read() == p.read_bytes()
+
+
+def test_auto_vai_para_remoto_sem_espaco(servidor, itens, tmp_path, monkeypatch):
+    _sem_disco(monkeypatch)
+    msgs = []
+    out = recorte.recortar("pr", "SEB-05", "HadGEM2-ES", "rcp45", "2006-01-01", "2008-12-30",
+                           Area.ponto(LON[5], LAT[7]), saida=str(tmp_path / "o"), modo="auto",
+                           itens=itens, pasta_local=str(tmp_path / "copias"), quiet=True,
+                           log=msgs.append)
+    assert "modo remoto" in msgs[0] and "sem espaço" in msgs[0]
+    assert not local.listar(str(tmp_path / "copias"))
+    v, *_ = _le(out[0])
+    np.testing.assert_allclose(v[:, 0, 0], valor(np.arange(1080), 7, 5), rtol=1e-6)
+
+
+def test_cli_dados(monkeypatch, tmp_path, capsys):
+    from eta_clima_tools import cli
+    monkeypatch.setattr(local, "DADOS_DIR", local.DADOS_DIR)
+    assert cli.main(["cache", "--dados", str(tmp_path / "d")]) == 0
+    assert str(tmp_path / "d") in capsys.readouterr().out
