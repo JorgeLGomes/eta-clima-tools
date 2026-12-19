@@ -1,0 +1,3375 @@
+{
+ "stac_version": "1.0.0",
+ "stac_extensions": [
+  "checksum",
+  "context"
+ ],
+ "type": "FeatureCollection",
+ "context": {
+  "matched": 35,
+  "returned": 35,
+  "limit": 50
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": "SEB_05_INPE_Eta_HadGEM2_ES_RCP4.5_r1i1p1_INPE_Eta_v1_day_2071-2099",
+   "collection": "EtaCCDay_CMIP5-1",
+   "stac_version": "1.0.0",
+   "stac_extensions": [
+    "https://stac-extensions.github.io/eo/v1.0.0/schema.json"
+   ],
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -54.2,
+       -26.8
+      ],
+      [
+       -34.84,
+       -26.8
+      ],
+      [
+       -34.84,
+       -12.15
+      ],
+      [
+       -54.2,
+       -12.15
+      ],
+      [
+       -54.2,
+       -26.8
+      ]
+     ]
+    ]
+   },
+   "bbox": [
+    -54.2,
+    -26.8,
+    -34.84,
+    -12.15
+   ],
+   "assets": {
+    "pr": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/pr/pr_SEB-05_INPE-Eta-HadGEM2-ES_RCP4.5_r1i1p1_INPE-Eta_v1_day_2071010100-2099123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:34",
+     "updated": "2025-07-18T18:06:34",
+     "bdc:size": 1388451372,
+     "checksum:multihash": "1220555f76c95ea6913d946829d0ebe68277b52f788d18c322cd876743718b4ccc9e"
+    },
+    "tas": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/tas/tas_SEB-05_INPE-Eta-HadGEM2-ES_RCP4.5_r1i1p1_INPE-Eta_v1_day_2071010100-2099123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:34",
+     "updated": "2025-07-18T18:06:34",
+     "bdc:size": 2192370765,
+     "checksum:multihash": "1220a03bd03241ca76c2097203682ec0befc60c2d5ea3d8f805fdfa100f42565bdc9"
+    },
+    "tgrz": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/tgrz/tgrz_SEB-05_INPE-Eta-HadGEM2-ES_RCP4.5_r1i1p1_INPE-Eta_v1_day_2071010100-2099123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:34",
+     "updated": "2025-07-18T18:06:34",
+     "bdc:size": 1934886943,
+     "checksum:multihash": "12201315de448ef5b138558e00b37fdd32db466c34abe2d31e754c0fc6757c11a036"
+    },
+    "thumbnail": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/Thumbnail_SEB-05.png",
+     "type": "image/png",
+     "roles": [
+      "thumbnail"
+     ],
+     "created": "2025-07-18T18:06:34",
+     "updated": "2025-07-18T18:06:34",
+     "bdc:size": 83415,
+     "checksum:multihash": "1220151c632e7b8c91dbd863c6ea0aee122d63b8994d85494927ef5441341c4ee664"
+    }
+   },
+   "properties": {
+    "datetime": "2071-01-01T00:00:00.000000Z",
+    "start_datetime": "2071-01-01T00:00:00.000000Z",
+    "end_datetime": "2099-12-31T00:00:00.000000Z",
+    "created": "2025-07-18T18:06:34.645252Z",
+    "updated": "2025-07-18T18:06:34.644248Z",
+    "eo:cloud_cover": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "SEB_05_INPE_Eta_HadGEM2_ES_RCP8.5_r1i1p1_INPE_Eta_v1_day_2071-2099",
+   "collection": "EtaCCDay_CMIP5-1",
+   "stac_version": "1.0.0",
+   "stac_extensions": [
+    "https://stac-extensions.github.io/eo/v1.0.0/schema.json"
+   ],
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -54.2,
+       -26.8
+      ],
+      [
+       -34.84,
+       -26.8
+      ],
+      [
+       -34.84,
+       -12.15
+      ],
+      [
+       -54.2,
+       -12.15
+      ],
+      [
+       -54.2,
+       -26.8
+      ]
+     ]
+    ]
+   },
+   "bbox": [
+    -54.2,
+    -26.8,
+    -34.84,
+    -12.15
+   ],
+   "assets": {
+    "pr": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/pr/pr_SEB-05_INPE-Eta-HadGEM2-ES_RCP8.5_r1i1p1_INPE-Eta_v1_day_2071010100-2099123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:34",
+     "updated": "2025-07-18T18:06:34",
+     "bdc:size": 1116656284,
+     "checksum:multihash": "12205aee633115cabbf92710f631e0ab70e73c5db39b1130da75a722d6978d7bb1ee"
+    },
+    "tas": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/tas/tas_SEB-05_INPE-Eta-HadGEM2-ES_RCP8.5_r1i1p1_INPE-Eta_v1_day_2071010100-2099123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:34",
+     "updated": "2025-07-18T18:06:34",
+     "bdc:size": 2228235041,
+     "checksum:multihash": "122098a7cb52c69a4a48eca39cdbda86d64b5b1d25ebbe57fb2297cddf3898cd85f3"
+    },
+    "tgrz": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/tgrz/tgrz_SEB-05_INPE-Eta-HadGEM2-ES_RCP8.5_r1i1p1_INPE-Eta_v1_day_2071010100-2099123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:34",
+     "updated": "2025-07-18T18:06:34",
+     "bdc:size": 1949540919,
+     "checksum:multihash": "1220e1120ceeb58b611bfe1167069d5683812b6b1fb541fec6cd7217662b4581085d"
+    },
+    "thumbnail": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/Thumbnail_SEB-05.png",
+     "type": "image/png",
+     "roles": [
+      "thumbnail"
+     ],
+     "created": "2025-07-18T18:06:34",
+     "updated": "2025-07-18T18:06:34",
+     "bdc:size": 83415,
+     "checksum:multihash": "1220151c632e7b8c91dbd863c6ea0aee122d63b8994d85494927ef5441341c4ee664"
+    }
+   },
+   "properties": {
+    "datetime": "2071-01-01T00:00:00.000000Z",
+    "start_datetime": "2071-01-01T00:00:00.000000Z",
+    "end_datetime": "2099-12-31T00:00:00.000000Z",
+    "created": "2025-07-18T18:06:34.887221Z",
+    "updated": "2025-07-18T18:06:34.886290Z",
+    "eo:cloud_cover": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "SAM_20_CCCma_CanESM2_rcp45_r1i1p1_INPE_Eta_v1_day_2071-2099",
+   "collection": "EtaCCDay_CMIP5-1",
+   "stac_version": "1.0.0",
+   "stac_extensions": [
+    "https://stac-extensions.github.io/eo/v1.0.0/schema.json"
+   ],
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -100.0,
+       -50.0
+      ],
+      [
+       -29.2,
+       -50.0
+      ],
+      [
+       -29.2,
+       27.79
+      ],
+      [
+       -100.0,
+       27.79
+      ],
+      [
+       -100.0,
+       -50.0
+      ]
+     ]
+    ]
+   },
+   "bbox": [
+    -100.0,
+    -50.0,
+    -29.2,
+    27.79
+   ],
+   "assets": {
+    "pr": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/pr/pr_SAM-20_CCCma-CanESM2_rcp45_r1i1p1_INPE-Eta_v1_day_2071010100-2099123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:34",
+     "updated": "2025-07-18T18:06:34",
+     "bdc:size": 3770739399,
+     "checksum:multihash": "1220dde15ba756b87c3d3dbc8f336952f669e07576afbff6d6184d1e3b1ce73dc85e"
+    },
+    "tas": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/tas/tas_SAM-20_CCCma-CanESM2_rcp45_r1i1p1_INPE-Eta_v1_day_2071010100-2099123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:34",
+     "updated": "2025-07-18T18:06:34",
+     "bdc:size": 3126013122,
+     "checksum:multihash": "1220cd5d9ab2da577dd1aaebf319618eba5d1320444faccf6d803aa0cb9348a888eb"
+    },
+    "tgrz": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/tgrz/tgrz_SAM-20_CCCma-CanESM2_rcp45_r1i1p1_INPE-Eta_v1_day_2071010100-2099123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:34",
+     "updated": "2025-07-18T18:06:34",
+     "bdc:size": 1239982147,
+     "checksum:multihash": "1220c59fe9d47c00902a928c029fc911d79ee5d0c20996c0c384a829fb175acb4b12"
+    },
+    "thumbnail": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/Thumbnail_SAM-20.png",
+     "type": "image/png",
+     "roles": [
+      "thumbnail"
+     ],
+     "created": "2025-07-18T18:06:34",
+     "updated": "2025-07-18T18:06:34",
+     "bdc:size": 269497,
+     "checksum:multihash": "12203bc66e99c26e708165e9b3e970e5e47b9e4084244d17eb653c84e220bcc1e8d1"
+    }
+   },
+   "properties": {
+    "datetime": "2071-01-01T00:00:00.000000Z",
+    "start_datetime": "2071-01-01T00:00:00.000000Z",
+    "end_datetime": "2099-12-31T00:00:00.000000Z",
+    "created": "2025-07-18T18:06:34.932311Z",
+    "updated": "2025-07-18T18:06:34.931279Z",
+    "eo:cloud_cover": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "SAM_20_CCCma_CanESM2_rcp85_r1i1p1_INPE_Eta_v1_day_2071-2099",
+   "collection": "EtaCCDay_CMIP5-1",
+   "stac_version": "1.0.0",
+   "stac_extensions": [
+    "https://stac-extensions.github.io/eo/v1.0.0/schema.json"
+   ],
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -100.0,
+       -50.0
+      ],
+      [
+       -29.2,
+       -50.0
+      ],
+      [
+       -29.2,
+       27.79
+      ],
+      [
+       -100.0,
+       27.79
+      ],
+      [
+       -100.0,
+       -50.0
+      ]
+     ]
+    ]
+   },
+   "bbox": [
+    -100.0,
+    -50.0,
+    -29.2,
+    27.79
+   ],
+   "assets": {
+    "pr": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/pr/pr_SAM-20_CCCma-CanESM2_rcp85_r1i1p1_INPE-Eta_v1_day_2071010100-2099123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:34",
+     "updated": "2025-07-18T18:06:34",
+     "bdc:size": 3525168418,
+     "checksum:multihash": "1220d27afb01c103a989707451b6ab10a72421158bf761973b601c32c9317ec4c680"
+    },
+    "tas": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/tas/tas_SAM-20_CCCma-CanESM2_rcp85_r1i1p1_INPE-Eta_v1_day_2071010100-2099123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:34",
+     "updated": "2025-07-18T18:06:34",
+     "bdc:size": 3150170765,
+     "checksum:multihash": "122043526260e6228cc631200ae06f305dea7e223eb295686a6b2012687eaeeb9395"
+    },
+    "tgrz": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/tgrz/tgrz_SAM-20_CCCma-CanESM2_rcp85_r1i1p1_INPE-Eta_v1_day_2071010100-2099123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:34",
+     "updated": "2025-07-18T18:06:34",
+     "bdc:size": 1245950758,
+     "checksum:multihash": "12203d98fda1d2120d4b92b1e6c495563deb00720e4f9d49f408309302d9eaf9425a"
+    },
+    "thumbnail": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/Thumbnail_SAM-20.png",
+     "type": "image/png",
+     "roles": [
+      "thumbnail"
+     ],
+     "created": "2025-07-18T18:06:34",
+     "updated": "2025-07-18T18:06:34",
+     "bdc:size": 269497,
+     "checksum:multihash": "12203bc66e99c26e708165e9b3e970e5e47b9e4084244d17eb653c84e220bcc1e8d1"
+    }
+   },
+   "properties": {
+    "datetime": "2071-01-01T00:00:00.000000Z",
+    "start_datetime": "2071-01-01T00:00:00.000000Z",
+    "end_datetime": "2099-12-31T00:00:00.000000Z",
+    "created": "2025-07-18T18:06:34.967073Z",
+    "updated": "2025-07-18T18:06:34.966172Z",
+    "eo:cloud_cover": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "SAM_20_INPE_BESM_rcp45_r1i1p1_INPE_Eta_v1_day_2071-2099",
+   "collection": "EtaCCDay_CMIP5-1",
+   "stac_version": "1.0.0",
+   "stac_extensions": [
+    "https://stac-extensions.github.io/eo/v1.0.0/schema.json"
+   ],
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -100.0,
+       -50.0
+      ],
+      [
+       -29.2,
+       -50.0
+      ],
+      [
+       -29.2,
+       27.79
+      ],
+      [
+       -100.0,
+       27.79
+      ],
+      [
+       -100.0,
+       -50.0
+      ]
+     ]
+    ]
+   },
+   "bbox": [
+    -100.0,
+    -50.0,
+    -29.2,
+    27.79
+   ],
+   "assets": {
+    "pr": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/pr/pr_SAM-20_INPE-BESM_rcp45_r1i1p1_INPE-Eta_v1_day_2071010100-2099123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:35",
+     "updated": "2025-07-18T18:06:35",
+     "bdc:size": 3777253295,
+     "checksum:multihash": "12204c14716e3fc6378cc273b98207ef0f33252fbd689983034ebceac740edf7a8f3"
+    },
+    "tas": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/tas/tas_SAM-20_INPE-BESM_rcp45_r1i1p1_INPE-Eta_v1_day_2071010100-2099123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:35",
+     "updated": "2025-07-18T18:06:35",
+     "bdc:size": 3095139037,
+     "checksum:multihash": "122022c639ffb9e9e33b55c03d0528310a45dd838ba8c16b71dfd72faed44b206f5a"
+    },
+    "tgrz": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/tgrz/tgrz_SAM-20_INPE-BESM_rcp45_r1i1p1_INPE-Eta_v1_day_2071010100-2099123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:35",
+     "updated": "2025-07-18T18:06:35",
+     "bdc:size": 1656842421,
+     "checksum:multihash": "12203d95deff8b4d554ec0328194732deccb07ffc6ebc3051e3d3cc4c285e84e4330"
+    },
+    "thumbnail": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/Thumbnail_SAM-20.png",
+     "type": "image/png",
+     "roles": [
+      "thumbnail"
+     ],
+     "created": "2025-07-18T18:06:35",
+     "updated": "2025-07-18T18:06:35",
+     "bdc:size": 269497,
+     "checksum:multihash": "12203bc66e99c26e708165e9b3e970e5e47b9e4084244d17eb653c84e220bcc1e8d1"
+    }
+   },
+   "properties": {
+    "datetime": "2071-01-01T00:00:00.000000Z",
+    "start_datetime": "2071-01-01T00:00:00.000000Z",
+    "end_datetime": "2099-12-31T00:00:00.000000Z",
+    "created": "2025-07-18T18:06:35.011152Z",
+    "updated": "2025-07-18T18:06:35.010286Z",
+    "eo:cloud_cover": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "SAM_20_INPE_BESM_rcp85_r1i1p1_INPE_Eta_v1_day_2071-2099",
+   "collection": "EtaCCDay_CMIP5-1",
+   "stac_version": "1.0.0",
+   "stac_extensions": [
+    "https://stac-extensions.github.io/eo/v1.0.0/schema.json"
+   ],
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -100.0,
+       -50.0
+      ],
+      [
+       -29.2,
+       -50.0
+      ],
+      [
+       -29.2,
+       27.79
+      ],
+      [
+       -100.0,
+       27.79
+      ],
+      [
+       -100.0,
+       -50.0
+      ]
+     ]
+    ]
+   },
+   "bbox": [
+    -100.0,
+    -50.0,
+    -29.2,
+    27.79
+   ],
+   "assets": {
+    "pr": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/pr/pr_SAM-20_INPE-BESM_rcp85_r1i1p1_INPE-Eta_v1_day_2071010100-2099123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:35",
+     "updated": "2025-07-18T18:06:35",
+     "bdc:size": 3591724603,
+     "checksum:multihash": "12203eeed887b4efca912a6b477df981bc4753f91ab28f8df691eec40908670b5f57"
+    },
+    "tas": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/tas/tas_SAM-20_INPE-BESM_rcp85_r1i1p1_INPE-Eta_v1_day_2071010100-2099123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:35",
+     "updated": "2025-07-18T18:06:35",
+     "bdc:size": 3114130138,
+     "checksum:multihash": "1220d7a3f0a23c17c571802305d276856c2b96f827c3033f4ae10fa8d9a7df7cdecc"
+    },
+    "tgrz": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/tgrz/tgrz_SAM-20_INPE-BESM_rcp85_r1i1p1_INPE-Eta_v1_day_2071010100-2099123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:35",
+     "updated": "2025-07-18T18:06:35",
+     "bdc:size": 1672970954,
+     "checksum:multihash": "12208bacfa643c926dec00afbfee1e6ebaabe25c0653129db9d0dae823099fcaf169"
+    },
+    "thumbnail": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/Thumbnail_SAM-20.png",
+     "type": "image/png",
+     "roles": [
+      "thumbnail"
+     ],
+     "created": "2025-07-18T18:06:35",
+     "updated": "2025-07-18T18:06:35",
+     "bdc:size": 269497,
+     "checksum:multihash": "12203bc66e99c26e708165e9b3e970e5e47b9e4084244d17eb653c84e220bcc1e8d1"
+    }
+   },
+   "properties": {
+    "datetime": "2071-01-01T00:00:00.000000Z",
+    "start_datetime": "2071-01-01T00:00:00.000000Z",
+    "end_datetime": "2099-12-31T00:00:00.000000Z",
+    "created": "2025-07-18T18:06:35.045972Z",
+    "updated": "2025-07-18T18:06:35.045007Z",
+    "eo:cloud_cover": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "SAM_20_MIROC_MIROC5_rcp45_r1i1p1_INPE_Eta_v1_day_2071-2099",
+   "collection": "EtaCCDay_CMIP5-1",
+   "stac_version": "1.0.0",
+   "stac_extensions": [
+    "https://stac-extensions.github.io/eo/v1.0.0/schema.json"
+   ],
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -100.0,
+       -50.0
+      ],
+      [
+       -29.2,
+       -50.0
+      ],
+      [
+       -29.2,
+       27.79
+      ],
+      [
+       -100.0,
+       27.79
+      ],
+      [
+       -100.0,
+       -50.0
+      ]
+     ]
+    ]
+   },
+   "bbox": [
+    -100.0,
+    -50.0,
+    -29.2,
+    27.79
+   ],
+   "assets": {
+    "pr": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/pr/pr_SAM-20_MIROC-MIROC5_rcp45_r1i1p1_INPE-Eta_v1_day_2071010100-2099123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:35",
+     "updated": "2025-07-18T18:06:35",
+     "bdc:size": 3872441966,
+     "checksum:multihash": "1220e2e2077cd77877057100c4997a58e07929593fab0a62c7bc8e3d81bc6464db4c"
+    },
+    "tas": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/tas/tas_SAM-20_MIROC-MIROC5_rcp45_r1i1p1_INPE-Eta_v1_day_2071010100-2099123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:35",
+     "updated": "2025-07-18T18:06:35",
+     "bdc:size": 3086354031,
+     "checksum:multihash": "1220180f0ba8f91af81d1a2891f7d60a5a77da5692f0fc753df218b7682cd087547b"
+    },
+    "tgrz": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/tgrz/tgrz_SAM-20_MIROC-MIROC5_rcp45_r1i1p1_INPE-Eta_v1_day_2071010100-2099123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:35",
+     "updated": "2025-07-18T18:06:35",
+     "bdc:size": 1204155125,
+     "checksum:multihash": "1220af1baf5898a16d422d5f3e8f28b357f3ca53c740197a80ced75a828631a5d57a"
+    },
+    "thumbnail": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/Thumbnail_SAM-20.png",
+     "type": "image/png",
+     "roles": [
+      "thumbnail"
+     ],
+     "created": "2025-07-18T18:06:35",
+     "updated": "2025-07-18T18:06:35",
+     "bdc:size": 269497,
+     "checksum:multihash": "12203bc66e99c26e708165e9b3e970e5e47b9e4084244d17eb653c84e220bcc1e8d1"
+    }
+   },
+   "properties": {
+    "datetime": "2071-01-01T00:00:00.000000Z",
+    "start_datetime": "2071-01-01T00:00:00.000000Z",
+    "end_datetime": "2099-12-31T00:00:00.000000Z",
+    "created": "2025-07-18T18:06:35.089476Z",
+    "updated": "2025-07-18T18:06:35.088593Z",
+    "eo:cloud_cover": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "SAM_20_MIROC_MIROC5_rcp85_r1i1p1_INPE_Eta_v1_day_2071-2099",
+   "collection": "EtaCCDay_CMIP5-1",
+   "stac_version": "1.0.0",
+   "stac_extensions": [
+    "https://stac-extensions.github.io/eo/v1.0.0/schema.json"
+   ],
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -100.0,
+       -50.0
+      ],
+      [
+       -29.2,
+       -50.0
+      ],
+      [
+       -29.2,
+       27.79
+      ],
+      [
+       -100.0,
+       27.79
+      ],
+      [
+       -100.0,
+       -50.0
+      ]
+     ]
+    ]
+   },
+   "bbox": [
+    -100.0,
+    -50.0,
+    -29.2,
+    27.79
+   ],
+   "assets": {
+    "pr": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/pr/pr_SAM-20_MIROC-MIROC5_rcp85_r1i1p1_INPE-Eta_v1_day_2071010100-2099123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:35",
+     "updated": "2025-07-18T18:06:35",
+     "bdc:size": 3781504753,
+     "checksum:multihash": "12207bb8d1a9f548036c4342a2c16a6030c1aea7ce3b8da8901c90fec2bb42eaa038"
+    },
+    "tas": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/tas/tas_SAM-20_MIROC-MIROC5_rcp85_r1i1p1_INPE-Eta_v1_day_2071010100-2099123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:35",
+     "updated": "2025-07-18T18:06:35",
+     "bdc:size": 3089798911,
+     "checksum:multihash": "1220e6c0b81492d066d39cad2b9880e7dcf0a9045469def6d63ced09029d7150080d"
+    },
+    "tgrz": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/tgrz/tgrz_SAM-20_MIROC-MIROC5_rcp85_r1i1p1_INPE-Eta_v1_day_2071010100-2099123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:35",
+     "updated": "2025-07-18T18:06:35",
+     "bdc:size": 1214496325,
+     "checksum:multihash": "1220de38b1a3a87a54f105ce8398535f12cec32e6ad76add4fda86cdf298cd94b183"
+    },
+    "thumbnail": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/Thumbnail_SAM-20.png",
+     "type": "image/png",
+     "roles": [
+      "thumbnail"
+     ],
+     "created": "2025-07-18T18:06:35",
+     "updated": "2025-07-18T18:06:35",
+     "bdc:size": 269497,
+     "checksum:multihash": "12203bc66e99c26e708165e9b3e970e5e47b9e4084244d17eb653c84e220bcc1e8d1"
+    }
+   },
+   "properties": {
+    "datetime": "2071-01-01T00:00:00.000000Z",
+    "start_datetime": "2071-01-01T00:00:00.000000Z",
+    "end_datetime": "2099-12-31T00:00:00.000000Z",
+    "created": "2025-07-18T18:06:35.121916Z",
+    "updated": "2025-07-18T18:06:35.120863Z",
+    "eo:cloud_cover": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "SAM_20_MOHC_HadGEM2_ES_RCP4.5_r1i1p1_INPE_Eta_v1_day_2071-2099",
+   "collection": "EtaCCDay_CMIP5-1",
+   "stac_version": "1.0.0",
+   "stac_extensions": [
+    "https://stac-extensions.github.io/eo/v1.0.0/schema.json"
+   ],
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -100.0,
+       -50.0
+      ],
+      [
+       -29.2,
+       -50.0
+      ],
+      [
+       -29.2,
+       27.79
+      ],
+      [
+       -100.0,
+       27.79
+      ],
+      [
+       -100.0,
+       -50.0
+      ]
+     ]
+    ]
+   },
+   "bbox": [
+    -100.0,
+    -50.0,
+    -29.2,
+    27.79
+   ],
+   "assets": {
+    "pr": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/pr/pr_SAM-20_MOHC-HadGEM2-ES_RCP4.5_r1i1p1_INPE-Eta_v1_day_2071010100-2099123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:35",
+     "updated": "2025-07-18T18:06:35",
+     "bdc:size": 3779818208,
+     "checksum:multihash": "12208a086b93006583e23e031ebb63bf9639404320ee4f34def70d538f14e903c5a1"
+    },
+    "tas": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/tas/tas_SAM-20_MOHC-HadGEM2-ES_RCP4.5_r1i1p1_INPE-Eta_v1_day_2071010100-2099123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:35",
+     "updated": "2025-07-18T18:06:35",
+     "bdc:size": 3051499849,
+     "checksum:multihash": "12205a1c72486241fdba7b26481cbbd2f8610eb9e28e7419f212006d866a35869335"
+    },
+    "tgrz": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/tgrz/tgrz_SAM-20_MOHC-HadGEM2-ES_RCP4.5_r1i1p1_INPE-Eta_v1_day_2071010100-2099123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:35",
+     "updated": "2025-07-18T18:06:35",
+     "bdc:size": 1200593648,
+     "checksum:multihash": "1220bb805af1f6d43e00f653574154a2d0258f98bd865c826eaaebd186a882c8f0be"
+    },
+    "thumbnail": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/Thumbnail_SAM-20.png",
+     "type": "image/png",
+     "roles": [
+      "thumbnail"
+     ],
+     "created": "2025-07-18T18:06:35",
+     "updated": "2025-07-18T18:06:35",
+     "bdc:size": 269497,
+     "checksum:multihash": "12203bc66e99c26e708165e9b3e970e5e47b9e4084244d17eb653c84e220bcc1e8d1"
+    }
+   },
+   "properties": {
+    "datetime": "2071-01-01T00:00:00.000000Z",
+    "start_datetime": "2071-01-01T00:00:00.000000Z",
+    "end_datetime": "2099-12-31T00:00:00.000000Z",
+    "created": "2025-07-18T18:06:35.165384Z",
+    "updated": "2025-07-18T18:06:35.164509Z",
+    "eo:cloud_cover": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "SAM_20_MOHC_HadGEM2_ES_RCP8.5_r1i1p1_INPE_Eta_v1_day_2071-2099",
+   "collection": "EtaCCDay_CMIP5-1",
+   "stac_version": "1.0.0",
+   "stac_extensions": [
+    "https://stac-extensions.github.io/eo/v1.0.0/schema.json"
+   ],
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -100.0,
+       -50.0
+      ],
+      [
+       -29.2,
+       -50.0
+      ],
+      [
+       -29.2,
+       27.79
+      ],
+      [
+       -100.0,
+       27.79
+      ],
+      [
+       -100.0,
+       -50.0
+      ]
+     ]
+    ]
+   },
+   "bbox": [
+    -100.0,
+    -50.0,
+    -29.2,
+    27.79
+   ],
+   "assets": {
+    "pr": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/pr/pr_SAM-20_MOHC-HadGEM2-ES_RCP8.5_r1i1p1_INPE-Eta_v1_day_2071010100-2099123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:35",
+     "updated": "2025-07-18T18:06:35",
+     "bdc:size": 3666674446,
+     "checksum:multihash": "122044e975999ee90cb5a486d0822d204fdbbaf578e34a597623ce83e2bb92b14e31"
+    },
+    "tas": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/tas/tas_SAM-20_MOHC-HadGEM2-ES_RCP8.5_r1i1p1_INPE-Eta_v1_day_2071010100-2099123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:35",
+     "updated": "2025-07-18T18:06:35",
+     "bdc:size": 3085183212,
+     "checksum:multihash": "12205697bbe7d263634cb01ac017142d058086c6b6b7b45ba4ba1894613ee64a64cf"
+    },
+    "tgrz": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/tgrz/tgrz_SAM-20_MOHC-HadGEM2-ES_RCP8.5_r1i1p1_INPE-Eta_v1_day_2071010100-2099123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:35",
+     "updated": "2025-07-18T18:06:35",
+     "bdc:size": 1230007398,
+     "checksum:multihash": "1220630206dbb1269502284d0c50d86c5114fc8a7b6563e178a234c0ee1119a48e90"
+    },
+    "thumbnail": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/Thumbnail_SAM-20.png",
+     "type": "image/png",
+     "roles": [
+      "thumbnail"
+     ],
+     "created": "2025-07-18T18:06:35",
+     "updated": "2025-07-18T18:06:35",
+     "bdc:size": 269497,
+     "checksum:multihash": "12203bc66e99c26e708165e9b3e970e5e47b9e4084244d17eb653c84e220bcc1e8d1"
+    }
+   },
+   "properties": {
+    "datetime": "2071-01-01T00:00:00.000000Z",
+    "start_datetime": "2071-01-01T00:00:00.000000Z",
+    "end_datetime": "2099-12-31T00:00:00.000000Z",
+    "created": "2025-07-18T18:06:35.197279Z",
+    "updated": "2025-07-18T18:06:35.196420Z",
+    "eo:cloud_cover": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "SEB_05_INPE_Eta_HadGEM2_ES_RCP4.5_r1i1p1_INPE_Eta_v1_day_2041-2070",
+   "collection": "EtaCCDay_CMIP5-1",
+   "stac_version": "1.0.0",
+   "stac_extensions": [
+    "https://stac-extensions.github.io/eo/v1.0.0/schema.json"
+   ],
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -54.2,
+       -26.8
+      ],
+      [
+       -34.84,
+       -26.8
+      ],
+      [
+       -34.84,
+       -12.15
+      ],
+      [
+       -54.2,
+       -12.15
+      ],
+      [
+       -54.2,
+       -26.8
+      ]
+     ]
+    ]
+   },
+   "bbox": [
+    -54.2,
+    -26.8,
+    -34.84,
+    -12.15
+   ],
+   "assets": {
+    "pr": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/pr/pr_SEB-05_INPE-Eta-HadGEM2-ES_RCP4.5_r1i1p1_INPE-Eta_v1_day_2041010100-2070123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:34",
+     "updated": "2025-07-18T18:06:34",
+     "bdc:size": 1419124192,
+     "checksum:multihash": "122040a1f7f5ae5632be8e102d3ee24b69ca4fcd655be1386ccce7bee1fc83953c0c"
+    },
+    "tas": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/tas/tas_SEB-05_INPE-Eta-HadGEM2-ES_RCP4.5_r1i1p1_INPE-Eta_v1_day_2041010100-2070123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:34",
+     "updated": "2025-07-18T18:06:34",
+     "bdc:size": 2262389258,
+     "checksum:multihash": "1220cd39f99aca3ad819f72ef8c8a72232f874b35bcffb560bd4d29aff0113d6d1a1"
+    },
+    "tgrz": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/tgrz/tgrz_SEB-05_INPE-Eta-HadGEM2-ES_RCP4.5_r1i1p1_INPE-Eta_v1_day_2041010100-2070123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:34",
+     "updated": "2025-07-18T18:06:34",
+     "bdc:size": 1991751893,
+     "checksum:multihash": "1220ebf3c1c9112fe31e519b5f4f18c32678171890ffcd4e951a2e1bd50d7f4a8f03"
+    },
+    "thumbnail": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/Thumbnail_SEB-05.png",
+     "type": "image/png",
+     "roles": [
+      "thumbnail"
+     ],
+     "created": "2025-07-18T18:06:34",
+     "updated": "2025-07-18T18:06:34",
+     "bdc:size": 83415,
+     "checksum:multihash": "1220151c632e7b8c91dbd863c6ea0aee122d63b8994d85494927ef5441341c4ee664"
+    }
+   },
+   "properties": {
+    "datetime": "2041-01-01T00:00:00.000000Z",
+    "start_datetime": "2041-01-01T00:00:00.000000Z",
+    "end_datetime": "2070-12-31T00:00:00.000000Z",
+    "created": "2025-07-18T18:06:34.632139Z",
+    "updated": "2025-07-18T18:06:34.631156Z",
+    "eo:cloud_cover": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "SEB_05_INPE_Eta_HadGEM2_ES_RCP8.5_r1i1p1_INPE_Eta_v1_day_2041-2070",
+   "collection": "EtaCCDay_CMIP5-1",
+   "stac_version": "1.0.0",
+   "stac_extensions": [
+    "https://stac-extensions.github.io/eo/v1.0.0/schema.json"
+   ],
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -54.2,
+       -26.8
+      ],
+      [
+       -34.84,
+       -26.8
+      ],
+      [
+       -34.84,
+       -12.15
+      ],
+      [
+       -54.2,
+       -12.15
+      ],
+      [
+       -54.2,
+       -26.8
+      ]
+     ]
+    ]
+   },
+   "bbox": [
+    -54.2,
+    -26.8,
+    -34.84,
+    -12.15
+   ],
+   "assets": {
+    "pr": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/pr/pr_SEB-05_INPE-Eta-HadGEM2-ES_RCP8.5_r1i1p1_INPE-Eta_v1_day_2041010100-2070123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:34",
+     "updated": "2025-07-18T18:06:34",
+     "bdc:size": 1334262924,
+     "checksum:multihash": "1220d33bfbc9433163d1a49faec703bb783d2493d82ec07b66b2cfde77876023a382"
+    },
+    "tas": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/tas/tas_SEB-05_INPE-Eta-HadGEM2-ES_RCP8.5_r1i1p1_INPE-Eta_v1_day_2041010100-2070123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:34",
+     "updated": "2025-07-18T18:06:34",
+     "bdc:size": 2282251419,
+     "checksum:multihash": "1220ba9acb9f1312913e4b389aab401f4e88f2c243c4f3bb148d48dd76a68198c9a5"
+    },
+    "tgrz": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/tgrz/tgrz_SEB-05_INPE-Eta-HadGEM2-ES_RCP8.5_r1i1p1_INPE-Eta_v1_day_2041010100-2070123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:34",
+     "updated": "2025-07-18T18:06:34",
+     "bdc:size": 2015942936,
+     "checksum:multihash": "1220fdc6e067461abf713f45ce9a2e4164dbcb6555a99d5522a2febbb7511c90b2b5"
+    },
+    "thumbnail": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/Thumbnail_SEB-05.png",
+     "type": "image/png",
+     "roles": [
+      "thumbnail"
+     ],
+     "created": "2025-07-18T18:06:34",
+     "updated": "2025-07-18T18:06:34",
+     "bdc:size": 83415,
+     "checksum:multihash": "1220151c632e7b8c91dbd863c6ea0aee122d63b8994d85494927ef5441341c4ee664"
+    }
+   },
+   "properties": {
+    "datetime": "2041-01-01T00:00:00.000000Z",
+    "start_datetime": "2041-01-01T00:00:00.000000Z",
+    "end_datetime": "2070-12-31T00:00:00.000000Z",
+    "created": "2025-07-18T18:06:34.669206Z",
+    "updated": "2025-07-18T18:06:34.668258Z",
+    "eo:cloud_cover": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "SAM_20_CCCma_CanESM2_rcp45_r1i1p1_INPE_Eta_v1_day_2041-2070",
+   "collection": "EtaCCDay_CMIP5-1",
+   "stac_version": "1.0.0",
+   "stac_extensions": [
+    "https://stac-extensions.github.io/eo/v1.0.0/schema.json"
+   ],
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -100.0,
+       -50.0
+      ],
+      [
+       -29.2,
+       -50.0
+      ],
+      [
+       -29.2,
+       27.79
+      ],
+      [
+       -100.0,
+       27.79
+      ],
+      [
+       -100.0,
+       -50.0
+      ]
+     ]
+    ]
+   },
+   "bbox": [
+    -100.0,
+    -50.0,
+    -29.2,
+    27.79
+   ],
+   "assets": {
+    "pr": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/pr/pr_SAM-20_CCCma-CanESM2_rcp45_r1i1p1_INPE-Eta_v1_day_2041010100-2070123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:34",
+     "updated": "2025-07-18T18:06:34",
+     "bdc:size": 3927612701,
+     "checksum:multihash": "122062282ffa8bb35129f137822d07d539d56c21728bb2e58742c753ca75ed5177a8"
+    },
+    "tas": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/tas/tas_SAM-20_CCCma-CanESM2_rcp45_r1i1p1_INPE-Eta_v1_day_2041010100-2070123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:34",
+     "updated": "2025-07-18T18:06:34",
+     "bdc:size": 3229017203,
+     "checksum:multihash": "1220ca79b10973edeb451afd93e4f0d9ea80195d84519a3e124ec19a3edc6aa410cb"
+    },
+    "tgrz": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/tgrz/tgrz_SAM-20_CCCma-CanESM2_rcp45_r1i1p1_INPE-Eta_v1_day_2041010100-2070123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:34",
+     "updated": "2025-07-18T18:06:34",
+     "bdc:size": 1277351237,
+     "checksum:multihash": "1220895ee774c443c5b8f76caabd8a3e061c5717d046d5c89f866051a6ab6f4da324"
+    },
+    "thumbnail": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/Thumbnail_SAM-20.png",
+     "type": "image/png",
+     "roles": [
+      "thumbnail"
+     ],
+     "created": "2025-07-18T18:06:34",
+     "updated": "2025-07-18T18:06:34",
+     "bdc:size": 269497,
+     "checksum:multihash": "12203bc66e99c26e708165e9b3e970e5e47b9e4084244d17eb653c84e220bcc1e8d1"
+    }
+   },
+   "properties": {
+    "datetime": "2041-01-01T00:00:00.000000Z",
+    "start_datetime": "2041-01-01T00:00:00.000000Z",
+    "end_datetime": "2070-12-31T00:00:00.000000Z",
+    "created": "2025-07-18T18:06:34.920863Z",
+    "updated": "2025-07-18T18:06:34.919994Z",
+    "eo:cloud_cover": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "SAM_20_CCCma_CanESM2_rcp85_r1i1p1_INPE_Eta_v1_day_2041-2070",
+   "collection": "EtaCCDay_CMIP5-1",
+   "stac_version": "1.0.0",
+   "stac_extensions": [
+    "https://stac-extensions.github.io/eo/v1.0.0/schema.json"
+   ],
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -100.0,
+       -50.0
+      ],
+      [
+       -29.2,
+       -50.0
+      ],
+      [
+       -29.2,
+       27.79
+      ],
+      [
+       -100.0,
+       27.79
+      ],
+      [
+       -100.0,
+       -50.0
+      ]
+     ]
+    ]
+   },
+   "bbox": [
+    -100.0,
+    -50.0,
+    -29.2,
+    27.79
+   ],
+   "assets": {
+    "pr": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/pr/pr_SAM-20_CCCma-CanESM2_rcp85_r1i1p1_INPE-Eta_v1_day_2041010100-2070123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:34",
+     "updated": "2025-07-18T18:06:34",
+     "bdc:size": 3863871083,
+     "checksum:multihash": "1220398efe557b0bb0e700367b279fa599acb838f757a4719a5889c23e2ecfdf734f"
+    },
+    "tas": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/tas/tas_SAM-20_CCCma-CanESM2_rcp85_r1i1p1_INPE-Eta_v1_day_2041010100-2070123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:34",
+     "updated": "2025-07-18T18:06:34",
+     "bdc:size": 3242044089,
+     "checksum:multihash": "12204ad40c4ad51a05ba0613daa5fc252266144acd6cb3e2c560dcbf34572d164100"
+    },
+    "tgrz": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/tgrz/tgrz_SAM-20_CCCma-CanESM2_rcp85_r1i1p1_INPE-Eta_v1_day_2041010100-2070123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:34",
+     "updated": "2025-07-18T18:06:34",
+     "bdc:size": 1286514480,
+     "checksum:multihash": "122045440d0eee020323bb8dfd2b628d33716efc3bb3a4b87c7f6f0b0b7594f403eb"
+    },
+    "thumbnail": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/Thumbnail_SAM-20.png",
+     "type": "image/png",
+     "roles": [
+      "thumbnail"
+     ],
+     "created": "2025-07-18T18:06:34",
+     "updated": "2025-07-18T18:06:34",
+     "bdc:size": 269497,
+     "checksum:multihash": "12203bc66e99c26e708165e9b3e970e5e47b9e4084244d17eb653c84e220bcc1e8d1"
+    }
+   },
+   "properties": {
+    "datetime": "2041-01-01T00:00:00.000000Z",
+    "start_datetime": "2041-01-01T00:00:00.000000Z",
+    "end_datetime": "2070-12-31T00:00:00.000000Z",
+    "created": "2025-07-18T18:06:34.955956Z",
+    "updated": "2025-07-18T18:06:34.954993Z",
+    "eo:cloud_cover": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "SAM_20_INPE_BESM_rcp45_r1i1p1_INPE_Eta_v1_day_2041-2070",
+   "collection": "EtaCCDay_CMIP5-1",
+   "stac_version": "1.0.0",
+   "stac_extensions": [
+    "https://stac-extensions.github.io/eo/v1.0.0/schema.json"
+   ],
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -100.0,
+       -50.0
+      ],
+      [
+       -29.2,
+       -50.0
+      ],
+      [
+       -29.2,
+       27.79
+      ],
+      [
+       -100.0,
+       27.79
+      ],
+      [
+       -100.0,
+       -50.0
+      ]
+     ]
+    ]
+   },
+   "bbox": [
+    -100.0,
+    -50.0,
+    -29.2,
+    27.79
+   ],
+   "assets": {
+    "pr": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/pr/pr_SAM-20_INPE-BESM_rcp45_r1i1p1_INPE-Eta_v1_day_2041010100-2070123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:34",
+     "updated": "2025-07-18T18:06:34",
+     "bdc:size": 3918476465,
+     "checksum:multihash": "1220d9110f86a6b48c23975e2848b8f9233c7b1a7436f09e7931cd402023c8295c57"
+    },
+    "tas": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/tas/tas_SAM-20_INPE-BESM_rcp45_r1i1p1_INPE-Eta_v1_day_2041010100-2070123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:34",
+     "updated": "2025-07-18T18:06:34",
+     "bdc:size": 3201358292,
+     "checksum:multihash": "122021be7fcdeb3199540496854dd187f81aec4d72e6011c682d58e20ff0f8534eb1"
+    },
+    "tgrz": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/tgrz/tgrz_SAM-20_INPE-BESM_rcp45_r1i1p1_INPE-Eta_v1_day_2041010100-2070123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:34",
+     "updated": "2025-07-18T18:06:34",
+     "bdc:size": 1712031179,
+     "checksum:multihash": "1220a949a6639574e1c125c3150683986794a493663f03b494d797630dfde4d1e411"
+    },
+    "thumbnail": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/Thumbnail_SAM-20.png",
+     "type": "image/png",
+     "roles": [
+      "thumbnail"
+     ],
+     "created": "2025-07-18T18:06:34",
+     "updated": "2025-07-18T18:06:34",
+     "bdc:size": 269497,
+     "checksum:multihash": "12203bc66e99c26e708165e9b3e970e5e47b9e4084244d17eb653c84e220bcc1e8d1"
+    }
+   },
+   "properties": {
+    "datetime": "2041-01-01T00:00:00.000000Z",
+    "start_datetime": "2041-01-01T00:00:00.000000Z",
+    "end_datetime": "2070-12-31T00:00:00.000000Z",
+    "created": "2025-07-18T18:06:35.000073Z",
+    "updated": "2025-07-18T18:06:34.999133Z",
+    "eo:cloud_cover": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "SAM_20_INPE_BESM_rcp85_r1i1p1_INPE_Eta_v1_day_2041-2070",
+   "collection": "EtaCCDay_CMIP5-1",
+   "stac_version": "1.0.0",
+   "stac_extensions": [
+    "https://stac-extensions.github.io/eo/v1.0.0/schema.json"
+   ],
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -100.0,
+       -50.0
+      ],
+      [
+       -29.2,
+       -50.0
+      ],
+      [
+       -29.2,
+       27.79
+      ],
+      [
+       -100.0,
+       27.79
+      ],
+      [
+       -100.0,
+       -50.0
+      ]
+     ]
+    ]
+   },
+   "bbox": [
+    -100.0,
+    -50.0,
+    -29.2,
+    27.79
+   ],
+   "assets": {
+    "pr": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/pr/pr_SAM-20_INPE-BESM_rcp85_r1i1p1_INPE-Eta_v1_day_2041010100-2070123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:35",
+     "updated": "2025-07-18T18:06:35",
+     "bdc:size": 3816771696,
+     "checksum:multihash": "1220ca15be6d76722ad9b36d6db27b429a9649e9875fffbb2aada9bbe430022560ab"
+    },
+    "tas": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/tas/tas_SAM-20_INPE-BESM_rcp85_r1i1p1_INPE-Eta_v1_day_2041010100-2070123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:35",
+     "updated": "2025-07-18T18:06:35",
+     "bdc:size": 3211872645,
+     "checksum:multihash": "1220eef0b416376d0588a94c0913d308c60d0ae471d34f08e7a2f5246c5c2dc8f488"
+    },
+    "tgrz": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/tgrz/tgrz_SAM-20_INPE-BESM_rcp85_r1i1p1_INPE-Eta_v1_day_2041010100-2070123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:35",
+     "updated": "2025-07-18T18:06:35",
+     "bdc:size": 1721368436,
+     "checksum:multihash": "122095c934f28f91e96fb85a002093e9925b8e0d73927399bac621e503546fd900c5"
+    },
+    "thumbnail": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/Thumbnail_SAM-20.png",
+     "type": "image/png",
+     "roles": [
+      "thumbnail"
+     ],
+     "created": "2025-07-18T18:06:35",
+     "updated": "2025-07-18T18:06:35",
+     "bdc:size": 269497,
+     "checksum:multihash": "12203bc66e99c26e708165e9b3e970e5e47b9e4084244d17eb653c84e220bcc1e8d1"
+    }
+   },
+   "properties": {
+    "datetime": "2041-01-01T00:00:00.000000Z",
+    "start_datetime": "2041-01-01T00:00:00.000000Z",
+    "end_datetime": "2070-12-31T00:00:00.000000Z",
+    "created": "2025-07-18T18:06:35.034208Z",
+    "updated": "2025-07-18T18:06:35.033344Z",
+    "eo:cloud_cover": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "SAM_20_MIROC_MIROC5_rcp45_r1i1p1_INPE_Eta_v1_day_2041-2070",
+   "collection": "EtaCCDay_CMIP5-1",
+   "stac_version": "1.0.0",
+   "stac_extensions": [
+    "https://stac-extensions.github.io/eo/v1.0.0/schema.json"
+   ],
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -100.0,
+       -50.0
+      ],
+      [
+       -29.2,
+       -50.0
+      ],
+      [
+       -29.2,
+       27.79
+      ],
+      [
+       -100.0,
+       27.79
+      ],
+      [
+       -100.0,
+       -50.0
+      ]
+     ]
+    ]
+   },
+   "bbox": [
+    -100.0,
+    -50.0,
+    -29.2,
+    27.79
+   ],
+   "assets": {
+    "pr": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/pr/pr_SAM-20_MIROC-MIROC5_rcp45_r1i1p1_INPE-Eta_v1_day_2041010100-2070123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:35",
+     "updated": "2025-07-18T18:06:35",
+     "bdc:size": 4058803981,
+     "checksum:multihash": "12201d2a8d73924ae372e7ef05cb0af77a017fa4d5187b891162d4279bc25fc56817"
+    },
+    "tas": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/tas/tas_SAM-20_MIROC-MIROC5_rcp45_r1i1p1_INPE-Eta_v1_day_2041010100-2070123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:35",
+     "updated": "2025-07-18T18:06:35",
+     "bdc:size": 3193206184,
+     "checksum:multihash": "12208087784d8d7f2916669e7dec20dc4db50c907c96c3afadc962200e503c544558"
+    },
+    "tgrz": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/tgrz/tgrz_SAM-20_MIROC-MIROC5_rcp45_r1i1p1_INPE-Eta_v1_day_2041010100-2070123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:35",
+     "updated": "2025-07-18T18:06:35",
+     "bdc:size": 1248775893,
+     "checksum:multihash": "1220b4c80f96fc59b0597a7f6fa6d68ef609a3464402d06d7b64f7fa42fbcbfe754f"
+    },
+    "thumbnail": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/Thumbnail_SAM-20.png",
+     "type": "image/png",
+     "roles": [
+      "thumbnail"
+     ],
+     "created": "2025-07-18T18:06:35",
+     "updated": "2025-07-18T18:06:35",
+     "bdc:size": 269497,
+     "checksum:multihash": "12203bc66e99c26e708165e9b3e970e5e47b9e4084244d17eb653c84e220bcc1e8d1"
+    }
+   },
+   "properties": {
+    "datetime": "2041-01-01T00:00:00.000000Z",
+    "start_datetime": "2041-01-01T00:00:00.000000Z",
+    "end_datetime": "2070-12-31T00:00:00.000000Z",
+    "created": "2025-07-18T18:06:35.078469Z",
+    "updated": "2025-07-18T18:06:35.077618Z",
+    "eo:cloud_cover": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "SAM_20_MIROC_MIROC5_rcp85_r1i1p1_INPE_Eta_v1_day_2041-2070",
+   "collection": "EtaCCDay_CMIP5-1",
+   "stac_version": "1.0.0",
+   "stac_extensions": [
+    "https://stac-extensions.github.io/eo/v1.0.0/schema.json"
+   ],
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -100.0,
+       -50.0
+      ],
+      [
+       -29.2,
+       -50.0
+      ],
+      [
+       -29.2,
+       27.79
+      ],
+      [
+       -100.0,
+       27.79
+      ],
+      [
+       -100.0,
+       -50.0
+      ]
+     ]
+    ]
+   },
+   "bbox": [
+    -100.0,
+    -50.0,
+    -29.2,
+    27.79
+   ],
+   "assets": {
+    "pr": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/pr/pr_SAM-20_MIROC-MIROC5_rcp85_r1i1p1_INPE-Eta_v1_day_2041010100-2070123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:35",
+     "updated": "2025-07-18T18:06:35",
+     "bdc:size": 3997266076,
+     "checksum:multihash": "12208749e8c10ef5912021ac5b5c8b4ade59e08f9ba0ec25b2b5dabe9735e366c265"
+    },
+    "tas": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/tas/tas_SAM-20_MIROC-MIROC5_rcp85_r1i1p1_INPE-Eta_v1_day_2041010100-2070123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:35",
+     "updated": "2025-07-18T18:06:35",
+     "bdc:size": 3192731491,
+     "checksum:multihash": "122071f688129f0494fd62a72c889dbf4fa5126190a331eec1c517ca34ae62964acb"
+    },
+    "tgrz": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/tgrz/tgrz_SAM-20_MIROC-MIROC5_rcp85_r1i1p1_INPE-Eta_v1_day_2041010100-2070123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:35",
+     "updated": "2025-07-18T18:06:35",
+     "bdc:size": 1249598530,
+     "checksum:multihash": "1220b57baf6bb643455a0c5caea729f37eb10aec939d871da56148a44939e60c40ff"
+    },
+    "thumbnail": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/Thumbnail_SAM-20.png",
+     "type": "image/png",
+     "roles": [
+      "thumbnail"
+     ],
+     "created": "2025-07-18T18:06:35",
+     "updated": "2025-07-18T18:06:35",
+     "bdc:size": 269497,
+     "checksum:multihash": "12203bc66e99c26e708165e9b3e970e5e47b9e4084244d17eb653c84e220bcc1e8d1"
+    }
+   },
+   "properties": {
+    "datetime": "2041-01-01T00:00:00.000000Z",
+    "start_datetime": "2041-01-01T00:00:00.000000Z",
+    "end_datetime": "2070-12-31T00:00:00.000000Z",
+    "created": "2025-07-18T18:06:35.110645Z",
+    "updated": "2025-07-18T18:06:35.109749Z",
+    "eo:cloud_cover": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "SAM_20_MOHC_HadGEM2_ES_RCP4.5_r1i1p1_INPE_Eta_v1_day_2041-2070",
+   "collection": "EtaCCDay_CMIP5-1",
+   "stac_version": "1.0.0",
+   "stac_extensions": [
+    "https://stac-extensions.github.io/eo/v1.0.0/schema.json"
+   ],
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -100.0,
+       -50.0
+      ],
+      [
+       -29.2,
+       -50.0
+      ],
+      [
+       -29.2,
+       27.79
+      ],
+      [
+       -100.0,
+       27.79
+      ],
+      [
+       -100.0,
+       -50.0
+      ]
+     ]
+    ]
+   },
+   "bbox": [
+    -100.0,
+    -50.0,
+    -29.2,
+    27.79
+   ],
+   "assets": {
+    "pr": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/pr/pr_SAM-20_MOHC-HadGEM2-ES_RCP4.5_r1i1p1_INPE-Eta_v1_day_2041010100-2070123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:35",
+     "updated": "2025-07-18T18:06:35",
+     "bdc:size": 3943046716,
+     "checksum:multihash": "12209fe040476d7c9592f993cc3250a459abaed9f1d7cf315bea6cf705a7be732c94"
+    },
+    "tas": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/tas/tas_SAM-20_MOHC-HadGEM2-ES_RCP4.5_r1i1p1_INPE-Eta_v1_day_2041010100-2070123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:35",
+     "updated": "2025-07-18T18:06:35",
+     "bdc:size": 3165395718,
+     "checksum:multihash": "1220c5abe8edc3037170229c5cfdb574a333b6c2d146b073a698f45a5b341281ec20"
+    },
+    "tgrz": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/tgrz/tgrz_SAM-20_MOHC-HadGEM2-ES_RCP4.5_r1i1p1_INPE-Eta_v1_day_2041010100-2070123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:35",
+     "updated": "2025-07-18T18:06:35",
+     "bdc:size": 1241160360,
+     "checksum:multihash": "122029264e99362e656dfbce231eea686bbc8fe56965ae080eeb9ac7fffb1bc42244"
+    },
+    "thumbnail": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/Thumbnail_SAM-20.png",
+     "type": "image/png",
+     "roles": [
+      "thumbnail"
+     ],
+     "created": "2025-07-18T18:06:35",
+     "updated": "2025-07-18T18:06:35",
+     "bdc:size": 269497,
+     "checksum:multihash": "12203bc66e99c26e708165e9b3e970e5e47b9e4084244d17eb653c84e220bcc1e8d1"
+    }
+   },
+   "properties": {
+    "datetime": "2041-01-01T00:00:00.000000Z",
+    "start_datetime": "2041-01-01T00:00:00.000000Z",
+    "end_datetime": "2070-12-31T00:00:00.000000Z",
+    "created": "2025-07-18T18:06:35.154862Z",
+    "updated": "2025-07-18T18:06:35.153910Z",
+    "eo:cloud_cover": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "SAM_20_MOHC_HadGEM2_ES_RCP8.5_r1i1p1_INPE_Eta_v1_day_2041-2070",
+   "collection": "EtaCCDay_CMIP5-1",
+   "stac_version": "1.0.0",
+   "stac_extensions": [
+    "https://stac-extensions.github.io/eo/v1.0.0/schema.json"
+   ],
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -100.0,
+       -50.0
+      ],
+      [
+       -29.2,
+       -50.0
+      ],
+      [
+       -29.2,
+       27.79
+      ],
+      [
+       -100.0,
+       27.79
+      ],
+      [
+       -100.0,
+       -50.0
+      ]
+     ]
+    ]
+   },
+   "bbox": [
+    -100.0,
+    -50.0,
+    -29.2,
+    27.79
+   ],
+   "assets": {
+    "pr": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/pr/pr_SAM-20_MOHC-HadGEM2-ES_RCP8.5_r1i1p1_INPE-Eta_v1_day_2041010100-2070123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:35",
+     "updated": "2025-07-18T18:06:35",
+     "bdc:size": 3936394933,
+     "checksum:multihash": "122083406e66b3ec36c5056f54ac5ce7de560385aca94ef396efe11d93ae41cbfa35"
+    },
+    "tas": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/tas/tas_SAM-20_MOHC-HadGEM2-ES_RCP8.5_r1i1p1_INPE-Eta_v1_day_2041010100-2070123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:35",
+     "updated": "2025-07-18T18:06:35",
+     "bdc:size": 3173913894,
+     "checksum:multihash": "1220b300a9bfcd57b38eaea2a6dc4f8cb9f5af527dcc9f4ba0f0ae4de4ab5ff35040"
+    },
+    "tgrz": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/tgrz/tgrz_SAM-20_MOHC-HadGEM2-ES_RCP8.5_r1i1p1_INPE-Eta_v1_day_2041010100-2070123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:35",
+     "updated": "2025-07-18T18:06:35",
+     "bdc:size": 1260474891,
+     "checksum:multihash": "122078e85f87f50c3a946d6248fc873e3619a1231e5ad9f2309c851bd20b4e46cdb1"
+    },
+    "thumbnail": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/Thumbnail_SAM-20.png",
+     "type": "image/png",
+     "roles": [
+      "thumbnail"
+     ],
+     "created": "2025-07-18T18:06:35",
+     "updated": "2025-07-18T18:06:35",
+     "bdc:size": 269497,
+     "checksum:multihash": "12203bc66e99c26e708165e9b3e970e5e47b9e4084244d17eb653c84e220bcc1e8d1"
+    }
+   },
+   "properties": {
+    "datetime": "2041-01-01T00:00:00.000000Z",
+    "start_datetime": "2041-01-01T00:00:00.000000Z",
+    "end_datetime": "2070-12-31T00:00:00.000000Z",
+    "created": "2025-07-18T18:06:35.186832Z",
+    "updated": "2025-07-18T18:06:35.185992Z",
+    "eo:cloud_cover": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "SEB_05_INPE_Eta_HadGEM2_ES_RCP4.5_r1i1p1_INPE_Eta_v1_day_2006-2040",
+   "collection": "EtaCCDay_CMIP5-1",
+   "stac_version": "1.0.0",
+   "stac_extensions": [
+    "https://stac-extensions.github.io/eo/v1.0.0/schema.json"
+   ],
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -54.2,
+       -26.8
+      ],
+      [
+       -34.84,
+       -26.8
+      ],
+      [
+       -34.84,
+       -12.15
+      ],
+      [
+       -54.2,
+       -12.15
+      ],
+      [
+       -54.2,
+       -26.8
+      ]
+     ]
+    ]
+   },
+   "bbox": [
+    -54.2,
+    -26.8,
+    -34.84,
+    -12.15
+   ],
+   "assets": {
+    "pr": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/pr/pr_SEB-05_INPE-Eta-HadGEM2-ES_RCP4.5_r1i1p1_INPE-Eta_v1_day_2006010100-2040123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:34",
+     "updated": "2025-07-18T18:06:34",
+     "bdc:size": 1728877694,
+     "checksum:multihash": "1220de0c7e1d0b3e253c9fa0ae2dbc4678d0bcb987a8c182f7329584d3b906bec458"
+    },
+    "tas": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/tas/tas_SEB-05_INPE-Eta-HadGEM2-ES_RCP4.5_r1i1p1_INPE-Eta_v1_day_2006010100-2040123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:34",
+     "updated": "2025-07-18T18:06:34",
+     "bdc:size": 2623983088,
+     "checksum:multihash": "1220efd77cd19fa6a944a1b0f6aa5e8beaf5f8a5bf1c351616a9e483878e7dac3698"
+    },
+    "tgrz": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/tgrz/tgrz_SEB-05_INPE-Eta-HadGEM2-ES_RCP4.5_r1i1p1_INPE-Eta_v1_day_2006010100-2040123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:34",
+     "updated": "2025-07-18T18:06:34",
+     "bdc:size": 2297875868,
+     "checksum:multihash": "1220b2ce995d7ce6aa2ddd706d2f3d310e5930648925cd5d11534f853bf2f65bfc6f"
+    },
+    "thumbnail": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/Thumbnail_SEB-05.png",
+     "type": "image/png",
+     "roles": [
+      "thumbnail"
+     ],
+     "created": "2025-07-18T18:06:34",
+     "updated": "2025-07-18T18:06:34",
+     "bdc:size": 83415,
+     "checksum:multihash": "1220151c632e7b8c91dbd863c6ea0aee122d63b8994d85494927ef5441341c4ee664"
+    }
+   },
+   "properties": {
+    "datetime": "2006-01-01T00:00:00.000000Z",
+    "start_datetime": "2006-01-01T00:00:00.000000Z",
+    "end_datetime": "2040-12-31T00:00:00.000000Z",
+    "created": "2025-07-18T18:06:34.619531Z",
+    "updated": "2025-07-18T18:06:34.618590Z",
+    "eo:cloud_cover": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "SEB_05_INPE_Eta_HadGEM2_ES_RCP8.5_r1i1p1_INPE_Eta_v1_day_2006-2040",
+   "collection": "EtaCCDay_CMIP5-1",
+   "stac_version": "1.0.0",
+   "stac_extensions": [
+    "https://stac-extensions.github.io/eo/v1.0.0/schema.json"
+   ],
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -54.2,
+       -26.8
+      ],
+      [
+       -34.84,
+       -26.8
+      ],
+      [
+       -34.84,
+       -12.15
+      ],
+      [
+       -54.2,
+       -12.15
+      ],
+      [
+       -54.2,
+       -26.8
+      ]
+     ]
+    ]
+   },
+   "bbox": [
+    -54.2,
+    -26.8,
+    -34.84,
+    -12.15
+   ],
+   "assets": {
+    "pr": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/pr/pr_SEB-05_INPE-Eta-HadGEM2-ES_RCP8.5_r1i1p1_INPE-Eta_v1_day_2006010100-2040123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:34",
+     "updated": "2025-07-18T18:06:34",
+     "bdc:size": 1671653887,
+     "checksum:multihash": "122057bc09970604ebdefba69eb91bc8a26f4ae765acc000811b3f235f242d0ec1ce"
+    },
+    "tas": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/tas/tas_SEB-05_INPE-Eta-HadGEM2-ES_RCP8.5_r1i1p1_INPE-Eta_v1_day_2006010100-2040123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:34",
+     "updated": "2025-07-18T18:06:34",
+     "bdc:size": 2635900815,
+     "checksum:multihash": "1220229a7fdba2614e636ab2745cf3bb5cd2b37496f10ba35026475fb0ed8f523cf5"
+    },
+    "tgrz": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/tgrz/tgrz_SEB-05_INPE-Eta-HadGEM2-ES_RCP8.5_r1i1p1_INPE-Eta_v1_day_2006010100-2040123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:34",
+     "updated": "2025-07-18T18:06:34",
+     "bdc:size": 2312955641,
+     "checksum:multihash": "1220681c7be4c3faac6cc3c82a2dcdc83d4d192ffb7b269ad60db528271c5a3b6a84"
+    },
+    "thumbnail": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/Thumbnail_SEB-05.png",
+     "type": "image/png",
+     "roles": [
+      "thumbnail"
+     ],
+     "created": "2025-07-18T18:06:34",
+     "updated": "2025-07-18T18:06:34",
+     "bdc:size": 83415,
+     "checksum:multihash": "1220151c632e7b8c91dbd863c6ea0aee122d63b8994d85494927ef5441341c4ee664"
+    }
+   },
+   "properties": {
+    "datetime": "2006-01-01T00:00:00.000000Z",
+    "start_datetime": "2006-01-01T00:00:00.000000Z",
+    "end_datetime": "2040-12-31T00:00:00.000000Z",
+    "created": "2025-07-18T18:06:34.656848Z",
+    "updated": "2025-07-18T18:06:34.655729Z",
+    "eo:cloud_cover": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "SAM_20_CCCma_CanESM2_rcp45_r1i1p1_INPE_Eta_v1_day_2006-2040",
+   "collection": "EtaCCDay_CMIP5-1",
+   "stac_version": "1.0.0",
+   "stac_extensions": [
+    "https://stac-extensions.github.io/eo/v1.0.0/schema.json"
+   ],
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -100.0,
+       -50.0
+      ],
+      [
+       -29.2,
+       -50.0
+      ],
+      [
+       -29.2,
+       27.79
+      ],
+      [
+       -100.0,
+       27.79
+      ],
+      [
+       -100.0,
+       -50.0
+      ]
+     ]
+    ]
+   },
+   "bbox": [
+    -100.0,
+    -50.0,
+    -29.2,
+    27.79
+   ],
+   "assets": {
+    "pr": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/pr/pr_SAM-20_CCCma-CanESM2_rcp45_r1i1p1_INPE-Eta_v1_day_2006010100-2040123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:34",
+     "updated": "2025-07-18T18:06:34",
+     "bdc:size": 4646897108,
+     "checksum:multihash": "122035248cd15fc9cb50d77700206fa80d82dff0f9cf3145d3d08c5938d9d321a9ff"
+    },
+    "tas": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/tas/tas_SAM-20_CCCma-CanESM2_rcp45_r1i1p1_INPE-Eta_v1_day_2006010100-2040123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:34",
+     "updated": "2025-07-18T18:06:34",
+     "bdc:size": 3760952422,
+     "checksum:multihash": "1220498bb3233cf09f52fc1a3080d3e96accbe70cfe1b21fc72aa7e47172a70a7954"
+    },
+    "tgrz": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/tgrz/tgrz_SAM-20_CCCma-CanESM2_rcp45_r1i1p1_INPE-Eta_v1_day_2006010100-2040123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:34",
+     "updated": "2025-07-18T18:06:34",
+     "bdc:size": 1479781360,
+     "checksum:multihash": "1220b9c2ac93438a691eabb09f4af8e86a34fc9f49b847b91547e027191502e729c0"
+    },
+    "thumbnail": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/Thumbnail_SAM-20.png",
+     "type": "image/png",
+     "roles": [
+      "thumbnail"
+     ],
+     "created": "2025-07-18T18:06:34",
+     "updated": "2025-07-18T18:06:34",
+     "bdc:size": 269497,
+     "checksum:multihash": "12203bc66e99c26e708165e9b3e970e5e47b9e4084244d17eb653c84e220bcc1e8d1"
+    }
+   },
+   "properties": {
+    "datetime": "2006-01-01T00:00:00.000000Z",
+    "start_datetime": "2006-01-01T00:00:00.000000Z",
+    "end_datetime": "2040-12-31T00:00:00.000000Z",
+    "created": "2025-07-18T18:06:34.909899Z",
+    "updated": "2025-07-18T18:06:34.908931Z",
+    "eo:cloud_cover": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "SAM_20_CCCma_CanESM2_rcp85_r1i1p1_INPE_Eta_v1_day_2006-2040",
+   "collection": "EtaCCDay_CMIP5-1",
+   "stac_version": "1.0.0",
+   "stac_extensions": [
+    "https://stac-extensions.github.io/eo/v1.0.0/schema.json"
+   ],
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -100.0,
+       -50.0
+      ],
+      [
+       -29.2,
+       -50.0
+      ],
+      [
+       -29.2,
+       27.79
+      ],
+      [
+       -100.0,
+       27.79
+      ],
+      [
+       -100.0,
+       -50.0
+      ]
+     ]
+    ]
+   },
+   "bbox": [
+    -100.0,
+    -50.0,
+    -29.2,
+    27.79
+   ],
+   "assets": {
+    "pr": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/pr/pr_SAM-20_CCCma-CanESM2_rcp85_r1i1p1_INPE-Eta_v1_day_2006010100-2040123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:34",
+     "updated": "2025-07-18T18:06:34",
+     "bdc:size": 4641507801,
+     "checksum:multihash": "12206f45adcc2244ca59904893f65b3a987c97012a9d69071c2e6ed6e6cf8374f0e9"
+    },
+    "tas": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/tas/tas_SAM-20_CCCma-CanESM2_rcp85_r1i1p1_INPE-Eta_v1_day_2006010100-2040123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:34",
+     "updated": "2025-07-18T18:06:34",
+     "bdc:size": 3763657373,
+     "checksum:multihash": "12203c40c99f48888cc1775d00217380529e325b8cbaeb34de879866a64344b8855e"
+    },
+    "tgrz": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/tgrz/tgrz_SAM-20_CCCma-CanESM2_rcp85_r1i1p1_INPE-Eta_v1_day_2006010100-2040123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:34",
+     "updated": "2025-07-18T18:06:34",
+     "bdc:size": 1483429292,
+     "checksum:multihash": "1220bd789ae94150feca82c9ae0ade2551fb0061dfbd3d3586134154a314a7815f3f"
+    },
+    "thumbnail": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/Thumbnail_SAM-20.png",
+     "type": "image/png",
+     "roles": [
+      "thumbnail"
+     ],
+     "created": "2025-07-18T18:06:34",
+     "updated": "2025-07-18T18:06:34",
+     "bdc:size": 269497,
+     "checksum:multihash": "12203bc66e99c26e708165e9b3e970e5e47b9e4084244d17eb653c84e220bcc1e8d1"
+    }
+   },
+   "properties": {
+    "datetime": "2006-01-01T00:00:00.000000Z",
+    "start_datetime": "2006-01-01T00:00:00.000000Z",
+    "end_datetime": "2040-12-31T00:00:00.000000Z",
+    "created": "2025-07-18T18:06:34.943905Z",
+    "updated": "2025-07-18T18:06:34.942925Z",
+    "eo:cloud_cover": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "SAM_20_INPE_BESM_rcp45_r1i1p1_INPE_Eta_v1_day_2006-2040",
+   "collection": "EtaCCDay_CMIP5-1",
+   "stac_version": "1.0.0",
+   "stac_extensions": [
+    "https://stac-extensions.github.io/eo/v1.0.0/schema.json"
+   ],
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -100.0,
+       -50.0
+      ],
+      [
+       -29.2,
+       -50.0
+      ],
+      [
+       -29.2,
+       27.79
+      ],
+      [
+       -100.0,
+       27.79
+      ],
+      [
+       -100.0,
+       -50.0
+      ]
+     ]
+    ]
+   },
+   "bbox": [
+    -100.0,
+    -50.0,
+    -29.2,
+    27.79
+   ],
+   "assets": {
+    "pr": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/pr/pr_SAM-20_INPE-BESM_rcp45_r1i1p1_INPE-Eta_v1_day_2006010100-2040123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:34",
+     "updated": "2025-07-18T18:06:34",
+     "bdc:size": 4622293421,
+     "checksum:multihash": "122011d0678222573774a56768df575d2a9b1548582970cb8c7ec9443067f31b097b"
+    },
+    "tas": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/tas/tas_SAM-20_INPE-BESM_rcp45_r1i1p1_INPE-Eta_v1_day_2006010100-2040123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:34",
+     "updated": "2025-07-18T18:06:34",
+     "bdc:size": 3735865470,
+     "checksum:multihash": "122047504351a03c21ffdfca4fa1e1b72a79fc7e855915422794163ae3a19c529f21"
+    },
+    "tgrz": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/tgrz/tgrz_SAM-20_INPE-BESM_rcp45_r1i1p1_INPE-Eta_v1_day_2006010100-2040123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:34",
+     "updated": "2025-07-18T18:06:34",
+     "bdc:size": 1993576530,
+     "checksum:multihash": "12200ddc10f1723da6edf89266366ff2fc2ecc794dfa2371f0c60b78f432b0f71213"
+    },
+    "thumbnail": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/Thumbnail_SAM-20.png",
+     "type": "image/png",
+     "roles": [
+      "thumbnail"
+     ],
+     "created": "2025-07-18T18:06:34",
+     "updated": "2025-07-18T18:06:34",
+     "bdc:size": 269497,
+     "checksum:multihash": "12203bc66e99c26e708165e9b3e970e5e47b9e4084244d17eb653c84e220bcc1e8d1"
+    }
+   },
+   "properties": {
+    "datetime": "2006-01-01T00:00:00.000000Z",
+    "start_datetime": "2006-01-01T00:00:00.000000Z",
+    "end_datetime": "2040-12-31T00:00:00.000000Z",
+    "created": "2025-07-18T18:06:34.989266Z",
+    "updated": "2025-07-18T18:06:34.988340Z",
+    "eo:cloud_cover": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "SAM_20_INPE_BESM_rcp85_r1i1p1_INPE_Eta_v1_day_2006-2040",
+   "collection": "EtaCCDay_CMIP5-1",
+   "stac_version": "1.0.0",
+   "stac_extensions": [
+    "https://stac-extensions.github.io/eo/v1.0.0/schema.json"
+   ],
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -100.0,
+       -50.0
+      ],
+      [
+       -29.2,
+       -50.0
+      ],
+      [
+       -29.2,
+       27.79
+      ],
+      [
+       -100.0,
+       27.79
+      ],
+      [
+       -100.0,
+       -50.0
+      ]
+     ]
+    ]
+   },
+   "bbox": [
+    -100.0,
+    -50.0,
+    -29.2,
+    27.79
+   ],
+   "assets": {
+    "pr": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/pr/pr_SAM-20_INPE-BESM_rcp85_r1i1p1_INPE-Eta_v1_day_2006010100-2040123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:35",
+     "updated": "2025-07-18T18:06:35",
+     "bdc:size": 4552253045,
+     "checksum:multihash": "1220cd770f0beea6ccfc2e50b0112acec307ae5547e2726ca5b0e054ab9fa9fccb80"
+    },
+    "tas": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/tas/tas_SAM-20_INPE-BESM_rcp85_r1i1p1_INPE-Eta_v1_day_2006010100-2040123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:35",
+     "updated": "2025-07-18T18:06:35",
+     "bdc:size": 3737310876,
+     "checksum:multihash": "1220e05ff6fb2ef5067df8dd6a35bd1050c71984d716cb54fd4a53e3edf6aeb20da3"
+    },
+    "tgrz": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/tgrz/tgrz_SAM-20_INPE-BESM_rcp85_r1i1p1_INPE-Eta_v1_day_2006010100-2040123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:35",
+     "updated": "2025-07-18T18:06:35",
+     "bdc:size": 1996118711,
+     "checksum:multihash": "12202ec5d3604b077dd9d777c6b36b94f89ac5041839b31816c7ec6247d2fbfef249"
+    },
+    "thumbnail": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/Thumbnail_SAM-20.png",
+     "type": "image/png",
+     "roles": [
+      "thumbnail"
+     ],
+     "created": "2025-07-18T18:06:35",
+     "updated": "2025-07-18T18:06:35",
+     "bdc:size": 269497,
+     "checksum:multihash": "12203bc66e99c26e708165e9b3e970e5e47b9e4084244d17eb653c84e220bcc1e8d1"
+    }
+   },
+   "properties": {
+    "datetime": "2006-01-01T00:00:00.000000Z",
+    "start_datetime": "2006-01-01T00:00:00.000000Z",
+    "end_datetime": "2040-12-31T00:00:00.000000Z",
+    "created": "2025-07-18T18:06:35.022124Z",
+    "updated": "2025-07-18T18:06:35.021334Z",
+    "eo:cloud_cover": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "SAM_20_MIROC_MIROC5_rcp45_r1i1p1_INPE_Eta_v1_day_2006-2040",
+   "collection": "EtaCCDay_CMIP5-1",
+   "stac_version": "1.0.0",
+   "stac_extensions": [
+    "https://stac-extensions.github.io/eo/v1.0.0/schema.json"
+   ],
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -100.0,
+       -50.0
+      ],
+      [
+       -29.2,
+       -50.0
+      ],
+      [
+       -29.2,
+       27.79
+      ],
+      [
+       -100.0,
+       27.79
+      ],
+      [
+       -100.0,
+       -50.0
+      ]
+     ]
+    ]
+   },
+   "bbox": [
+    -100.0,
+    -50.0,
+    -29.2,
+    27.79
+   ],
+   "assets": {
+    "pr": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/pr/pr_SAM-20_MIROC-MIROC5_rcp45_r1i1p1_INPE-Eta_v1_day_2006010100-2040123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:35",
+     "updated": "2025-07-18T18:06:35",
+     "bdc:size": 4799093543,
+     "checksum:multihash": "122058c5efa18d44d17829bf1c92fdeade4181586ddec4b4bef4a55f80920dd61785"
+    },
+    "tas": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/tas/tas_SAM-20_MIROC-MIROC5_rcp45_r1i1p1_INPE-Eta_v1_day_2006010100-2040123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:35",
+     "updated": "2025-07-18T18:06:35",
+     "bdc:size": 3727316019,
+     "checksum:multihash": "12201d9b49444d19d386802882924f39487c937c3609c834ff3dcce7f0910eb6076d"
+    },
+    "tgrz": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/tgrz/tgrz_SAM-20_MIROC-MIROC5_rcp45_r1i1p1_INPE-Eta_v1_day_2006010100-2040123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:35",
+     "updated": "2025-07-18T18:06:35",
+     "bdc:size": 1451067610,
+     "checksum:multihash": "12207b4c879cf196022c794bd3e3e19ea84abb761091598f843e46185ff8a2426804"
+    },
+    "thumbnail": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/Thumbnail_SAM-20.png",
+     "type": "image/png",
+     "roles": [
+      "thumbnail"
+     ],
+     "created": "2025-07-18T18:06:35",
+     "updated": "2025-07-18T18:06:35",
+     "bdc:size": 269497,
+     "checksum:multihash": "12203bc66e99c26e708165e9b3e970e5e47b9e4084244d17eb653c84e220bcc1e8d1"
+    }
+   },
+   "properties": {
+    "datetime": "2006-01-01T00:00:00.000000Z",
+    "start_datetime": "2006-01-01T00:00:00.000000Z",
+    "end_datetime": "2040-12-31T00:00:00.000000Z",
+    "created": "2025-07-18T18:06:35.067979Z",
+    "updated": "2025-07-18T18:06:35.067143Z",
+    "eo:cloud_cover": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "SAM_20_MIROC_MIROC5_rcp85_r1i1p1_INPE_Eta_v1_day_2006-2040",
+   "collection": "EtaCCDay_CMIP5-1",
+   "stac_version": "1.0.0",
+   "stac_extensions": [
+    "https://stac-extensions.github.io/eo/v1.0.0/schema.json"
+   ],
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -100.0,
+       -50.0
+      ],
+      [
+       -29.2,
+       -50.0
+      ],
+      [
+       -29.2,
+       27.79
+      ],
+      [
+       -100.0,
+       27.79
+      ],
+      [
+       -100.0,
+       -50.0
+      ]
+     ]
+    ]
+   },
+   "bbox": [
+    -100.0,
+    -50.0,
+    -29.2,
+    27.79
+   ],
+   "assets": {
+    "pr": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/pr/pr_SAM-20_MIROC-MIROC5_rcp85_r1i1p1_INPE-Eta_v1_day_2006010100-2040123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:35",
+     "updated": "2025-07-18T18:06:35",
+     "bdc:size": 4780901858,
+     "checksum:multihash": "1220f4423b8b97c356362457f301f05579d30515da18a96fb1f726cdac72ca642366"
+    },
+    "tas": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/tas/tas_SAM-20_MIROC-MIROC5_rcp85_r1i1p1_INPE-Eta_v1_day_2006010100-2040123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:35",
+     "updated": "2025-07-18T18:06:35",
+     "bdc:size": 3727499103,
+     "checksum:multihash": "1220f42a23b31eb66a7fe5835f3a6c915f21934cb4e606946ef3c07c1083adb64959"
+    },
+    "tgrz": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/tgrz/tgrz_SAM-20_MIROC-MIROC5_rcp85_r1i1p1_INPE-Eta_v1_day_2006010100-2040123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:35",
+     "updated": "2025-07-18T18:06:35",
+     "bdc:size": 1449843358,
+     "checksum:multihash": "1220dac4c1f4fd47213d42c9fb766517ec8e537db114d5b4461348f540071a028c24"
+    },
+    "thumbnail": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/Thumbnail_SAM-20.png",
+     "type": "image/png",
+     "roles": [
+      "thumbnail"
+     ],
+     "created": "2025-07-18T18:06:35",
+     "updated": "2025-07-18T18:06:35",
+     "bdc:size": 269497,
+     "checksum:multihash": "12203bc66e99c26e708165e9b3e970e5e47b9e4084244d17eb653c84e220bcc1e8d1"
+    }
+   },
+   "properties": {
+    "datetime": "2006-01-01T00:00:00.000000Z",
+    "start_datetime": "2006-01-01T00:00:00.000000Z",
+    "end_datetime": "2040-12-31T00:00:00.000000Z",
+    "created": "2025-07-18T18:06:35.099956Z",
+    "updated": "2025-07-18T18:06:35.099161Z",
+    "eo:cloud_cover": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "SAM_20_MOHC_HadGEM2_ES_RCP4.5_r1i1p1_INPE_Eta_v1_day_2006-2040",
+   "collection": "EtaCCDay_CMIP5-1",
+   "stac_version": "1.0.0",
+   "stac_extensions": [
+    "https://stac-extensions.github.io/eo/v1.0.0/schema.json"
+   ],
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -100.0,
+       -50.0
+      ],
+      [
+       -29.2,
+       -50.0
+      ],
+      [
+       -29.2,
+       27.79
+      ],
+      [
+       -100.0,
+       27.79
+      ],
+      [
+       -100.0,
+       -50.0
+      ]
+     ]
+    ]
+   },
+   "bbox": [
+    -100.0,
+    -50.0,
+    -29.2,
+    27.79
+   ],
+   "assets": {
+    "pr": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/pr/pr_SAM-20_MOHC-HadGEM2-ES_RCP4.5_r1i1p1_INPE-Eta_v1_day_2006010100-2040123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:35",
+     "updated": "2025-07-18T18:06:35",
+     "bdc:size": 4679738979,
+     "checksum:multihash": "12202fc1b5063658da0b44fcbb99efb7f8561106c7ff099543c9a692f6e3dedae0a6"
+    },
+    "tas": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/tas/tas_SAM-20_MOHC-HadGEM2-ES_RCP4.5_r1i1p1_INPE-Eta_v1_day_2006010100-2040123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:35",
+     "updated": "2025-07-18T18:06:35",
+     "bdc:size": 3693325649,
+     "checksum:multihash": "1220f36eb98c18611f6790b3081fcdeea017c9f6c88a30ff026a793a341074617055"
+    },
+    "tgrz": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/tgrz/tgrz_SAM-20_MOHC-HadGEM2-ES_RCP4.5_r1i1p1_INPE-Eta_v1_day_2006010100-2040123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:35",
+     "updated": "2025-07-18T18:06:35",
+     "bdc:size": 1442792983,
+     "checksum:multihash": "1220476f2faa18ae4a53b823d8450730ef04b86d6765dc49cf18b8bf23fcb415c913"
+    },
+    "thumbnail": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/Thumbnail_SAM-20.png",
+     "type": "image/png",
+     "roles": [
+      "thumbnail"
+     ],
+     "created": "2025-07-18T18:06:35",
+     "updated": "2025-07-18T18:06:35",
+     "bdc:size": 269497,
+     "checksum:multihash": "12203bc66e99c26e708165e9b3e970e5e47b9e4084244d17eb653c84e220bcc1e8d1"
+    }
+   },
+   "properties": {
+    "datetime": "2006-01-01T00:00:00.000000Z",
+    "start_datetime": "2006-01-01T00:00:00.000000Z",
+    "end_datetime": "2040-12-31T00:00:00.000000Z",
+    "created": "2025-07-18T18:06:35.143977Z",
+    "updated": "2025-07-18T18:06:35.143066Z",
+    "eo:cloud_cover": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "SAM_20_MOHC_HadGEM2_ES_RCP8.5_r1i1p1_INPE_Eta_v1_day_2006-2040",
+   "collection": "EtaCCDay_CMIP5-1",
+   "stac_version": "1.0.0",
+   "stac_extensions": [
+    "https://stac-extensions.github.io/eo/v1.0.0/schema.json"
+   ],
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -100.0,
+       -50.0
+      ],
+      [
+       -29.2,
+       -50.0
+      ],
+      [
+       -29.2,
+       27.79
+      ],
+      [
+       -100.0,
+       27.79
+      ],
+      [
+       -100.0,
+       -50.0
+      ]
+     ]
+    ]
+   },
+   "bbox": [
+    -100.0,
+    -50.0,
+    -29.2,
+    27.79
+   ],
+   "assets": {
+    "pr": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/pr/pr_SAM-20_MOHC-HadGEM2-ES_RCP8.5_r1i1p1_INPE-Eta_v1_day_2006010100-2040123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:35",
+     "updated": "2025-07-18T18:06:35",
+     "bdc:size": 4680859643,
+     "checksum:multihash": "12200020b7a0457833c76b60f2b7652e0374d8b0b2bd94710a02775cf44e1f7cc144"
+    },
+    "tas": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/tas/tas_SAM-20_MOHC-HadGEM2-ES_RCP8.5_r1i1p1_INPE-Eta_v1_day_2006010100-2040123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:35",
+     "updated": "2025-07-18T18:06:35",
+     "bdc:size": 3696858152,
+     "checksum:multihash": "12201a18a73a934e7f2ef51761d36aec111a5cec9a27f5e536dafe02e462990c6835"
+    },
+    "tgrz": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/tgrz/tgrz_SAM-20_MOHC-HadGEM2-ES_RCP8.5_r1i1p1_INPE-Eta_v1_day_2006010100-2040123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:35",
+     "updated": "2025-07-18T18:06:35",
+     "bdc:size": 1448827993,
+     "checksum:multihash": "122078bb3a8331ab156b626cf7c76a40963f47786376cf16e2cdb4613ff7a46ed7ce"
+    },
+    "thumbnail": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/Thumbnail_SAM-20.png",
+     "type": "image/png",
+     "roles": [
+      "thumbnail"
+     ],
+     "created": "2025-07-18T18:06:35",
+     "updated": "2025-07-18T18:06:35",
+     "bdc:size": 269497,
+     "checksum:multihash": "12203bc66e99c26e708165e9b3e970e5e47b9e4084244d17eb653c84e220bcc1e8d1"
+    }
+   },
+   "properties": {
+    "datetime": "2006-01-01T00:00:00.000000Z",
+    "start_datetime": "2006-01-01T00:00:00.000000Z",
+    "end_datetime": "2040-12-31T00:00:00.000000Z",
+    "created": "2025-07-18T18:06:35.176505Z",
+    "updated": "2025-07-18T18:06:35.175609Z",
+    "eo:cloud_cover": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "SEB_05_INPE_Eta_HadGEM2_ES_Historical_r1i1p1_INPE_Eta_v1_day_1961-2005",
+   "collection": "EtaCCDay_CMIP5-1",
+   "stac_version": "1.0.0",
+   "stac_extensions": [
+    "https://stac-extensions.github.io/eo/v1.0.0/schema.json"
+   ],
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -54.2,
+       -26.8
+      ],
+      [
+       -34.84,
+       -26.8
+      ],
+      [
+       -34.84,
+       -12.15
+      ],
+      [
+       -54.2,
+       -12.15
+      ],
+      [
+       -54.2,
+       -26.8
+      ]
+     ]
+    ]
+   },
+   "bbox": [
+    -54.2,
+    -26.8,
+    -34.84,
+    -12.15
+   ],
+   "assets": {
+    "pr": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/pr/pr_SEB-05_INPE-Eta-HadGEM2-ES_Historical_r1i1p1_INPE-Eta_v1_day_1961010100-2005123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:34",
+     "updated": "2025-07-18T18:06:34",
+     "bdc:size": 2648350343,
+     "checksum:multihash": "12209a24ad925fe76d0108a353beab5b483427fb7e4280cc9e91d6bb017c6df2d934"
+    },
+    "tas": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/tas/tas_SEB-05_INPE-Eta-HadGEM2-ES_Historical_r1i1p1_INPE-Eta_v1_day_1961010100-2005123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:34",
+     "updated": "2025-07-18T18:06:34",
+     "bdc:size": 3343084871,
+     "checksum:multihash": "12203181c6c7f16b34f35e61820d394f2951522370dd5c82712266fe5c6de29256f0"
+    },
+    "tgrz": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/tgrz/tgrz_SEB-05_INPE-Eta-HadGEM2-ES_Historical_r1i1p1_INPE-Eta_v1_day_1961010100-2005123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:34",
+     "updated": "2025-07-18T18:06:34",
+     "bdc:size": 2916109505,
+     "checksum:multihash": "1220fcd3259d6c1d273253c42fade6e9c49c3aed53c79d9ced20aa7c14d3012dc4b2"
+    },
+    "thumbnail": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/Thumbnail_SEB-05.png",
+     "type": "image/png",
+     "roles": [
+      "thumbnail"
+     ],
+     "created": "2025-07-18T18:06:34",
+     "updated": "2025-07-18T18:06:34",
+     "bdc:size": 83415,
+     "checksum:multihash": "1220151c632e7b8c91dbd863c6ea0aee122d63b8994d85494927ef5441341c4ee664"
+    }
+   },
+   "properties": {
+    "datetime": "1961-01-01T00:00:00.000000Z",
+    "start_datetime": "1961-01-01T00:00:00.000000Z",
+    "end_datetime": "2005-12-31T00:00:00.000000Z",
+    "created": "2025-07-18T18:06:34.594391Z",
+    "updated": "2025-07-18T18:06:34.591432Z",
+    "eo:cloud_cover": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "SAM_20_CCCma_CanESM2_historical_r1i1p1_INPE_Eta_v1_day_1961-2005",
+   "collection": "EtaCCDay_CMIP5-1",
+   "stac_version": "1.0.0",
+   "stac_extensions": [
+    "https://stac-extensions.github.io/eo/v1.0.0/schema.json"
+   ],
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -100.0,
+       -50.0
+      ],
+      [
+       -29.2,
+       -50.0
+      ],
+      [
+       -29.2,
+       27.79
+      ],
+      [
+       -100.0,
+       27.79
+      ],
+      [
+       -100.0,
+       -50.0
+      ]
+     ]
+    ]
+   },
+   "bbox": [
+    -100.0,
+    -50.0,
+    -29.2,
+    27.79
+   ],
+   "assets": {
+    "pr": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/pr/pr_SAM-20_CCCma-CanESM2_historical_r1i1p1_INPE-Eta_v1_day_1961010100-2005123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:34",
+     "updated": "2025-07-18T18:06:34",
+     "bdc:size": 6121104555,
+     "checksum:multihash": "122021a50ae910224cc5b9c11091fe245efa07cd6e9eef272e0c2f9cbd2b6b8bf600"
+    },
+    "tas": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/tas/tas_SAM-20_CCCma-CanESM2_historical_r1i1p1_INPE-Eta_v1_day_1961010100-2005123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:34",
+     "updated": "2025-07-18T18:06:34",
+     "bdc:size": 4833317766,
+     "checksum:multihash": "1220d6f56893cb008978bda237033e65d52ec9cb3a894b6a6103f52dbce3adbffb47"
+    },
+    "tgrz": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/tgrz/tgrz_SAM-20_CCCma-CanESM2_historical_r1i1p1_INPE-Eta_v1_day_1961010100-2005123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:34",
+     "updated": "2025-07-18T18:06:34",
+     "bdc:size": 1888053461,
+     "checksum:multihash": "1220c6021d43b50f18a0634ed7d335b3f3c611f8438a4bf967ede2e9530659293b06"
+    },
+    "thumbnail": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/Thumbnail_SAM-20.png",
+     "type": "image/png",
+     "roles": [
+      "thumbnail"
+     ],
+     "created": "2025-07-18T18:06:34",
+     "updated": "2025-07-18T18:06:34",
+     "bdc:size": 269497,
+     "checksum:multihash": "12203bc66e99c26e708165e9b3e970e5e47b9e4084244d17eb653c84e220bcc1e8d1"
+    }
+   },
+   "properties": {
+    "datetime": "1961-01-01T00:00:00.000000Z",
+    "start_datetime": "1961-01-01T00:00:00.000000Z",
+    "end_datetime": "2005-12-31T00:00:00.000000Z",
+    "created": "2025-07-18T18:06:34.898297Z",
+    "updated": "2025-07-18T18:06:34.897428Z",
+    "eo:cloud_cover": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "SAM_20_INPE_BESM_historical_r1i1p1_INPE_Eta_v1_day_1961-2005",
+   "collection": "EtaCCDay_CMIP5-1",
+   "stac_version": "1.0.0",
+   "stac_extensions": [
+    "https://stac-extensions.github.io/eo/v1.0.0/schema.json"
+   ],
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -100.0,
+       -50.0
+      ],
+      [
+       -29.2,
+       -50.0
+      ],
+      [
+       -29.2,
+       27.79
+      ],
+      [
+       -100.0,
+       27.79
+      ],
+      [
+       -100.0,
+       -50.0
+      ]
+     ]
+    ]
+   },
+   "bbox": [
+    -100.0,
+    -50.0,
+    -29.2,
+    27.79
+   ],
+   "assets": {
+    "pr": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/pr/pr_SAM-20_INPE-BESM_historical_r1i1p1_INPE-Eta_v1_day_1961010100-2005123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:34",
+     "updated": "2025-07-18T18:06:34",
+     "bdc:size": 6034018808,
+     "checksum:multihash": "122008019fc92856524601186c65ef36de25ed8dd7469e112e66f3f746911d05bc95"
+    },
+    "tas": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/tas/tas_SAM-20_INPE-BESM_historical_r1i1p1_INPE-Eta_v1_day_1961010100-2005123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:34",
+     "updated": "2025-07-18T18:06:34",
+     "bdc:size": 4814662154,
+     "checksum:multihash": "1220f8fa22b9fd29d9c9233d2407e856c6ef80dee704d7ddb6bc73c83c18db048e77"
+    },
+    "tgrz": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/tgrz/tgrz_SAM-20_INPE-BESM_historical_r1i1p1_INPE-Eta_v1_day_1961010100-2005123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:34",
+     "updated": "2025-07-18T18:06:34",
+     "bdc:size": 2562110041,
+     "checksum:multihash": "12200c6c2ed7913592cbb107e6ac0ee3007b7fce9c6961f52f8e83ce0d5054cc3376"
+    },
+    "thumbnail": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/Thumbnail_SAM-20.png",
+     "type": "image/png",
+     "roles": [
+      "thumbnail"
+     ],
+     "created": "2025-07-18T18:06:34",
+     "updated": "2025-07-18T18:06:34",
+     "bdc:size": 269497,
+     "checksum:multihash": "12203bc66e99c26e708165e9b3e970e5e47b9e4084244d17eb653c84e220bcc1e8d1"
+    }
+   },
+   "properties": {
+    "datetime": "1961-01-01T00:00:00.000000Z",
+    "start_datetime": "1961-01-01T00:00:00.000000Z",
+    "end_datetime": "2005-12-31T00:00:00.000000Z",
+    "created": "2025-07-18T18:06:34.977869Z",
+    "updated": "2025-07-18T18:06:34.976976Z",
+    "eo:cloud_cover": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "SAM_20_MIROC_MIROC5_historical_r1i1p1_INPE_Eta_v1_day_1961-2005",
+   "collection": "EtaCCDay_CMIP5-1",
+   "stac_version": "1.0.0",
+   "stac_extensions": [
+    "https://stac-extensions.github.io/eo/v1.0.0/schema.json"
+   ],
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -100.0,
+       -50.0
+      ],
+      [
+       -29.2,
+       -50.0
+      ],
+      [
+       -29.2,
+       27.79
+      ],
+      [
+       -100.0,
+       27.79
+      ],
+      [
+       -100.0,
+       -50.0
+      ]
+     ]
+    ]
+   },
+   "bbox": [
+    -100.0,
+    -50.0,
+    -29.2,
+    27.79
+   ],
+   "assets": {
+    "pr": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/pr/pr_SAM-20_MIROC-MIROC5_historical_r1i1p1_INPE-Eta_v1_day_1961010100-2005123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:35",
+     "updated": "2025-07-18T18:06:35",
+     "bdc:size": 6362483203,
+     "checksum:multihash": "122008082b22a28a610c95d94d667808eee304879cdfb04f203b9358eb246efdbb5c"
+    },
+    "tas": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/tas/tas_SAM-20_MIROC-MIROC5_historical_r1i1p1_INPE-Eta_v1_day_1961010100-2005123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:35",
+     "updated": "2025-07-18T18:06:35",
+     "bdc:size": 4797846355,
+     "checksum:multihash": "122054b3b00536c7819f8d41d6741827f55ba41addbf7b7adb45bf915ee9b27eb40e"
+    },
+    "tgrz": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/tgrz/tgrz_SAM-20_MIROC-MIROC5_historical_r1i1p1_INPE-Eta_v1_day_1961010100-2005123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:35",
+     "updated": "2025-07-18T18:06:35",
+     "bdc:size": 1863947192,
+     "checksum:multihash": "12207e294e858470e96e24d6a8c8242b2f077e9e393ac57884e7a8a7aacefa840f7d"
+    },
+    "thumbnail": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/Thumbnail_SAM-20.png",
+     "type": "image/png",
+     "roles": [
+      "thumbnail"
+     ],
+     "created": "2025-07-18T18:06:35",
+     "updated": "2025-07-18T18:06:35",
+     "bdc:size": 269497,
+     "checksum:multihash": "12203bc66e99c26e708165e9b3e970e5e47b9e4084244d17eb653c84e220bcc1e8d1"
+    }
+   },
+   "properties": {
+    "datetime": "1961-01-01T00:00:00.000000Z",
+    "start_datetime": "1961-01-01T00:00:00.000000Z",
+    "end_datetime": "2005-12-31T00:00:00.000000Z",
+    "created": "2025-07-18T18:06:35.057373Z",
+    "updated": "2025-07-18T18:06:35.056442Z",
+    "eo:cloud_cover": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "SAM_20_MOHC_HadGEM2_ES_Historical_r1i1p1_INPE_Eta_v1_day_1961-2005",
+   "collection": "EtaCCDay_CMIP5-1",
+   "stac_version": "1.0.0",
+   "stac_extensions": [
+    "https://stac-extensions.github.io/eo/v1.0.0/schema.json"
+   ],
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -100.0,
+       -50.0
+      ],
+      [
+       -29.2,
+       -50.0
+      ],
+      [
+       -29.2,
+       27.79
+      ],
+      [
+       -100.0,
+       27.79
+      ],
+      [
+       -100.0,
+       -50.0
+      ]
+     ]
+    ]
+   },
+   "bbox": [
+    -100.0,
+    -50.0,
+    -29.2,
+    27.79
+   ],
+   "assets": {
+    "pr": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/pr/pr_SAM-20_MOHC-HadGEM2-ES_Historical_r1i1p1_INPE-Eta_v1_day_1961010100-2005123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:35",
+     "updated": "2025-07-18T18:06:35",
+     "bdc:size": 6206517747,
+     "checksum:multihash": "12203baac3b305beed4ea16d922fd9af0a2756a0b8dc99578b47e60b21075cd25dde"
+    },
+    "tas": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/tas/tas_SAM-20_MOHC-HadGEM2-ES_Historical_r1i1p1_INPE-Eta_v1_day_1961010100-2005123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:35",
+     "updated": "2025-07-18T18:06:35",
+     "bdc:size": 4747926219,
+     "checksum:multihash": "12202cad7c6721701717401846225c4068b4de93d6555a4e731aaa7af9684ca272b7"
+    },
+    "tgrz": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/tgrz/tgrz_SAM-20_MOHC-HadGEM2-ES_Historical_r1i1p1_INPE-Eta_v1_day_1961010100-2005123100.nc",
+     "type": "application/x-netcdf",
+     "roles": [
+      "data"
+     ],
+     "created": "2025-07-18T18:06:35",
+     "updated": "2025-07-18T18:06:35",
+     "bdc:size": 1847892546,
+     "checksum:multihash": "1220c9960df9f9351ba8c5214aa9b87920aec691be50fba9653f88e3e5814f150144"
+    },
+    "thumbnail": {
+     "href": "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5/Thumbnail_SAM-20.png",
+     "type": "image/png",
+     "roles": [
+      "thumbnail"
+     ],
+     "created": "2025-07-18T18:06:35",
+     "updated": "2025-07-18T18:06:35",
+     "bdc:size": 269497,
+     "checksum:multihash": "12203bc66e99c26e708165e9b3e970e5e47b9e4084244d17eb653c84e220bcc1e8d1"
+    }
+   },
+   "properties": {
+    "datetime": "1961-01-01T00:00:00.000000Z",
+    "start_datetime": "1961-01-01T00:00:00.000000Z",
+    "end_datetime": "2005-12-31T00:00:00.000000Z",
+    "created": "2025-07-18T18:06:35.133247Z",
+    "updated": "2025-07-18T18:06:35.132251Z",
+    "eo:cloud_cover": null
+   }
+  }
+ ]
+}
