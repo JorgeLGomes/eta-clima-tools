@@ -16,7 +16,7 @@ A leitura remota por blocos HDF5, o cache e as conversões vêm do
 [netcdf-subset-tools](https://github.com/JorgeLGomes/netcdf-subset-tools), usado
 como biblioteca base.
 
-> Estado: versão inicial (0.1.0.dev0). O recorte, os dois modos de leitura, as
+> Estado: versão 0.1.0. O recorte, os dois modos de leitura, as
 > agregações, as climatologias, as anomalias, os índices ETCCDI, o conjunto de
 > simulações do Eta e a API HTTP já funcionam.
 
@@ -39,7 +39,7 @@ no fim.
 ## Instalação
 
 ```bash
-pip install "eta-clima-tools[all] @ git+https://github.com/JorgeLGomes/eta-clima-tools"
+pip install "eta-clima-tools[all] @ git+https://github.com/JorgeLGomes/eta-clima-tools@v0.1.0"
 ```
 
 O extra `[gis]` traz o rasterio (tif, cog, xml, wms) e o `[mapas]`, o matplotlib (png).
@@ -132,7 +132,7 @@ anomalias, `_concordancia`.
 ## API HTTP
 
 ```bash
-pip install "eta-clima-tools[api] @ git+https://github.com/JorgeLGomes/eta-clima-tools"
+pip install "eta-clima-tools[api] @ git+https://github.com/JorgeLGomes/eta-clima-tools@v0.1.0"
 uvicorn eta_clima_tools.api:app --host 0.0.0.0 --port 8000
 # ou: docker build -t eta-clima-api . && docker run -p 8000:8000 -v $PWD/dados:/dados eta-clima-api
 ```
