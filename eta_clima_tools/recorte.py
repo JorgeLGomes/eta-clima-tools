@@ -43,7 +43,7 @@ def nome_saida(variavel, dominio, gcm, cenario, plano, area: Area | None) -> str
     lugar = ""
     if area and area.lon_min is not None and area.lon_min == area.lon_max and area.lat_min == area.lat_max:
         lugar = f"_p{area.lon_min:g}_{area.lat_min:g}"
-    return (f"{variavel}_{dominio}_{gcm}_{cenario}_{tempo.rotulo(t0)[:8]}-{tempo.rotulo(t1)[:8]}"
+    return (f"{variavel}_{dominio}_{catalogo.simulacao(gcm)}_{cenario}_{tempo.rotulo(t0)[:8]}-{tempo.rotulo(t1)[:8]}"
             f"{lugar}.nc")
 
 

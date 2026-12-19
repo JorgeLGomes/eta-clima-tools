@@ -185,14 +185,15 @@ def gravar(obj, caminho: str, global_attrs: dict | None = None) -> str:
 
 
 def conjunto(membros: dict, anomalia: bool = False) -> xr.Dataset:
-    """Estatísticas do conjunto de GCMs: média, desvio padrão, mínimo e máximo e, para
-    anomalias, a concordância de sinal (% dos GCMs com o mesmo sinal da média).
+    """Estatísticas de um conjunto de simulações do modelo Eta (membros nomeados pela
+    simulação, ex.: Eta-BESM, Eta-HadGEM2-ES): média, desvio padrão, mínimo e máximo e,
+    para anomalias, a concordância de sinal (% dos membros com o mesmo sinal da média).
 
-    Os GCMs podem ter calendários diferentes (360_day no HadGEM2-ES): os campos são
-    casados mês com mês (ou estação com estação), e o eixo de tempo do resultado é o
-    do primeiro GCM."""
+    Os membros podem ter calendários diferentes (360_day no Eta-HadGEM2-ES, herdado do
+    modelo forçante): os campos são casados mês com mês (ou estação com estação), e o
+    eixo de tempo do resultado é o do primeiro membro."""
     if len(membros) < 2:
-        raise ClimaError("o conjunto precisa de pelo menos 2 GCMs")
+        raise ClimaError("o conjunto precisa de pelo menos 2 simulações do Eta")
     nomes = list(membros)
     ref = membros[nomes[0]]
     meses = [t.month for t in ref.indexes["time"]]
@@ -209,30 +210,30 @@ def conjunto(membros: dict, anomalia: bool = False) -> xr.Dataset:
                 raise ClimaError(f"{g}: grade diferente da de {nomes[0]} na dimensão {d}")
         m = m.drop_vars([c for c in m.coords if c not in m.dims], errors="ignore")
         alinhados.append(m.assign_coords({d: ref[d] for d in ref.dims if d in ref.coords}))
-    pilha = xr.concat(alinhados, dim=xr.DataArray(nomes, dims="gcm", name="gcm"))
+    pilha = xr.concat(alinhados, dim=xr.DataArray(nomes, dims="membro", name="membro"))
     nome = ref.name or "valor"
     unid = ref.attrs.get("units", "")
     base_attrs = {k: v for k, v in ref.attrs.items() if k not in ("long_name", "units")}
     ln = ref.attrs.get("long_name", nome)
     ds = xr.Dataset({
-        f"{nome}_media": pilha.mean("gcm", skipna=False).assign_attrs(
-            {**base_attrs, "long_name": f"média do conjunto: {ln}", "units": unid}),
-        f"{nome}_desvio": pilha.std("gcm", ddof=1, skipna=False).assign_attrs(
-            {"long_name": f"desvio padrão entre os GCMs: {ln}", "units": unid}),
-        f"{nome}_min": pilha.min("gcm", skipna=False).assign_attrs(
-            {"long_name": f"mínimo entre os GCMs: {ln}", "units": unid}),
-        f"{nome}_max": pilha.max("gcm", skipna=False).assign_attrs(
-            {"long_name": f"máximo entre os GCMs: {ln}", "units": unid}),
+        f"{nome}_media": pilha.mean("membro", skipna=False).assign_attrs(
+            {**base_attrs, "long_name": f"média do conjunto Eta: {ln}", "units": unid}),
+        f"{nome}_desvio": pilha.std("membro", ddof=1, skipna=False).assign_attrs(
+            {"long_name": f"desvio padrão entre as simulações do conjunto Eta: {ln}", "units": unid}),
+        f"{nome}_min": pilha.min("membro", skipna=False).assign_attrs(
+            {"long_name": f"mínimo entre as simulações do conjunto Eta: {ln}", "units": unid}),
+        f"{nome}_max": pilha.max("membro", skipna=False).assign_attrs(
+            {"long_name": f"máximo entre as simulações do conjunto Eta: {ln}", "units": unid}),
     })
     if anomalia:
         sinal = np.sign(ds[f"{nome}_media"])
-        conc = 100.0 * (np.sign(pilha) == sinal).sum("gcm") / len(nomes)
+        conc = 100.0 * (np.sign(pilha) == sinal).sum("membro") / len(nomes)
         ds[f"{nome}_concordancia"] = conc.where(ds[f"{nome}_media"].notnull()).assign_attrs(
-            {"long_name": f"concordância de sinal entre os GCMs: {ln}", "units": "%"})
+            {"long_name": f"concordância de sinal entre as simulações do conjunto Eta: {ln}", "units": "%"})
     if "limite_fim" in ref.coords:
         ds = ds.assign_coords(limite_fim=ref["limite_fim"])
     if "estacao" in ref.coords:
         ds = ds.assign_coords(estacao=ref["estacao"])
-    ds.attrs["gcms"] = ", ".join(nomes)
-    ds.attrs["n_gcms"] = len(nomes)
+    ds.attrs["membros"] = ", ".join(nomes)
+    ds.attrs["n_membros"] = len(nomes)
     return ds

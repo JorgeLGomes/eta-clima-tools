@@ -3,17 +3,21 @@
 Extração, conversão e serviços climáticos para as projeções do modelo Eta
 publicadas no [data.inpe.br](https://data.inpe.br/dados/modelo-eta/).
 
-A descoberta dos arquivos é feita pelo catálogo STAC (coleção `EtaCCDay_CMIP5-1`):
-4 GCMs (BESM, CanESM2, MIROC5, HadGEM2-ES) no domínio SAM-20 e o HadGEM2-ES no
-SEB-05, cenários historical, RCP4.5 e RCP8.5, de 1961 a 2099, com cerca de 37
-variáveis diárias.
+Os dados são simulações do modelo regional Eta (INPE). Cada simulação recebe as
+condições de contorno de um modelo global do CMIP5 (o modelo forçante) e é
+identificada por ele: no domínio SAM-20 (20 km), Eta-BESM, Eta-CanESM2, Eta-MIROC5 e
+Eta-HadGEM2-ES; no SEB-05 (5 km), Eta-HadGEM2-ES. Cenários historical, RCP4.5 e
+RCP8.5, de 1961 a 2099, com cerca de 37 variáveis diárias. A descoberta dos arquivos
+é feita pelo catálogo STAC (coleção `EtaCCDay_CMIP5-1`).
+
+Nos comandos, `--simulacao` (ou `-g`) escolhe a simulação: `Eta-BESM` ou só `BESM`.
 
 A leitura remota por blocos HDF5, o cache e as conversões vêm do
 [netcdf-subset-tools](https://github.com/JorgeLGomes/netcdf-subset-tools), usado
 como biblioteca base.
 
 > Estado: versão inicial (0.1.0.dev0). O recorte, os dois modos de leitura, as
-> agregações, as climatologias, as anomalias, os índices ETCCDI e o conjunto de GCMs
+> agregações, as climatologias, as anomalias, os índices ETCCDI e o conjunto de simulações do Eta
 > já funcionam. A API HTTP vem na próxima etapa.
 
 ## Dois modos de leitura
@@ -45,25 +49,25 @@ O extra `[gis]` traz o rasterio (tif, cog, xml, wms) e o `[mapas]`, o matplotlib
 ```bash
 # o que existe no catálogo
 eta-clima catalogo
-eta-clima variaveis -d SAM-20 -g BESM -c rcp45
+eta-clima variaveis -d SAM-20 -g Eta-BESM -c rcp45
 
 # layout dos blocos, calendário e custo de uma série num ponto
-eta-clima info -v pr -d SEB-05 -g HadGEM2-ES -c rcp45 -p 2071
+eta-clima info -v pr -d SEB-05 -g Eta-HadGEM2-ES -c rcp45 -p 2071
 
-# chuva sobre SP em fevereiro de 2071 (o HadGEM2-ES usa o calendário 360_day: 30/02 existe)
-eta-clima recorte -v pr -d SEB-05 -g HadGEM2-ES -c rcp45 \
+# chuva sobre SP em fevereiro de 2071 (o Eta-HadGEM2-ES usa o calendário 360_day: 30/02 existe)
+eta-clima recorte -v pr -d SEB-05 -g Eta-HadGEM2-ES -c rcp45 \
     -i 2071-02-01 -f 2071-02-30 --bbox -48 -25 -44 -21 -F nc tif -o saida/
 
 # série de 1991 a 2050 num ponto: junta o histórico com o RCP4.5 sozinho
-eta-clima recorte -v tas -d SAM-20 -g BESM -c rcp45 -i 1991 -f 2050 --ponto -46.6 -23.5 -o saida/
+eta-clima recorte -v tas -d SAM-20 -g Eta-BESM -c rcp45 -i 1991 -f 2050 --ponto -46.6 -23.5 -o saida/
 
 # climatologia sazonal de 2071-2099 e anomalia percentual em relação a 1981-2005
-# (a referência sai do histórico do mesmo GCM)
-eta-clima clima -v pr -d SAM-20 -g BESM -c rcp45 -p 2071-2099 -r 1981-2005 \
+# (a referência sai do histórico da mesma simulação Eta)
+eta-clima clima -v pr -d SAM-20 -g Eta-BESM -c rcp45 -p 2071-2099 -r 1981-2005 \
     --freq sazonal --anomalia percentual --bbox -50 -25 -40 -15 -F nc png -o saida/
 
 # baixar antes (por exemplo, à noite) e recortar depois sem rede
-eta-clima baixar -v pr -d SAM-20 -g MIROC5 -c rcp85 -i 2071 -f 2099
+eta-clima baixar -v pr -d SAM-20 -g Eta-MIROC5 -c rcp85 -i 2071 -f 2099
 eta-clima cache
 ```
 
@@ -90,30 +94,31 @@ R20mm e PRCPTOT (de `pr`), TXx e TX90p (de `tasmax`) e TNn e TN10p (de `tasmin`)
 Com `--media`, grava a média do período.
 
 ```bash
-eta-clima indices -d SAM-20 -g BESM -c rcp85 -p 2071-2099 --base 1961-1990 \
+eta-clima indices -d SAM-20 -g Eta-BESM -c rcp85 -p 2071-2099 --base 1961-1990 \
     -x CDD Rx5day TX90p --media --bbox -50 -25 -40 -15 -F nc png -o saida/
 ```
 
 - Dia chuvoso: pr >= 1 mm.
 - R95p, TX90p e TN10p usam os percentis do período base (`--base`, padrão 1961-1990,
-  que vem do histórico do mesmo GCM). TX90p e TN10p usam o percentil por dia do
+  que vem do histórico da mesma simulação Eta). TX90p e TN10p usam o percentil por dia do
   calendário, com janela de 5 dias.
 - CDD e CWD contam as sequências dentro de cada ano, e anos incompletos são descartados.
 - Nos anos dentro do período base não é feito o bootstrap do ETCCDI.
 - Os cálculos carregam a série diária na memória: para 30 anos, prefira uma área
   regional (o domínio SAM-20 inteiro passa de 15 GB por variável).
 
-## Conjunto de GCMs
+## Conjunto de simulações do Eta
 
 `eta-clima conjunto` calcula a climatologia (ou a média de um índice ETCCDI) em cada
-GCM e combina: média, desvio padrão, mínimo e máximo entre os GCMs e, com
-`--referencia`, a anomalia e a concordância de sinal (% dos GCMs com o mesmo sinal da
-média). Os GCMs com calendários diferentes (360_day no HadGEM2-ES) são casados mês a
-mês. Por padrão entram todos os GCMs do domínio e do cenário que têm a variável
-(no SAM-20: BESM, CanESM2, HadGEM2-ES e MIROC5).
+simulação do Eta e combina: média, desvio padrão, mínimo e máximo entre as simulações
+e, com `--referencia`, a anomalia e a concordância de sinal (% das simulações com o
+mesmo sinal da média). Simulações com calendários diferentes (360_day no
+Eta-HadGEM2-ES, herdado do modelo forçante) são casadas mês a mês. Por padrão entram
+todas as simulações do domínio e do cenário que têm a variável (no SAM-20: Eta-BESM,
+Eta-CanESM2, Eta-HadGEM2-ES e Eta-MIROC5); `--membros` escolhe outras.
 
 ```bash
-# mudança percentual da chuva sazonal, 2071-2099 contra 1981-2005, conjunto de 4 GCMs
+# mudança percentual da chuva sazonal, 2071-2099 contra 1981-2005, conjunto Eta (4 simulações)
 eta-clima conjunto -a pr -d SAM-20 -c rcp85 -p 2071-2099 -r 1981-2005 \
     --freq sazonal --anomalia percentual --bbox -50 -25 -40 -15 -F nc png -o saida/
 
@@ -129,7 +134,7 @@ anomalias, `_concordancia`.
 ```python
 from eta_clima_tools import recortar, Area
 
-arquivos = recortar("pr", "SAM-20", "BESM", "rcp45", "2071", "2080",
+arquivos = recortar("pr", "SAM-20", "Eta-BESM", "rcp45", "2071", "2080",
                     Area.ponto(-46.6, -23.5), saida="saida/")
 ```
 

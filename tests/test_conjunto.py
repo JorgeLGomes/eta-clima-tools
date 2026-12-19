@@ -23,8 +23,8 @@ def gcm_falso(cal, ref, fut):
 
 def test_conjunto_calendarios_diferentes(tmp_path):
     # chuva diária: 2 mm na referência; no futuro 3, 2.5 e 1.5 mm conforme o GCM
-    gcms = {"HadGEM2-ES": ("360_day", 3.0), "BESM": ("standard", 2.5), "MIROC5": ("standard", 1.5)}
-    membros = {g: servicos.campo_gcm("pr", "SAM-20", g, "rcp85", "2071-2072", "mensal", None,
+    gcms = {"Eta-HadGEM2-ES": ("360_day", 3.0), "Eta-BESM": ("standard", 2.5), "Eta-MIROC5": ("standard", 1.5)}
+    membros = {g: servicos.campo_simulacao("pr", "SAM-20", g, "rcp85", "2071-2072", "mensal", None,
                                      "1981-1982", "percentual", recortar=gcm_falso(cal, 2.0, f))
                for g, (cal, f) in gcms.items()}
     ds = clima.conjunto(membros, anomalia=True)
@@ -33,7 +33,7 @@ def test_conjunto_calendarios_diferentes(tmp_path):
     np.testing.assert_allclose(med[0], (50 + 25 - 25) / 3, rtol=1e-5)  # janeiro
     np.testing.assert_allclose(ds["pr_concordancia"].values[0], 200 / 3, rtol=1e-5)
     np.testing.assert_allclose(ds["pr_max"].values[0], 50, rtol=1e-5)
-    assert ds.attrs["n_gcms"] == 3 and ds["pr_concordancia"].attrs["units"] == "%"
+    assert ds.attrs["n_membros"] == 3 and ds["pr_concordancia"].attrs["units"] == "%"
     p = clima.gravar(ds, str(tmp_path / "c.nc"))
     lido = clima.abrir_ds(p)
     assert {"pr_media", "pr_desvio", "pr_min", "pr_max", "pr_concordancia"} <= set(lido.data_vars)
@@ -41,7 +41,7 @@ def test_conjunto_calendarios_diferentes(tmp_path):
 
 
 def test_conjunto_de_indice():
-    membros = {g: servicos.campo_gcm("Rx1day", "SAM-20", g, "rcp85", "2071-2072",
+    membros = {g: servicos.campo_simulacao("Rx1day", "SAM-20", g, "rcp85", "2071-2072",
                                      recortar=gcm_falso(cal, 2.0, f))
                for g, (cal, f) in {"A": ("360_day", 10.0), "B": ("standard", 20.0)}.items()}
     ds = clima.conjunto(membros)
