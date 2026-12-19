@@ -120,3 +120,94 @@ def produto_indices(lista, dominio: str, gcm: str, cenario: str, periodo: str,
         return out
     finally:
         shutil.rmtree(diario, ignore_errors=True)
+
+
+def _media_indice(r):
+    t = r.indexes["time"]
+    m = r.mean("time", skipna=True).expand_dims(time=[t[0]])
+    m.attrs = {**r.attrs, "climatologia": f"{t[0].year}-{t[-1].year}",
+               "cell_methods": "time: anual time: mean over years"}
+    m.name = r.name
+    return m
+
+
+def campo_gcm(alvo: str, dominio: str, gcm: str, cenario: str, periodo: str,
+              freq: str = "mensal", estat: str | None = None, referencia: str | None = None,
+              anomalia: str = "absoluta", base: str = "1961-1990", recortar=None):
+    """Climatologia (ou média de um índice ETCCDI) de um GCM e, com referência, a anomalia.
+    `alvo` é uma variável (pr, tas...) ou um índice (CDD, TX90p...). `recortar(var, ini, fim)`
+    devolve a série diária."""
+    from . import indices as ind
+
+    a0, a1 = _periodo(periodo)
+    eh_indice = any(alvo.lower() == k.lower() for k in ind.INDICES)
+    if eh_indice:
+        var, _, _, usa_base = ind.INDICES[ind._nome(alvo)]
+        b = recortar(var, *_periodo(base)) if usa_base else None
+        calc = lambda ini, fim: _media_indice(ind.calcular(alvo, recortar(var, ini, fim), b))  # noqa: E731
+    else:
+        calc = lambda ini, fim: clima.climatologia(recortar(alvo, ini, fim), freq, estat)  # noqa: E731
+    fut = calc(a0, a1)
+    if not referencia:
+        return fut
+    return clima.anomalia(fut, calc(*_periodo(referencia)), anomalia)
+
+
+def produto_conjunto(alvo: str, dominio: str, cenario: str, periodo: str, gcms=None,
+                     freq: str = "mensal", estat: str | None = None, area: Area | None = None,
+                     referencia: str | None = None, anomalia: str = "absoluta",
+                     base: str = "1961-1990", saida: str = ".", formatos=("nc",),
+                     modo: str = "auto", conexoes: int | None = None, quiet: bool = False,
+                     itens=None, pasta_local: str | None = None, log=None) -> list[str]:
+    """Conjunto de GCMs (padrão: todos os do domínio e cenário que têm a variável):
+    média, desvio, mínimo, máximo e, com referência, concordância de sinal da anomalia."""
+    from . import catalogo
+    from . import indices as ind
+
+    log = log or (lambda msg: None if quiet else print(msg, file=sys.stderr))
+    itens = itens if itens is not None else catalogo.itens()
+    eh_indice = any(alvo.lower() == k.lower() for k in ind.INDICES)
+    var = ind.variavel_de(alvo) if eh_indice else alvo
+    if eh_indice:
+        alvo = ind._nome(alvo)
+    disp = sorted({i.gcm for i in catalogo.filtrar(itens, dominio, None, cenario) if var in i.ativos})
+    gcms = list(gcms) if gcms else disp
+    falta = [g for g in gcms if g.lower() not in {d.lower() for d in disp}]
+    if falta:
+        raise clima.ClimaError(f"sem {var} para {', '.join(falta)} em {dominio}/{cenario}. "
+                               f"Disponíveis: {', '.join(disp)}")
+    os.makedirs(saida, exist_ok=True)
+    diario = tempfile.mkdtemp(prefix="eta_clima_")
+    kw = dict(area=area, modo=modo, conexoes=conexoes, quiet=quiet, itens=itens,
+              pasta_local=pasta_local, log=log)
+    membros = {}
+    try:
+        for g in gcms:
+            def recortar(v, ini, fim, g=g):
+                log(f"{g}: recorte diário de {v} {ini}-{fim}")
+                nc = recorte.recortar(v, dominio, g, cenario, ini, fim,
+                                      saida=os.path.join(diario, g), **kw)[0]
+                return clima.abrir(nc, v)
+            membros[g] = campo_gcm(alvo, dominio, g, cenario, periodo, freq, estat, referencia,
+                                   anomalia, base, recortar)
+    finally:
+        shutil.rmtree(diario, ignore_errors=True)
+
+    ds = clima.conjunto(membros, anomalia=bool(referencia))
+    a0, a1 = _periodo(periodo)
+    rot = "anual" if eh_indice else freq
+    nome = f"{alvo}_{dominio}_conjunto_{cenario}_{rot}_" + (
+        f"anom-{anomalia}_{a0}-{a1}_vs_{referencia}" if referencia else f"clim{a0}-{a1}")
+    g = {"title": f"conjunto de GCMs: {alvo}",
+         "source": f"Eta {dominio} forçado por {', '.join(membros)}, cenário {cenario} (data.inpe.br)",
+         "history": f"gerado por eta-clima-tools {__version__}"}
+    nc = clima.gravar(ds, os.path.join(saida, nome + ".nc"), g)
+    out = [nc]
+    outros = [f for f in formatos if f != "nc"]
+    if outros:
+        for v in ds.data_vars:
+            out += nst.convert(nc, outros, out_dir=saida, var=v, base_name=f"{nome}_{v.split('_')[-1]}")
+        if "nc" not in formatos:
+            os.remove(nc)
+            out.remove(nc)
+    return out

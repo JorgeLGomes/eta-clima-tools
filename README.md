@@ -13,8 +13,8 @@ A leitura remota por blocos HDF5, o cache e as conversões vêm do
 como biblioteca base.
 
 > Estado: versão inicial (0.1.0.dev0). O recorte, os dois modos de leitura, as
-> agregações, as climatologias, as anomalias e os índices ETCCDI já funcionam. O
-> conjunto de GCMs e a API HTTP vêm nas próximas etapas.
+> agregações, as climatologias, as anomalias, os índices ETCCDI e o conjunto de GCMs
+> já funcionam. A API HTTP vem na próxima etapa.
 
 ## Dois modos de leitura
 
@@ -102,6 +102,27 @@ eta-clima indices -d SAM-20 -g BESM -c rcp85 -p 2071-2099 --base 1961-1990 \
 - Nos anos dentro do período base não é feito o bootstrap do ETCCDI.
 - Os cálculos carregam a série diária na memória: para 30 anos, prefira uma área
   regional (o domínio SAM-20 inteiro passa de 15 GB por variável).
+
+## Conjunto de GCMs
+
+`eta-clima conjunto` calcula a climatologia (ou a média de um índice ETCCDI) em cada
+GCM e combina: média, desvio padrão, mínimo e máximo entre os GCMs e, com
+`--referencia`, a anomalia e a concordância de sinal (% dos GCMs com o mesmo sinal da
+média). Os GCMs com calendários diferentes (360_day no HadGEM2-ES) são casados mês a
+mês. Por padrão entram todos os GCMs do domínio e do cenário que têm a variável
+(no SAM-20: BESM, CanESM2, HadGEM2-ES e MIROC5).
+
+```bash
+# mudança percentual da chuva sazonal, 2071-2099 contra 1981-2005, conjunto de 4 GCMs
+eta-clima conjunto -a pr -d SAM-20 -c rcp85 -p 2071-2099 -r 1981-2005 \
+    --freq sazonal --anomalia percentual --bbox -50 -25 -40 -15 -F nc png -o saida/
+
+# média do conjunto para um índice
+eta-clima conjunto -a CDD -d SAM-20 -c rcp45 -p 2041-2070 -r 1981-2005 --bbox -50 -25 -40 -15
+```
+
+O NetCDF sai com as variáveis `<alvo>_media`, `_desvio`, `_min`, `_max` e, nas
+anomalias, `_concordancia`.
 
 ## Como biblioteca
 

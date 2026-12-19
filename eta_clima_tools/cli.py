@@ -9,6 +9,8 @@
         --periodo 2071-2099 --referencia 1981-2005 --freq sazonal --anomalia percentual -F nc png
     eta-clima indices --dominio SAM-20 --gcm BESM --cenario rcp85 --periodo 2071-2099 \\
         --indices CDD Rx5day TX90p --base 1961-1990 --media --bbox -50 -25 -40 -15
+    eta-clima conjunto --alvo pr --dominio SAM-20 --cenario rcp85 --periodo 2071-2099 \\
+        --referencia 1981-2005 --freq sazonal --anomalia percentual --bbox -50 -25 -40 -15
     eta-clima baixar --var pr --dominio SAM-20 --gcm BESM --cenario rcp45 --inicio 2071 --fim 2099
     eta-clima cache [--limpar]
 """
@@ -105,6 +107,26 @@ def parser() -> argparse.ArgumentParser:
     p.add_argument("--conexoes", "-j", type=int)
     p.add_argument("-q", "--quiet", action="store_true")
 
+    p = sub.add_parser("conjunto", help="conjunto de GCMs: média, dispersão e concordância de sinal")
+    p.add_argument("--alvo", "-a", required=True, help="variável (pr, tas...) ou índice ETCCDI (CDD, TX90p...)")
+    p.add_argument("--dominio", "-d", required=True)
+    p.add_argument("--cenario", "-c", required=True)
+    p.add_argument("--gcms", "-g", nargs="+", help="padrão: todos os disponíveis")
+    p.add_argument("--periodo", "-p", required=True, help="AAAA-AAAA")
+    p.add_argument("--referencia", "-r", help="AAAA-AAAA: gera a anomalia e a concordância de sinal")
+    p.add_argument("--anomalia", choices=("absoluta", "percentual"), default="absoluta")
+    p.add_argument("--freq", choices=tuple(clima.FREQS), default="mensal", help="só para variáveis")
+    p.add_argument("--estat", choices=clima.ESTATS)
+    p.add_argument("--base", "-b", default="1961-1990", help="período base dos índices de percentil")
+    g = p.add_mutually_exclusive_group()
+    g.add_argument("--bbox", nargs=4, type=float, metavar=("LON_MIN", "LAT_MIN", "LON_MAX", "LAT_MAX"))
+    g.add_argument("--ponto", nargs=2, type=float, metavar=("LON", "LAT"))
+    p.add_argument("--modo", "-m", choices=("auto", "remoto", "local"), default="auto")
+    p.add_argument("--formatos", "-F", nargs="+", default=["nc"], metavar="FMT")
+    p.add_argument("-o", "--saida", default=".", help="pasta de saída")
+    p.add_argument("--conexoes", "-j", type=int)
+    p.add_argument("-q", "--quiet", action="store_true")
+
     p = sub.add_parser("baixar", help="baixa os arquivos inteiros para a cópia local")
     _comuns(p)
     p.add_argument("--conexoes", "-j", type=int, help=f"conexões simultâneas (padrão {local.CONEXOES})")
@@ -191,6 +213,15 @@ def cmd_indices(a):
     out = servicos.produto_indices(a.indices, a.dominio, a.gcm, a.cenario, a.periodo, a.base,
                                    _area(a), a.media, a.saida, a.formatos, a.modo, a.conexoes,
                                    a.quiet)
+    for f in out:
+        print(f)
+    return 0
+
+
+def cmd_conjunto(a):
+    out = servicos.produto_conjunto(a.alvo, a.dominio, a.cenario, a.periodo, a.gcms, a.freq, a.estat,
+                                    _area(a), a.referencia, a.anomalia, a.base, a.saida, a.formatos,
+                                    a.modo, a.conexoes, a.quiet)
     for f in out:
         print(f)
     return 0

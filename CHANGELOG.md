@@ -12,5 +12,7 @@
   `climatology_bounds` e anomalias absoluta e percentual (`eta-clima clima`).
 - Índices de extremos ETCCDI (`eta-clima indices`): CDD, CWD, Rx1day, Rx5day, R95p,
   R20mm, PRCPTOT, TXx, TNn, TX90p e TN10p, anuais ou a média do período.
+- Conjunto de GCMs (`eta-clima conjunto`): média, desvio, mínimo, máximo e
+  concordância de sinal, para variáveis e índices ETCCDI, com calendários diferentes.
 - Biblioteca base netcdf-subset-tools v1.18: as conversões (csv, tif, png...) mostram
   as datas do calendário `360_day`.
