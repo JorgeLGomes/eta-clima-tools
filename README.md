@@ -13,8 +13,8 @@ A leitura remota por blocos HDF5, o cache e as conversões vêm do
 como biblioteca base.
 
 > Estado: versão inicial (0.1.0.dev0). O recorte, os dois modos de leitura, as
-> agregações, as climatologias e as anomalias já funcionam. O conjunto de GCMs, os
-> índices ETCCDI e a API HTTP vêm nas próximas etapas.
+> agregações, as climatologias, as anomalias e os índices ETCCDI já funcionam. O
+> conjunto de GCMs e a API HTTP vêm nas próximas etapas.
 
 ## Dois modos de leitura
 
@@ -82,6 +82,26 @@ cópia local), agrega e calcula a climatologia e, com `--referencia`, a anomalia
 
 As funções estão em `eta_clima_tools.clima` (`agregar`, `climatologia`, `anomalia`)
 e trabalham com qualquer DataArray diário do xarray.
+
+## Índices de extremos (ETCCDI)
+
+`eta-clima indices` calcula, por ano, os índices CDD, CWD, Rx1day, Rx5day, R95p,
+R20mm e PRCPTOT (de `pr`), TXx e TX90p (de `tasmax`) e TNn e TN10p (de `tasmin`).
+Com `--media`, grava a média do período.
+
+```bash
+eta-clima indices -d SAM-20 -g BESM -c rcp85 -p 2071-2099 --base 1961-1990 \
+    -x CDD Rx5day TX90p --media --bbox -50 -25 -40 -15 -F nc png -o saida/
+```
+
+- Dia chuvoso: pr >= 1 mm.
+- R95p, TX90p e TN10p usam os percentis do período base (`--base`, padrão 1961-1990,
+  que vem do histórico do mesmo GCM). TX90p e TN10p usam o percentil por dia do
+  calendário, com janela de 5 dias.
+- CDD e CWD contam as sequências dentro de cada ano, e anos incompletos são descartados.
+- Nos anos dentro do período base não é feito o bootstrap do ETCCDI.
+- Os cálculos carregam a série diária na memória: para 30 anos, prefira uma área
+  regional (o domínio SAM-20 inteiro passa de 15 GB por variável).
 
 ## Como biblioteca
 
