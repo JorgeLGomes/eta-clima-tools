@@ -17,5 +17,7 @@
 - As simulações são identificadas como Eta-<modelo forçante> (Eta-BESM, Eta-HadGEM2-ES...)
   nas opções (`--simulacao`, `--membros`), nos nomes dos arquivos, nos metadados e nas
   listagens.
+- API HTTP (FastAPI, `eta_clima_tools.api`): simulações, variáveis, recorte, clima, índices
+  e conjunto, com `dry_run`, limite de MB por pedido no modo remoto e Dockerfile.
 - Biblioteca base netcdf-subset-tools v1.18: as conversões (csv, tif, png...) mostram
   as datas do calendário `360_day`.
