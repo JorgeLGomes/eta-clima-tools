@@ -10,3 +10,5 @@
   (download paralelo com retomada e verificação de SHA-256), com escolha automática.
 - Serviços climáticos: agregações mensais, sazonais e anuais, climatologias com
   `climatology_bounds` e anomalias absoluta e percentual (`eta-clima clima`).
+- Biblioteca base netcdf-subset-tools v1.18: as conversões (csv, tif, png...) mostram
+  as datas do calendário `360_day`.

@@ -106,9 +106,6 @@ arquivos = recortar("pr", "SAM-20", "BESM", "rcp45", "2071", "2080",
 
 ## Limitações conhecidas
 
-- Nas conversões para outros formatos (csv, tif, png...), os arquivos com calendário
-  `360_day` saem sem rótulo de data com o netcdf-subset-tools v1.17. A correção está
-  no PR 1 do netcdf-subset-tools e chega aqui quando a v1.18 for lançada.
 - Nos mapas de climatologia, o título mostra a data inicial do período (ex.:
   01/03/2071 para MAM) em vez do nome da estação.
 - As unidades vêm como no arquivo original (`mm/dia`, `grau Celsius`).
