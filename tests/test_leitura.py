@@ -126,3 +126,16 @@ def test_produto_climatico_ponta_a_ponta(servidor, itens, tmp_path):
     assert a.sizes["time"] == 12 and float(abs(a).max()) == pytest.approx(0.0, abs=1e-3)
     assert "2006-2008 menos 2003-2005" in a.attrs["long_name"]
     assert out[1].endswith(".csv")
+
+
+def test_indices_ponta_a_ponta(servidor, itens, tmp_path):
+    from eta_clima_tools import clima, servicos
+    out = servicos.produto_indices(["Rx1day", "R95p"], "SEB-05", "HadGEM2-ES", "rcp45", "2006-2008",
+                                   base="2003-2005", area=Area.ponto(LON[5], LAT[7]), itens=itens,
+                                   quiet=True, pasta_local=str(tmp_path / "c"), saida=str(tmp_path / "o"))
+    rx = clima.abrir(out[0])
+    assert rx.sizes["time"] == 3
+    # série sintética cresce no tempo: máximo no último dia de cada ano
+    np.testing.assert_allclose(rx.values.ravel(), [valor(360 * k + 359, 7, 5) for k in range(3)], rtol=1e-6)
+    r95 = clima.abrir(out[1])
+    assert r95.attrs["periodo_base"] == "2003-2005" and r95.sizes["time"] == 3

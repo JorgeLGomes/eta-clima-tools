@@ -10,3 +10,7 @@
   (download paralelo com retomada e verificação de SHA-256), com escolha automática.
 - Serviços climáticos: agregações mensais, sazonais e anuais, climatologias com
   `climatology_bounds` e anomalias absoluta e percentual (`eta-clima clima`).
+- Índices de extremos ETCCDI (`eta-clima indices`): CDD, CWD, Rx1day, Rx5day, R95p,
+  R20mm, PRCPTOT, TXx, TNn, TX90p e TN10p, anuais ou a média do período.
+- Biblioteca base netcdf-subset-tools v1.18: as conversões (csv, tif, png...) mostram
+  as datas do calendário `360_day`.
