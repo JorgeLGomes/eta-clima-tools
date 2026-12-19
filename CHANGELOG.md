@@ -8,3 +8,5 @@
 - Calendários não padrão (`360_day`) com cftime no recorte.
 - Modo remoto (blocos por HTTP Range, núcleo do netcdf-subset-tools) e modo local
   (download paralelo com retomada e verificação de SHA-256), com escolha automática.
+- Serviços climáticos: agregações mensais, sazonais e anuais, climatologias com
+  `climatology_bounds` e anomalias absoluta e percentual (`eta-clima clima`).

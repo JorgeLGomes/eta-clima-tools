@@ -5,6 +5,8 @@
     eta-clima info --var pr --dominio SEB-05 --gcm HadGEM2-ES --cenario rcp45 --periodo 2071
     eta-clima recorte --var pr --dominio SAM-20 --gcm BESM --cenario rcp45 \\
         --inicio 2071 --fim 2080 --ponto -46.6 -23.5 -o saida/
+    eta-clima clima --var pr --dominio SAM-20 --gcm BESM --cenario rcp45 \\
+        --periodo 2071-2099 --referencia 1981-2005 --freq sazonal --anomalia percentual -F nc png
     eta-clima baixar --var pr --dominio SAM-20 --gcm BESM --cenario rcp45 --inicio 2071 --fim 2099
     eta-clima cache [--limpar]
 """
@@ -15,10 +17,10 @@ import sys
 
 from netcdf_subset_tools import subset as nst
 
-from . import __version__, catalogo, leitura, local, recorte, tempo
+from . import __version__, catalogo, clima, leitura, local, recorte, servicos, tempo
 from .leitura import Area
 
-ERROS = (catalogo.CatalogoError, leitura.LeituraError, local.DownloadError, tempo.TempoError,
+ERROS = (catalogo.CatalogoError, clima.ClimaError, leitura.LeituraError, local.DownloadError, tempo.TempoError,
          nst.SubsetError, nst.ConvertError)
 
 
@@ -63,6 +65,25 @@ def parser() -> argparse.ArgumentParser:
                    help=f"formatos de saída: {', '.join(nst.FORMATS)}")
     p.add_argument("-o", "--saida", default=".", help="pasta de saída ou nome .nc")
     p.add_argument("--conexoes", "-j", type=int, help="conexões simultâneas")
+    p.add_argument("-q", "--quiet", action="store_true")
+
+    p = sub.add_parser("clima", help="climatologia de um período e anomalia em relação a uma referência")
+    _comuns(p, periodo=False)
+    p.add_argument("--var", "-v", required=True)
+    p.add_argument("--periodo", "-p", required=True, help="AAAA-AAAA, ex.: 2071-2099")
+    p.add_argument("--referencia", "-r", help="AAAA-AAAA, ex.: 1981-2005 (gera a anomalia)")
+    p.add_argument("--anomalia", choices=("absoluta", "percentual"), default="absoluta")
+    p.add_argument("--freq", choices=tuple(clima.FREQS), default="mensal")
+    p.add_argument("--estat", choices=clima.ESTATS,
+                   help="padrão: soma para pr/prsn/evspsbl/mrros, média para o resto")
+    g = p.add_mutually_exclusive_group()
+    g.add_argument("--bbox", nargs=4, type=float, metavar=("LON_MIN", "LAT_MIN", "LON_MAX", "LAT_MAX"))
+    g.add_argument("--ponto", nargs=2, type=float, metavar=("LON", "LAT"))
+    p.add_argument("--modo", "-m", choices=("auto", "remoto", "local"), default="auto")
+    p.add_argument("--formatos", "-F", nargs="+", default=["nc"], metavar="FMT")
+    p.add_argument("-o", "--saida", default=".", help="pasta de saída")
+    p.add_argument("--manter-diario", action="store_true", help="guarda o recorte diário em saida/diario")
+    p.add_argument("--conexoes", "-j", type=int)
     p.add_argument("-q", "--quiet", action="store_true")
 
     p = sub.add_parser("baixar", help="baixa os arquivos inteiros para a cópia local")
@@ -133,6 +154,15 @@ def cmd_recorte(a):
     out = recorte.recortar(a.var, a.dominio, a.gcm, a.cenario, a.inicio, a.fim, _area(a),
                            saida=a.saida, modo=a.modo, formatos=a.formatos,
                            conexoes=a.conexoes, quiet=a.quiet)
+    for f in out:
+        print(f)
+    return 0
+
+
+def cmd_clima(a):
+    out = servicos.produto(a.var, a.dominio, a.gcm, a.cenario, a.periodo, a.freq, a.estat, _area(a),
+                           a.referencia, a.anomalia, a.saida, a.formatos, a.modo, a.conexoes,
+                           a.manter_diario, a.quiet)
     for f in out:
         print(f)
     return 0

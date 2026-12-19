@@ -107,3 +107,22 @@ def test_catalogo_por_http(servidor):
     its = catalogo.itens(servidor["stac"], "Teste", ttl=0)
     assert [(i.cenario, i.inicio) for i in its] == [("historical", 2003), ("rcp45", 2006)]
     assert its[0].ativos["pr"].sha256
+
+
+def test_produto_climatico_ponta_a_ponta(servidor, itens, tmp_path):
+    from eta_clima_tools import clima, servicos
+    kw = dict(area=Area.ponto(LON[5], LAT[7]), itens=itens, quiet=True,
+              pasta_local=str(tmp_path / "copias"), saida=str(tmp_path / "o"))
+    (clim,) = servicos.produto("pr", "SEB-05", "HadGEM2-ES", "rcp45", "2006-2008", "anual", **kw)
+    c = clima.abrir(clim)
+    t = np.arange(1080)
+    esperado = np.mean([valor(t[k * 360:(k + 1) * 360], 7, 5).astype("f8").sum() for k in range(3)])
+    assert c.attrs["climatologia"] == "2006-2008" and c.attrs["units"] == "mm"
+    assert float(c.squeeze()) == pytest.approx(esperado, rel=1e-5)
+    # histórico e RCP sintéticos são iguais: anomalia zero, com a referência vinda do histórico
+    out = servicos.produto("pr", "SEB-05", "HadGEM2-ES", "rcp45", "2006-2008", "mensal",
+                           referencia="2003-2005", formatos=["nc", "csv"], **kw)
+    a = clima.abrir(out[0])
+    assert a.sizes["time"] == 12 and float(abs(a).max()) == pytest.approx(0.0, abs=1e-3)
+    assert "2006-2008 menos 2003-2005" in a.attrs["long_name"]
+    assert out[1].endswith(".csv")
