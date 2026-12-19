@@ -17,8 +17,8 @@ A leitura remota por blocos HDF5, o cache e as conversões vêm do
 como biblioteca base.
 
 > Estado: versão inicial (0.1.0.dev0). O recorte, os dois modos de leitura, as
-> agregações, as climatologias, as anomalias, os índices ETCCDI e o conjunto de simulações do Eta
-> já funcionam. A API HTTP vem na próxima etapa.
+> agregações, as climatologias, as anomalias, os índices ETCCDI, o conjunto de
+> simulações do Eta e a API HTTP já funcionam.
 
 ## Dois modos de leitura
 
@@ -128,6 +128,47 @@ eta-clima conjunto -a CDD -d SAM-20 -c rcp45 -p 2041-2070 -r 1981-2005 --bbox -5
 
 O NetCDF sai com as variáveis `<alvo>_media`, `_desvio`, `_min`, `_max` e, nas
 anomalias, `_concordancia`.
+
+## API HTTP
+
+```bash
+pip install "eta-clima-tools[api] @ git+https://github.com/JorgeLGomes/eta-clima-tools"
+uvicorn eta_clima_tools.api:app --host 0.0.0.0 --port 8000
+# ou: docker build -t eta-clima-api . && docker run -p 8000:8000 -v $PWD/dados:/dados eta-clima-api
+```
+
+Documentação interativa em `/docs`. Cada resposta é um arquivo (NetCDF ou o
+`formato` pedido); vários arquivos vão num `.zip`. `dry_run=true` devolve só quanto
+seria lido do data.inpe.br.
+
+| Caminho | O que faz |
+|---------|-----------|
+| `GET /simulacoes?dominio=&cenario=` | simulações do Eta e seus períodos |
+| `GET /simulacoes/{dominio}/{simulacao}/{cenario}/variaveis` | variáveis e índices disponíveis |
+| `GET /recorte/{dominio}/{simulacao}/{cenario}/{var}?inicio=&fim=` | recorte diário |
+| `GET /clima/{dominio}/{simulacao}/{cenario}/{var}?periodo=&referencia=&freq=` | climatologia e anomalia |
+| `GET /indices/{dominio}/{simulacao}/{cenario}/{indice}?periodo=&base=&media=` | índice ETCCDI |
+| `GET /conjunto/{dominio}/{cenario}/{alvo}?periodo=&referencia=&membros=` | conjunto de simulações do Eta |
+
+Todos aceitam `bbox=lon_min,lat_min,lon_max,lat_max` ou `ponto=lon,lat` e
+`formato=nc,csv,png...`.
+
+```bash
+curl -OJ "http://localhost:8000/recorte/SEB-05/Eta-HadGEM2-ES/rcp45/pr?inicio=2071-02-01&fim=2071-02-30&bbox=-48,-25,-44,-21&formato=nc,png"
+curl "http://localhost:8000/conjunto/SAM-20/rcp85/pr?periodo=2071-2099&referencia=1981-2005&freq=sazonal&bbox=-48,-25,-44,-21&dry_run=true"
+```
+
+Configuração:
+
+| Variável | Padrão | Uso |
+|----------|--------|-----|
+| `ETA_API_MODO` | `remoto` | `remoto` lê só blocos e aplica o limite abaixo; `auto`/`local` guardam cópias inteiras em `$ETA_CLIMA_DADOS` (precisa de disco: 1,4 a 4,8 GB por arquivo) |
+| `ETA_API_MAX_MB` | `2000` | MB lidos do data.inpe.br por pedido no modo remoto; acima disso a API responde 413 |
+| `ETA_API_CONEXOES` | `8` | conexões simultâneas com o data.inpe.br |
+
+Como cada dia custa um bloco do domínio inteiro, uma climatologia de 30 anos passa do
+limite no modo remoto. Para servir esses pedidos, rode a API com `ETA_API_MODO=auto`
+num servidor com disco, ou pré-carregue as cópias com `eta-clima baixar`.
 
 ## Como biblioteca
 
