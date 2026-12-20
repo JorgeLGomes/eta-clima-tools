@@ -59,7 +59,8 @@ O extra `[gis]` traz o rasterio (tif, cog, xml, wms) e o `[mapas]`, o matplotlib
 ## Uso
 
 `eta-clima --help` lista os comandos e os formatos de saída; `eta-clima <comando> --help`
-mostra todas as opções de cada comando.
+mostra todas as opções e exemplos de cada comando, e `eta-clima exemplos [comando]` mostra
+os exemplos prontos para copiar.
 
 ```bash
 # o que existe no catálogo
