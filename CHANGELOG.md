@@ -1,6 +1,6 @@
 # Changelog
 
-## Em desenvolvimento
+## 0.1.2 (2026-12-20)
 
 - Ajuda do comando: `eta-clima --help` indica o `--help` de cada comando e lista os formatos
   de saída com a descrição; `recorte`, `clima`, `indices` e `conjunto` também listam os formatos.

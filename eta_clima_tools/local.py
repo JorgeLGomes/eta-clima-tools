@@ -91,8 +91,8 @@ def cabe(url: str, tamanho: int | None, pasta: str | None = None) -> bool:
 
 def _msg_sem_espaco(url, pasta, falta, livre, ja) -> str:
     nome = url.rsplit("/", 1)[-1]
-    msg = (f"sem espaço para a cópia local de {nome}: faltam {_gb(falta)} e há {_gb(livre)} "
-           f"livres em {pasta or DADOS_DIR}. Aponte as cópias para outra pasta com --dados DIR "
+    msg = (f"sem espaço para a cópia local de {nome}: faltam {_gb(falta)} (mais a folga de "
+           f"{_gb(FOLGA)}, ETA_CLIMA_FOLGA_MB) e há {_gb(livre)} livres em {pasta or DADOS_DIR}. Aponte as cópias para outra pasta com --dados DIR "
            f"(ou a variável ETA_CLIMA_DADOS), libere espaço ou use --modo remoto.")
     if ja:
         msg += (f" O que já foi baixado ({_gb(ja)}) fica em {caminho_local(url, pasta)}.part e o "
