@@ -4,6 +4,7 @@
 
 - Ajuda do comando: `eta-clima --help` indica o `--help` de cada comando e lista os formatos
   de saída com a descrição; `recorte`, `clima`, `indices` e `conjunto` também listam os formatos.
+- Exemplos de uso no `--help` de cada comando e o novo comando `eta-clima exemplos [comando]`.
 
 ## 0.1.1 (2026-12-19)
 

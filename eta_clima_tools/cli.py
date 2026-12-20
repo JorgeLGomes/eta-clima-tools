@@ -13,6 +13,7 @@
         --referencia 1981-2005 --freq sazonal --anomalia percentual --bbox -50 -25 -40 -15
     eta-clima baixar --var pr --dominio SAM-20 --simulacao Eta-BESM --cenario rcp45 --inicio 2071 --fim 2099
     eta-clima cache [--limpar] [--dados DIR]
+    eta-clima exemplos [comando]
 """
 from __future__ import annotations
 
@@ -41,6 +42,80 @@ def _comuns(p, periodo=True):
         p.add_argument("--fim", "-f", required=True, help="AAAA, AAAA-MM ou AAAA-MM-DD (inclusive)")
 
 
+# Exemplos por comando: (o que faz, comando). Aparecem no --help de cada comando e em
+# "eta-clima exemplos". Todos usam simulações e períodos que existem no data.inpe.br.
+EXEMPLOS = {
+    "catalogo": [
+        ("todas as simulações do Eta no catálogo", "eta-clima catalogo"),
+        ("só o domínio SEB-05 (5 km)", "eta-clima catalogo -d SEB-05"),
+    ],
+    "variaveis": [
+        ("variáveis da simulação Eta-BESM no RCP4.5", "eta-clima variaveis -d SAM-20 -g Eta-BESM -c rcp45"),
+    ],
+    "info": [
+        ("blocos, calendário e custo de leitura de um arquivo",
+         "eta-clima info -v pr -d SEB-05 -g Eta-HadGEM2-ES -c rcp45 -p 2071"),
+    ],
+    "recorte": [
+        ("chuva diária sobre SP em fev/2071, em NetCDF e GeoTIFF (360_day: 30/02 existe)",
+         "eta-clima recorte -v pr -d SEB-05 -g Eta-HadGEM2-ES -c rcp45 -i 2071-02-01 -f 2071-02-30 \\\n"
+         "      --bbox -48 -25 -44 -21 -F nc tif -o saida/"),
+        ("série de 1991 a 2050 num ponto, em CSV (junta o histórico com o RCP4.5)",
+         "eta-clima recorte -v tas -d SAM-20 -g Eta-BESM -c rcp45 -i 1991 -f 2050 \\\n"
+         "      --ponto -46.6 -23.5 -F csv -o saida/"),
+    ],
+    "clima": [
+        ("climatologia sazonal 2071-2099 e anomalia percentual contra 1981-2005, com mapas",
+         "eta-clima clima -v pr -d SAM-20 -g Eta-BESM -c rcp45 -p 2071-2099 -r 1981-2005 \\\n"
+         "      --freq sazonal --anomalia percentual --bbox -50 -25 -40 -15 -F nc png -o saida/"),
+        ("temperatura média mensal de 2041-2070",
+         "eta-clima clima -v tas -d SAM-20 -g Eta-MIROC5 -c rcp85 -p 2041-2070 --freq mensal \\\n"
+         "      --bbox -50 -25 -40 -15 -o saida/"),
+    ],
+    "indices": [
+        ("média 2071-2099 de CDD, Rx5day e TX90p (percentis de 1961-1990)",
+         "eta-clima indices -d SAM-20 -g Eta-BESM -c rcp85 -p 2071-2099 --base 1961-1990 \\\n"
+         "      -x CDD Rx5day TX90p --media --bbox -50 -25 -40 -15 -F nc png -o saida/"),
+        ("série anual de PRCPTOT num ponto",
+         "eta-clima indices -d SAM-20 -g Eta-CanESM2 -c rcp45 -p 2041-2070 -x PRCPTOT \\\n"
+         "      --ponto -46.6 -23.5 -F csv -o saida/"),
+    ],
+    "conjunto": [
+        ("mudança percentual da chuva sazonal no conjunto Eta (4 simulações do SAM-20)",
+         "eta-clima conjunto -a pr -d SAM-20 -c rcp85 -p 2071-2099 -r 1981-2005 \\\n"
+         "      --freq sazonal --anomalia percentual --bbox -50 -25 -40 -15 -F nc png -o saida/"),
+        ("média do índice CDD em duas simulações",
+         "eta-clima conjunto -a CDD -d SAM-20 -c rcp45 -p 2041-2070 -r 1981-2005 \\\n"
+         "      --membros Eta-BESM Eta-MIROC5 --bbox -50 -25 -40 -15"),
+    ],
+    "baixar": [
+        ("baixa antes (por exemplo, à noite) os arquivos de 2071-2099 para uma área de projeto",
+         "eta-clima baixar -v pr -d SAM-20 -g Eta-MIROC5 -c rcp85 -i 2071 -f 2099 --dados /p/projetos/eta_dados"),
+    ],
+    "cache": [
+        ("lista as cópias locais e o espaço livre", "eta-clima cache"),
+        ("apaga as cópias locais", "eta-clima cache --limpar"),
+    ],
+}
+
+
+def _texto_exemplos(cmds=None) -> str:
+    linhas = []
+    for c in cmds or EXEMPLOS:
+        for desc, cmd in EXEMPLOS.get(c, []):
+            linhas.append(f"  # {desc}\n  {cmd}")
+    return "\n\n".join(linhas)
+
+
+def _exemplos(p, nome):
+    """Acrescenta os exemplos do comando ao fim do --help."""
+    if nome not in EXEMPLOS:
+        return
+    p.formatter_class = argparse.RawDescriptionHelpFormatter
+    bloco = "exemplos:\n" + _texto_exemplos([nome])
+    p.epilog = bloco + ("\n\n" + p.epilog if p.epilog else "")
+
+
 def _lista_formatos() -> str:
     desc = getattr(nst, "DESCRIPTIONS", {})
     w = max(len(f) for f in nst.FORMATS)
@@ -65,8 +140,9 @@ def parser() -> argparse.ArgumentParser:
         epilog=("formatos de saída (-F em recorte, clima, indices e conjunto):\n" + _lista_formatos()))
     ap.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     sub = ap.add_subparsers(dest="cmd", required=True, metavar="<comando>",
-                           title="comandos", description="cada comando tem a sua ajuda, com todas as opções: "
-                                       "eta-clima <comando> --help (ex.: eta-clima recorte --help)")
+                           title="comandos", description="cada comando tem a sua ajuda, com todas as opções e exemplos: "
+                                       "eta-clima <comando> --help (ex.: eta-clima recorte --help).\n"
+                                       "eta-clima exemplos mostra os exemplos de todos os comandos.")
 
     p = sub.add_parser("catalogo", help="lista as simulações do Eta (domínio, modelo forçante, cenário e períodos)")
     p.add_argument("--dominio", "-d")
@@ -159,8 +235,17 @@ def parser() -> argparse.ArgumentParser:
     p.add_argument("--limpar", action="store_true", help="apaga as cópias locais")
     p.add_argument("--limpar-metadados", action="store_true", help="apaga o cache de catálogo e índices")
 
+    p = sub.add_parser("exemplos", help="exemplos de uso de todos os comandos (ou de um)",
+                       formatter_class=argparse.RawDescriptionHelpFormatter,
+                       description="Mostra exemplos prontos para copiar. Sem argumento, mostra todos.",
+                       epilog="exemplos:\n  eta-clima exemplos\n  eta-clima exemplos recorte")
+    p.add_argument("comando", nargs="?", choices=tuple(EXEMPLOS), metavar="COMANDO",
+                   help=f"um dos comandos: {', '.join(EXEMPLOS)}")
+
     for nome, p in sub.choices.items():
-        if nome not in ("catalogo", "variaveis"):
+        _exemplos(p, nome)
+    for nome, p in sub.choices.items():
+        if nome not in ("catalogo", "variaveis", "exemplos"):
             p.add_argument("--dados", metavar="DIR",
                            help="pasta das cópias locais dos arquivos inteiros (padrão: $ETA_CLIMA_DADOS "
                                 "ou ~/.cache/eta_clima/arquivos)")
@@ -275,6 +360,14 @@ def cmd_cache(a):
         for p, n in lst:
             print(f"{n / 1e9:8.2f} GB  {p}")
         print(f"{len(lst)} arquivo(s) em {local.DADOS_DIR} ({local.espaco_livre() / 1e9:,.1f} GB livres)")
+    return 0
+
+
+def cmd_exemplos(a):
+    cmds = [a.comando] if a.comando else list(EXEMPLOS)
+    for c in cmds:
+        print(f"== {c} ==\n{_texto_exemplos([c])}\n")
+    print("Mais opções: eta-clima <comando> --help")
     return 0
 
 

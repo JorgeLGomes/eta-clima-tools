@@ -73,3 +73,25 @@ def test_nome_da_simulacao(itens):
     assert catalogo.simulacao("BESM") == catalogo.simulacao("Eta-BESM") == "Eta-BESM"
     assert catalogo.forcante("eta-HadGEM2-ES") == "HadGEM2-ES"
     assert catalogo.filtrar(itens, "SAM-20", "Eta-MIROC5", "rcp85")[0].simulacao == "Eta-MIROC5"
+
+
+def test_exemplos_do_help_sao_validos(itens):
+    """Os exemplos do --help passam no argparse e usam simulações e períodos do catálogo real."""
+    import shlex
+    from eta_clima_tools import cli
+    ap = cli.parser()
+    for cmd, lista in cli.EXEMPLOS.items():
+        for _, linha in lista:
+            argv = shlex.split(linha.replace("\\\n", " "))
+            assert argv[0] == "eta-clima" and argv[1] == cmd
+            a = ap.parse_args(argv[1:])
+            if getattr(a, "gcm", None) and getattr(a, "cenario", None):
+                anos = None
+                for campo in ("periodo",):
+                    if getattr(a, campo, None) and "-" in a.periodo:
+                        anos = tuple(int(x) for x in a.periodo.split("-"))
+                if getattr(a, "inicio", None):
+                    anos = (int(a.inicio[:4]), int(a.fim[:4]))
+                var = getattr(a, "var", None) or ("pr" if cmd == "indices" else None)
+                if var and anos:
+                    assert catalogo.arquivos(itens, var, a.dominio, a.gcm, a.cenario, *anos), linha
