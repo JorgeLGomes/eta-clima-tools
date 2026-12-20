@@ -194,3 +194,16 @@ def test_cli_dados(monkeypatch, tmp_path, capsys):
     monkeypatch.setattr(local, "DADOS_DIR", local.DADOS_DIR)
     assert cli.main(["cache", "--dados", str(tmp_path / "d")]) == 0
     assert str(tmp_path / "d") in capsys.readouterr().out
+
+
+def test_cli_help_formatos(capsys):
+    from eta_clima_tools import cli
+    for args in (["--help"], ["recorte", "--help"], ["clima", "--help"], ["indices", "--help"],
+                 ["conjunto", "--help"]):
+        with pytest.raises(SystemExit):
+            cli.main(args)
+        out = capsys.readouterr().out
+        assert "pnggeo" in out and "GeoTIFF" in out, args
+    with pytest.raises(SystemExit):
+        cli.main(["--help"])
+    assert "eta-clima <comando> --help" in capsys.readouterr().out

@@ -41,12 +41,32 @@ def _comuns(p, periodo=True):
         p.add_argument("--fim", "-f", required=True, help="AAAA, AAAA-MM ou AAAA-MM-DD (inclusive)")
 
 
+def _lista_formatos() -> str:
+    desc = getattr(nst, "DESCRIPTIONS", {})
+    w = max(len(f) for f in nst.FORMATS)
+    return "\n".join(f"  {f:<{w}}  {desc.get(f, '')}".rstrip() for f in nst.FORMATS)
+
+
+def _formatos(p):
+    """Opção -F com a lista dos formatos no help do comando."""
+    p.add_argument("--formatos", "-F", nargs="+", default=["nc"], metavar="FMT",
+                   help=f"formatos de saída, um ou mais (padrão: nc): {', '.join(nst.FORMATS)}. "
+                        "Descrição de cada um no fim desta ajuda.")
+    p.formatter_class = argparse.RawDescriptionHelpFormatter
+    p.epilog = ("formatos de saída (-F):\n" + _lista_formatos() +
+                "\n\nOs outros formatos são convertidos a partir do NetCDF, que só fica na saída se nc\nestiver na lista (ex.: -F nc png).")
+
+
 def parser() -> argparse.ArgumentParser:
-    ap = argparse.ArgumentParser(prog="eta-clima", description=(
-        "Extração das projeções do modelo Eta (CMIP5) do data.inpe.br, com leitura remota "
-        "por blocos ou por cópia local do arquivo."))
+    ap = argparse.ArgumentParser(
+        prog="eta-clima", formatter_class=argparse.RawDescriptionHelpFormatter,
+        description=("Extração das projeções do modelo Eta (CMIP5) do data.inpe.br, com leitura remota "
+                     "por blocos ou por cópia local do arquivo."),
+        epilog=("formatos de saída (-F em recorte, clima, indices e conjunto):\n" + _lista_formatos()))
     ap.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
-    sub = ap.add_subparsers(dest="cmd", required=True)
+    sub = ap.add_subparsers(dest="cmd", required=True, metavar="<comando>",
+                           title="comandos", description="cada comando tem a sua ajuda, com todas as opções: "
+                                       "eta-clima <comando> --help (ex.: eta-clima recorte --help)")
 
     p = sub.add_parser("catalogo", help="lista as simulações do Eta (domínio, modelo forçante, cenário e períodos)")
     p.add_argument("--dominio", "-d")
@@ -68,8 +88,7 @@ def parser() -> argparse.ArgumentParser:
     g.add_argument("--ponto", nargs=2, type=float, metavar=("LON", "LAT"))
     p.add_argument("--modo", "-m", choices=("auto", "remoto", "local"), default="auto",
                    help="auto (padrão): local quando a leitura tocaria muitos blocos do arquivo")
-    p.add_argument("--formatos", "-F", nargs="+", default=["nc"], metavar="FMT",
-                   help=f"formatos de saída: {', '.join(nst.FORMATS)}")
+    _formatos(p)
     p.add_argument("-o", "--saida", default=".", help="pasta de saída ou nome .nc")
     p.add_argument("--conexoes", "-j", type=int, help="conexões simultâneas")
     p.add_argument("-q", "--quiet", action="store_true")
@@ -87,7 +106,7 @@ def parser() -> argparse.ArgumentParser:
     g.add_argument("--bbox", nargs=4, type=float, metavar=("LON_MIN", "LAT_MIN", "LON_MAX", "LAT_MAX"))
     g.add_argument("--ponto", nargs=2, type=float, metavar=("LON", "LAT"))
     p.add_argument("--modo", "-m", choices=("auto", "remoto", "local"), default="auto")
-    p.add_argument("--formatos", "-F", nargs="+", default=["nc"], metavar="FMT")
+    _formatos(p)
     p.add_argument("-o", "--saida", default=".", help="pasta de saída")
     p.add_argument("--manter-diario", action="store_true", help="guarda o recorte diário em saida/diario")
     p.add_argument("--conexoes", "-j", type=int)
@@ -105,7 +124,7 @@ def parser() -> argparse.ArgumentParser:
     g.add_argument("--bbox", nargs=4, type=float, metavar=("LON_MIN", "LAT_MIN", "LON_MAX", "LAT_MAX"))
     g.add_argument("--ponto", nargs=2, type=float, metavar=("LON", "LAT"))
     p.add_argument("--modo", "-m", choices=("auto", "remoto", "local"), default="auto")
-    p.add_argument("--formatos", "-F", nargs="+", default=["nc"], metavar="FMT")
+    _formatos(p)
     p.add_argument("-o", "--saida", default=".", help="pasta de saída")
     p.add_argument("--conexoes", "-j", type=int)
     p.add_argument("-q", "--quiet", action="store_true")
@@ -126,7 +145,7 @@ def parser() -> argparse.ArgumentParser:
     g.add_argument("--bbox", nargs=4, type=float, metavar=("LON_MIN", "LAT_MIN", "LON_MAX", "LAT_MAX"))
     g.add_argument("--ponto", nargs=2, type=float, metavar=("LON", "LAT"))
     p.add_argument("--modo", "-m", choices=("auto", "remoto", "local"), default="auto")
-    p.add_argument("--formatos", "-F", nargs="+", default=["nc"], metavar="FMT")
+    _formatos(p)
     p.add_argument("-o", "--saida", default=".", help="pasta de saída")
     p.add_argument("--conexoes", "-j", type=int)
     p.add_argument("-q", "--quiet", action="store_true")
