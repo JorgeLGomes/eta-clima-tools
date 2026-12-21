@@ -50,8 +50,22 @@ def usar(caminho: str | None):
     _ESCOLHIDO = caminho
 
 
+def _sem_trava_hdf5():
+    """Desliga a trava de arquivo do HDF5 (só leitura). Em discos NFS, como os do grpeta,
+    a trava (flock) pode ficar parada indefinidamente ao abrir o arquivo. O HDF5 lê a
+    variável a cada abertura; quem já definiu HDF5_USE_FILE_LOCKING mantém o seu valor."""
+    os.environ.setdefault("HDF5_USE_FILE_LOCKING", "FALSE")
+
+
 def raiz() -> str | None:
     """Pasta do acervo em uso, ou None (lê do data.inpe.br)."""
+    pasta = _raiz()
+    if pasta:
+        _sem_trava_hdf5()
+    return pasta
+
+
+def _raiz() -> str | None:
     escolha = _ESCOLHIDO if _ESCOLHIDO is not None else os.environ.get("ETA_CLIMA_ACERVO")
     if escolha is not None:
         if escolha.strip().lower() in DESLIGADO:

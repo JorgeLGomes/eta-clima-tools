@@ -6,6 +6,9 @@
   `/dados/grpeta/Public/daily/CMIP5` nas servidoras, ou `--acervo DIR` / `ETA_CLIMA_ACERVO`), o
   catálogo vem dos NetCDF do disco e os arquivos são lidos direto, sem baixar e sem rede.
   `--acervo nenhum` volta ao data.inpe.br. Novo comando `eta-clima acervo`.
+- Com o acervo em disco, a trava de arquivo do HDF5 fica desligada (`HDF5_USE_FILE_LOCKING=FALSE`,
+  só leitura), porque em NFS ela pode parar a abertura. O recorte avisa antes de abrir cada
+  arquivo, e o Ctrl+C diz onde o programa estava.
 
 ## 0.1.2 (2026-12-20)
 
