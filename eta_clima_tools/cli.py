@@ -305,6 +305,9 @@ def cmd_variaveis(a):
 def cmd_info(a):
     ano = int(a.periodo[:4])
     ativo = catalogo.arquivos(catalogo.itens(), a.var, a.dominio, a.gcm, a.cenario, ano, ano)[0]
+    if acervo.em_disco(ativo.href) and not acervo.responde(ativo.href):
+        print(f"o disco não respondeu em {acervo.ESPERA:g} s; consultando o data.inpe.br", file=sys.stderr)
+        ativo = acervo.no_servidor(ativo)
     meta = leitura.carregar_meta(ativo.href, a.var)
     t = meta.times
     print(f"arquivo:     {ativo.nome}")
@@ -371,8 +374,12 @@ def cmd_baixar(a):
                                int(a.inicio[:4]), int(a.fim[:4]))
     for at in ativos:
         if acervo.em_disco(at.href):
-            print(f"{at.href} (no acervo em disco: nada a baixar)")
-            continue
+            if acervo.responde(at.href):
+                print(f"{at.href} (no acervo em disco: nada a baixar)")
+                continue
+            print(f"{at.nome}: o disco não respondeu em {acervo.ESPERA:g} s; baixando do data.inpe.br",
+                  file=sys.stderr)
+            at = acervo.no_servidor(at)
         print(local.baixar(at.href, tamanho=at.tamanho, sha256=at.sha256,
                            conexoes=a.conexoes, quiet=a.quiet))
     return 0

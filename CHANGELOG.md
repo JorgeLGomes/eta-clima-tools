@@ -9,6 +9,8 @@
 - Com o acervo em disco, a trava de arquivo do HDF5 fica desligada (`HDF5_USE_FILE_LOCKING=FALSE`,
   só leitura), porque em NFS ela pode parar a abertura. O recorte avisa antes de abrir cada
   arquivo, e o Ctrl+C diz onde o programa estava.
+- Disco que não responde: se os primeiros bytes de um arquivo do acervo não chegam em 20 s
+  (`ETA_CLIMA_ACERVO_ESPERA`), ele é lido do data.inpe.br, com aviso, em vez de travar.
 
 ## 0.1.2 (2026-12-20)
 

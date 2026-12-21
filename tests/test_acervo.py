@@ -158,3 +158,41 @@ def test_ctrl_c_diz_onde_parou(monkeypatch, capsys):
     monkeypatch.setattr(cli, "cmd_acervo", trava)
     assert cli.main(["acervo"]) == 130
     assert "parou em cli.py" in capsys.readouterr().err
+
+
+def test_responde(tmp_path):
+    ok = tmp_path / "ok.nc"
+    ok.write_bytes(b"\x89HDF")
+    assert acervo.responde(str(ok), 5)
+    parado = tmp_path / "parado.nc"
+    os.mkfifo(parado)  # abrir um FIFO sem escritor fica parado, como o NFS lento
+    assert not acervo.responde(str(parado), 0.2)
+    assert not acervo.responde(str(parado), 5)  # já marcado: não espera de novo
+    assert acervo.responde(str(parado), 0)      # 0 = espera sempre (não testa)
+    acervo._LENTOS.discard(str(parado))
+    with open(parado, "wb"):  # solta a thread que ficou esperando o FIFO
+        pass
+
+
+def test_disco_parado_le_do_servidor(pasta, servidor, tmp_path, monkeypatch):
+    """Se o disco não responde, o arquivo vem do data.inpe.br (aqui, o servidor de teste)."""
+    alvo = next((pasta / "pr").glob("*2006010100-2008123100.nc"))
+    alvo.unlink()
+    os.mkfifo(alvo)
+    monkeypatch.setattr(acervo, "ESPERA", 0.2)
+    monkeypatch.setattr(acervo, "URL_DADOS", f"{servidor['base']}/data")
+    msgs = []
+    try:
+        out = recorte.recortar("pr", "SEB-05", "HadGEM2-ES", "rcp45", "2005-12-01", "2006-01-30",
+                               Area.ponto(LON[5], LAT[7]), saida=str(tmp_path / "o"), modo="remoto",
+                               quiet=True, log=msgs.append)
+    finally:
+        acervo._LENTOS.clear()
+        with open(alvo, "wb"):  # solta a thread que ficou esperando o FIFO
+            pass
+    assert any("não respondeu" in m for m in msgs) and any("lido do acervo" in m for m in msgs)
+    with netCDF4.Dataset(out[0]) as nc:
+        v = nc["pr"][:, 0, 0]
+        assert "http://127.0.0.1" in nc.source_url and str(pasta) in nc.source_url
+    esperado = np.concatenate([valor(np.arange(1050, 1080), 7, 5), valor(np.arange(30), 7, 5)])
+    np.testing.assert_allclose(v, esperado, rtol=1e-6)
