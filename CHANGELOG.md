@@ -1,6 +1,6 @@
 # Changelog
 
-## Em desenvolvimento
+## 0.1.4 (2026-12-21)
 
 - PNG com as cores e os níveis das figuras operacionais do SisMOM (as mesmas escalas do
   sismom-subset): chuva diária e acumulada, temperatura (tas, tasmax, tasmin, ts), pressão ao
