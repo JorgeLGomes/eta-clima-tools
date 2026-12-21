@@ -19,7 +19,7 @@ classifiers = [
 ]
 dependencies = [
     # biblioteca base: leitura remota por blocos HDF5, cache, conversões
-    "netcdf-subset-tools @ git+https://github.com/JorgeLGomes/netcdf-subset-tools@v1.18",
+    "netcdf-subset-tools @ git+https://github.com/JorgeLGomes/netcdf-subset-tools@v1.21",
     "numpy>=1.26",
     "xarray>=2024.6",
     "h5py>=3.10",

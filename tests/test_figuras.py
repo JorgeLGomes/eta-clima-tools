@@ -61,3 +61,18 @@ def test_png_usa_a_escala(tmp_path, monkeypatch):
         assert nst._escala is interna
     assert nst._escala is original
     assert usadas and out and out[0].endswith(".png")
+
+
+def test_interpolar_liga_o_png_interpolado(monkeypatch):
+    monkeypatch.setattr(nst, "PNG_INTERPOLADO", False)
+    figuras.interpolar(True)
+    assert nst.PNG_INTERPOLADO is True
+    figuras.interpolar(False)
+    assert nst.PNG_INTERPOLADO is False
+
+
+def test_opcao_interpolar_nos_comandos_com_formatos():
+    from eta_clima_tools.cli import parser
+    a = parser().parse_args(["recorte", "-v", "pr", "-d", "SAM-20", "-g", "Eta-BESM", "-c", "rcp45",
+                             "-i", "2071", "-f", "2071", "-F", "png", "--interpolar"])
+    assert a.interpolar
