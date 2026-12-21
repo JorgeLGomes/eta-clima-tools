@@ -1,6 +1,6 @@
 # Changelog
 
-## Não publicado
+## 0.1.3 (2026-12-21)
 
 - Uso interno no INPE: com o acervo em disco (`/pesq/dados/grpeta/Public/daily/CMIP5` no cluster,
   `/dados/grpeta/Public/daily/CMIP5` nas servidoras, ou `--acervo DIR` / `ETA_CLIMA_ACERVO`), o
