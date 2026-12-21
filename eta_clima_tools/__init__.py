@@ -8,7 +8,7 @@ Como biblioteca:
     recortar("pr", "SAM-20", "BESM", "rcp45", "2071", "2080",
              Area.ponto(-46.6, -23.5), saida="saida/")
 """
-__version__ = "0.1.3"
+__version__ = "0.1.4"
 
 from .leitura import Area  # noqa: E402
 from .recorte import recortar  # noqa: E402
