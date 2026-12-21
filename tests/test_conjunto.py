@@ -59,3 +59,36 @@ def test_conjunto_erros():
     c = a.assign_coords(lat=[-10.0, -9.0])
     with pytest.raises(clima.ClimaError, match="grade"):
         clima.conjunto({"A": a, "C": c})
+
+
+def test_produto_registra_os_membros(tmp_path, monkeypatch):
+    """O arquivo do conjunto diz quais simulações e modelos forçantes entraram."""
+    import netCDF4
+
+    from eta_clima_tools import catalogo, recorte
+
+    def item(g, cen, a0, a1):
+        return catalogo.Item(f"{g}_{cen}_{a0}", "SAM-20", g, cen, a0, a1, (),
+                             {"pr": catalogo.Ativo("pr", f"/x/pr_{g}_{cen}.nc", 1)})
+    itens = [item(g, c, a0, a1) for g in ("BESM", "CanESM2", "MIROC5")
+             for c, a0, a1 in (("historical", 1961, 2005), ("rcp45", 2006, 2099))]
+    fut = {"BESM": 2.5, "CanESM2": 3.0, "MIROC5": 1.5}
+
+    def recortar_falso(v, dominio, g, cenario, ini, fim, saida, **kw):
+        import os
+        os.makedirs(saida, exist_ok=True)
+        a0, a1 = int(ini), int(fim)
+        da = diaria("standard", a0, a1 - a0 + 1, fut[g] if a0 > 2005 else 2.0, nome=v)
+        p = os.path.join(saida, f"{v}_{a0}.nc")
+        clima.gravar(da, p)
+        return [p]
+    monkeypatch.setattr(recorte, "recortar", recortar_falso)
+    out = servicos.produto_conjunto("pr", "SAM-20", "rcp45", "2041-2042", ["Eta-BESM", "MIROC5"],
+                                    freq="anual", referencia="1981-1982", saida=str(tmp_path),
+                                    itens=itens, quiet=True)
+    assert "conjunto-Eta-BESM-MIROC5_rcp45" in out[0]
+    with netCDF4.Dataset(out[0]) as nc:
+        assert nc.membros == "Eta-BESM, Eta-MIROC5"
+        assert nc.modelos_forcantes == "BESM, MIROC5" and nc.n_membros == 2
+        assert "BESM, MIROC5" in nc.source and nc.periodo_referencia == "1981-1982"
+        assert nc["pr_media"].membros == "Eta-BESM, Eta-MIROC5"

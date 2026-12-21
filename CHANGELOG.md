@@ -1,5 +1,12 @@
 # Changelog
 
+## Em desenvolvimento
+
+- `conjunto`: o arquivo registra as simulações usadas. Os modelos forçantes entram no nome
+  (`..._conjunto-Eta-BESM-MIROC5_...`) e nos atributos globais (`membros`, `n_membros`,
+  `modelos_forcantes`, `driving_model_id`, `source`, `title`, períodos), e `membros` também vai em
+  cada variável.
+
 ## 0.1.4 (2026-12-21)
 
 - PNG com as cores e os níveis das figuras operacionais do SisMOM (as mesmas escalas do

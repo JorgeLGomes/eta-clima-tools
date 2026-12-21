@@ -207,12 +207,28 @@ def produto_conjunto(alvo: str, dominio: str, cenario: str, periodo: str, membro
     ds = clima.conjunto(campos, anomalia=bool(referencia))
     a0, a1 = _periodo(periodo)
     rot = "anual" if eh_indice else freq
-    nome = f"{alvo}_{dominio}_conjunto-Eta_{cenario}_{rot}_" + (
+    # os modelos forçantes vão no nome do arquivo, para saber de onde veio só pelo nome
+    nome = f"{alvo}_{dominio}_conjunto-Eta-{'-'.join(gcms)}_{cenario}_{rot}_" + (
         f"anom-{anomalia}_{a0}-{a1}_vs_{referencia}" if referencia else f"clim{a0}-{a1}")
-    g = {"title": f"conjunto de simulações do modelo Eta: {alvo}",
-         "source": (f"modelo Eta (INPE), domínio {dominio}, simulações {', '.join(campos)}, "
-                    f"cenário {cenario}, data.inpe.br"),
+    sims = ", ".join(campos)
+    g = {"title": f"conjunto de simulações do modelo Eta: {alvo} ({sims})",
+         "source": (f"modelo Eta (INPE), domínio {dominio}, simulações {sims} "
+                    f"(modelos forçantes {', '.join(gcms)}), cenário {cenario}, data.inpe.br"),
+         "membros": sims,
+         "n_membros": len(gcms),
+         "modelos_forcantes": ", ".join(gcms),
+         "driving_model_id": ", ".join(gcms),
+         "rcm_model_id": "INPE-Eta",
+         "domain": dominio,
+         "experiment_id": cenario,
+         "periodo": f"{a0}-{a1}",
          "history": f"gerado por eta-clima-tools {__version__}"}
+    if referencia:
+        g["periodo_referencia"] = referencia
+    if eh_indice:
+        g["periodo_base_percentis"] = base
+    for v in ds.data_vars:  # também em cada variável, para aparecer junto dela (ncdump, PNG)
+        ds[v].attrs["membros"] = sims
     nc = clima.gravar(ds, os.path.join(saida, nome + ".nc"), g)
     out = [nc]
     outros = [f for f in formatos if f != "nc"]
