@@ -6,7 +6,7 @@ import sys
 
 from netcdf_subset_tools import subset as nst
 
-from . import acervo, catalogo, leitura, local, tempo
+from . import acervo, catalogo, figuras, leitura, local, tempo
 from .leitura import Area, Parte
 
 
@@ -103,7 +103,7 @@ def recortar(variavel: str, dominio: str, gcm: str, cenario: str, inicio: str, f
     gerados = [out_nc]
     outros = [f for f in formatos if f != "nc"]
     if outros:
-        gerados += nst.convert(out_nc, outros, out_dir=out_dir, var=variavel)
+        gerados += figuras.converter(out_nc, outros, out_dir=out_dir, var=variavel)
         if "nc" not in formatos:
             os.remove(out_nc)
             gerados.remove(out_nc)
