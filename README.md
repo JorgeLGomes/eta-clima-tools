@@ -68,6 +68,11 @@ qualquer subpasta. `eta-clima acervo` mostra os `.nc` fora do padrão, que ficam
 A lista de arquivos fica em cache por uma hora (`ETA_CLIMA_ACERVO_TTL`, em segundos);
 `eta-clima acervo --reindexar` varre de novo. A API HTTP usa o acervo do mesmo jeito.
 
+Se o disco não entregar os primeiros bytes de um arquivo em 20 s (um volume NFS com
+arquivos em camada lenta, por exemplo), aquele arquivo é lido do data.inpe.br, com aviso,
+em vez de o programa ficar parado. `ETA_CLIMA_ACERVO_ESPERA` muda o prazo, em segundos;
+com `0`, espera o disco o tempo que for preciso.
+
 ## Instalação
 
 ```bash

@@ -25,8 +25,16 @@ def planejar(variavel: str, dominio: str, gcm: str, cenario: str, inicio: str, f
     ativos = catalogo.arquivos(itens, variavel, dominio, gcm, cenario, *_anos(inicio, fim))
     plano = []
     for a in ativos:
-        if acervo.em_disco(a.href) and log:
-            log(f"{a.nome}: lendo os metadados no acervo em disco")
+        if acervo.em_disco(a.href):
+            if acervo.responde(a.href):
+                if log:
+                    log(f"{a.nome}: lendo os metadados no acervo em disco")
+            else:
+                if log:
+                    log(f"{a.nome}: o disco ({os.path.dirname(a.href)}) não respondeu em "
+                        f"{acervo.ESPERA:g} s; lendo do data.inpe.br "
+                        f"(ETA_CLIMA_ACERVO_ESPERA=0 espera o disco)")
+                a = acervo.no_servidor(a)
         meta = leitura.carregar_meta(a.href, variavel)
         sel, new_lon = leitura.selecao(meta, area, inicio, fim)
         if meta.axes.get("T") in meta.dims and len(sel[meta.dims.index(meta.axes["T"])]) == 0:

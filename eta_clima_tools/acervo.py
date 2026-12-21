@@ -17,11 +17,18 @@ em qualquer subpasta. Os nomes que não seguem o padrão são listados por
 segundos (padrão 3600); `eta-clima acervo --reindexar` refaz na hora.
 
 ETA_CLIMA_ACERVO=nenhum (ou --acervo nenhum) desliga o acervo e volta ao data.inpe.br.
+
+Disco que não responde: num volume NFS com arquivos em camada lenta (fita, por exemplo),
+listar a pasta é imediato, mas ler o conteúdo pode ficar parado por minutos, e o processo
+nem atende ao Ctrl+C. Por isso, antes de usar um arquivo do disco, os primeiros bytes são
+lidos numa thread à parte; se não chegarem em ETA_CLIMA_ACERVO_ESPERA segundos (padrão 20),
+aquele arquivo é lido do data.inpe.br, com aviso. ETA_CLIMA_ACERVO_ESPERA=0 espera sempre.
 """
 from __future__ import annotations
 
 import os
 import re
+import threading
 
 from netcdf_subset_tools import subset as nst
 
@@ -30,11 +37,17 @@ from .catalogo import _INSTITUICOES, Ativo, Item, normaliza_cenario
 PADRAO = ("/pesq/dados/grpeta/Public/daily/CMIP5", "/dados/grpeta/Public/daily/CMIP5")
 DESLIGADO = ("", "0", "nao", "não", "nenhum", "off", "none")
 TTL = float(os.environ.get("ETA_CLIMA_ACERVO_TTL", "3600"))
+# segundos à espera dos primeiros bytes de um arquivo do disco antes de ler do data.inpe.br
+# (0 = espera o que for preciso)
+ESPERA = float(os.environ.get("ETA_CLIMA_ACERVO_ESPERA", "20"))
+URL_DADOS = os.environ.get("ETA_DADOS_URL", "https://data.inpe.br/bdc/data/EtaCCDay_CMIP5").rstrip("/")
 
 _NOME = re.compile(
     r"^(?P<var>[A-Za-z0-9]+)_(?P<dom>[A-Za-z]+-\d+)_(?P<gcm>[^_]+)_(?P<cen>historical|rcp4\.?5|rcp8\.?5)_"
     r"(?P<membro>r\d+i\d+p\d+)_(?P<rcm>[^_]+)_(?P<versao>[^_]+)_(?P<freq>[^_]+)_"
     r"(?P<ini>\d{4})\d*-(?P<fim>\d{4})\d*\.nc$", re.I)
+
+_LENTOS: set[str] = set()  # arquivos do disco que já não responderam nesta execução
 
 # definido por --acervo; None = usa a variável de ambiente ou os caminhos padrão
 _ESCOLHIDO: str | None = None
@@ -146,3 +159,36 @@ def itens(pasta: str | None = None, ttl: float | None = None) -> list[Item]:
 
 def em_disco(href: str) -> bool:
     return not href.startswith(("http://", "https://"))
+
+
+def responde(caminho: str, espera: float | None = None) -> bool:
+    """Se o disco entrega os primeiros bytes do arquivo em até `espera` segundos.
+
+    A leitura fica numa thread à parte porque uma leitura NFS parada não volta nem com
+    Ctrl+C. Se o tempo acabar, a thread fica para trás (daemon) e o arquivo é marcado
+    como lento até o fim da execução."""
+    espera = ESPERA if espera is None else espera
+    if espera <= 0:
+        return True
+    if caminho in _LENTOS:
+        return False
+    feito = threading.Event()
+
+    def ler():
+        try:
+            with open(caminho, "rb") as fh:
+                fh.read(4096)
+        except OSError:
+            pass  # o erro aparece de novo, com a mensagem certa, na leitura de verdade
+        feito.set()
+
+    threading.Thread(target=ler, daemon=True, name="acervo-responde").start()
+    if feito.wait(espera):
+        return True
+    _LENTOS.add(caminho)
+    return False
+
+
+def no_servidor(ativo: Ativo) -> Ativo:
+    """O mesmo arquivo no data.inpe.br (o acervo usa os mesmos nomes)."""
+    return Ativo(ativo.variavel, f"{URL_DADOS}/{ativo.variavel}/{ativo.nome}", ativo.tamanho, None)
