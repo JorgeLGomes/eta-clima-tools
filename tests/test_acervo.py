@@ -1,4 +1,5 @@
 """Leitura direta do acervo em disco do INPE (sem baixar e sem rede)."""
+import os
 import shutil
 
 import netCDF4
@@ -13,11 +14,11 @@ from conftest import LAT, LON, cria_nc, valor
 
 @pytest.fixture
 def pasta(servidor, tmp_path, monkeypatch):
-    """Acervo com a estrutura de pastas do grpeta e os mesmos NetCDF do data.inpe.br."""
-    raiz = tmp_path / "Eta_CMIP5"
-    for (cen, a0, a1), p in servidor["arquivos"].items():
-        d = raiz / cen / "Eta_Eta_HadGEM2-ES_5km_SE" / f"{a0}-{a1}"
-        d.mkdir(parents=True)
+    """Acervo como o /dados/grpeta/Public/daily/CMIP5: uma pasta por variável."""
+    raiz = tmp_path / "CMIP5"
+    for p in servidor["arquivos"].values():
+        d = raiz / "pr"
+        d.mkdir(parents=True, exist_ok=True)
         shutil.copy(p, d / p.name)
     (raiz / "SSTs").mkdir()
     (raiz / "SSTs" / "tos_Omon_CanESM2_historical_r1i1p1_185001-200512.nc").write_bytes(b"x")
@@ -114,3 +115,21 @@ def test_cli(pasta, capsys, tmp_path):
                      "-p", "2007"]) == 0
     assert "lido direto do disco" in capsys.readouterr().out
     assert cli.main(["acervo", "--acervo", "nenhum"]) == 1
+
+
+def test_nomes_reais_do_acervo(tmp_path, monkeypatch):
+    """Os 1253 nomes de /dados/grpeta/Public/daily/CMIP5 (listagem de 2026-12-21)."""
+    nomes = open(os.path.join(os.path.dirname(__file__), "dados", "acervo_nomes.txt")).read().split()
+    assert len(nomes) == 1253 and all(acervo.parse_nome(n) for n in nomes)
+    for n in nomes:
+        d = tmp_path / n.split("_", 1)[0]
+        d.mkdir(exist_ok=True)
+        (d / n).touch()
+    monkeypatch.setenv("ETA_CLIMA_ACERVO", str(tmp_path))
+    combos = catalogo.combinacoes(catalogo.itens())
+    assert len(combos) == 15
+    assert {g for _, g, _ in combos} == {"BESM", "CanESM2", "HadGEM2-ES", "MIROC5"}
+    arqs = catalogo.arquivos(catalogo.itens(), "pr", "SAM-20", "Eta-BESM", "rcp45", 1991, 2050)
+    assert [a.nome[-24:-3] for a in arqs] == ["1961010100-2005123100", "2006010100-2040123100",
+                                             "2041010100-2070123100"]
+    assert all(a.href.startswith(str(tmp_path / "pr")) for a in arqs)
