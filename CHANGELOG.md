@@ -2,8 +2,8 @@
 
 ## Não publicado
 
-- Uso interno no INPE: com o acervo em disco (`/pesq/dados/grpeta/Eta_CMIP5` no cluster,
-  `/dados/grpeta/Eta_CMIP5` nas servidoras, ou `--acervo DIR` / `ETA_CLIMA_ACERVO`), o
+- Uso interno no INPE: com o acervo em disco (`/pesq/dados/grpeta/Public/daily/CMIP5` no cluster,
+  `/dados/grpeta/Public/daily/CMIP5` nas servidoras, ou `--acervo DIR` / `ETA_CLIMA_ACERVO`), o
   catálogo vem dos NetCDF do disco e os arquivos são lidos direto, sem baixar e sem rede.
   `--acervo nenhum` volta ao data.inpe.br. Novo comando `eta-clima acervo`.
 

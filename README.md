@@ -48,7 +48,7 @@ a pasta inteira), e o SHA-256 informado pelo catálogo é conferido no fim.
 ## Uso interno no INPE: acervo em disco
 
 Nas máquinas do INPE os mesmos NetCDF já estão num disco compartilhado:
-`/pesq/dados/grpeta/Eta_CMIP5` no cluster e `/dados/grpeta/Eta_CMIP5` nas outras
+`/pesq/dados/grpeta/Public/daily/CMIP5` no cluster e `/dados/grpeta/Public/daily/CMIP5` nas outras
 servidoras. Quando uma dessas pastas existe, a ferramenta monta o catálogo a partir dos
 arquivos do disco e lê direto deles: **nada é baixado**, não há cópia local nem limite
 de espaço, e o data.inpe.br não é consultado (funciona em nós sem internet). Os

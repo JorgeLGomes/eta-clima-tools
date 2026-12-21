@@ -100,7 +100,7 @@ EXEMPLOS = {
         ("no cluster ou nas servidoras do INPE: mostra o acervo em disco que será lido",
          "eta-clima acervo"),
         ("varre a pasta de novo depois que chegaram arquivos novos", "eta-clima acervo --reindexar"),
-        ("acervo numa pasta fora do padrão", "eta-clima acervo --acervo /dados/grpeta/Eta_CMIP5"),
+        ("escolhe a pasta do acervo (outra montagem ou um espelho)", "eta-clima acervo --acervo /pesq/dados/grpeta/Public/daily/CMIP5"),
     ],
     "cache": [
         ("lista as cópias locais e o espaço livre", "eta-clima cache"),
@@ -147,7 +147,7 @@ def parser() -> argparse.ArgumentParser:
         prog="eta-clima", formatter_class=argparse.RawDescriptionHelpFormatter,
         description=("Extração das projeções do modelo Eta (CMIP5) do data.inpe.br, com leitura remota "
                      "por blocos ou por cópia local do arquivo. Nas máquinas do INPE com o acervo em "
-                     "disco (/pesq/dados/grpeta/Eta_CMIP5 ou /dados/grpeta/Eta_CMIP5), lê direto do "
+                     "disco (/pesq/dados/grpeta/Public/daily/CMIP5 ou /dados/grpeta/Public/daily/CMIP5), lê direto do "
                      "disco, sem baixar (veja eta-clima acervo)."),
         epilog=("formatos de saída (-F em recorte, clima, indices e conjunto):\n" + _lista_formatos()))
     ap.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
@@ -264,8 +264,8 @@ def parser() -> argparse.ArgumentParser:
         if nome != "exemplos":
             p.add_argument("--acervo", metavar="DIR",
                            help="pasta do acervo em disco com os NetCDF do data.inpe.br, lidos direto, sem "
-                                "baixar (padrão: $ETA_CLIMA_ACERVO, ou /pesq/dados/grpeta/Eta_CMIP5 ou "
-                                "/dados/grpeta/Eta_CMIP5 quando existem); 'nenhum' lê do data.inpe.br")
+                                "baixar (padrão: $ETA_CLIMA_ACERVO, ou /pesq/dados/grpeta/Public/daily/CMIP5 ou "
+                                "/dados/grpeta/Public/daily/CMIP5 quando existem); 'nenhum' lê do data.inpe.br")
     for nome, p in sub.choices.items():
         if nome not in ("catalogo", "variaveis", "exemplos", "acervo"):
             p.add_argument("--dados", metavar="DIR",

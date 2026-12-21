@@ -14,7 +14,7 @@ Configuração (variáveis de ambiente):
                        (padrão 2000).
     ETA_API_CONEXOES   conexões simultâneas com o data.inpe.br (padrão 8).
     ETA_CLIMA_ACERVO   pasta do acervo em disco do INPE; nas máquinas onde
-                       /pesq/dados/grpeta/Eta_CMIP5 ou /dados/grpeta/Eta_CMIP5 existe, ela é
+                       /pesq/dados/grpeta/Public/daily/CMIP5 ou /dados/grpeta/Public/daily/CMIP5 existe, ela é
                        usada sem configurar nada: os arquivos são lidos do disco, sem limite
                        de MB e sem acesso ao data.inpe.br. "nenhum" desliga.
 """

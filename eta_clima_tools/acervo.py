@@ -1,7 +1,7 @@
 """Leitura direta do acervo do grupo Eta em disco (uso interno no INPE).
 
 Nas máquinas do INPE os arquivos publicados no data.inpe.br já estão num disco
-compartilhado: /pesq/dados/grpeta/Eta_CMIP5 no cluster e /dados/grpeta/Eta_CMIP5 nas
+compartilhado: /pesq/dados/grpeta/Public/daily/CMIP5 no cluster e /dados/grpeta/Public/daily/CMIP5 nas
 outras servidoras. Quando essa pasta existe (ou quando ETA_CLIMA_ACERVO ou --acervo
 apontam outra), o catálogo é montado a partir dos NetCDF do próprio disco e os
 arquivos são lidos dali: nada é baixado, não é preciso espaço para cópias e a
@@ -27,7 +27,7 @@ from netcdf_subset_tools import subset as nst
 
 from .catalogo import _INSTITUICOES, Ativo, Item, normaliza_cenario
 
-PADRAO = ("/pesq/dados/grpeta/Eta_CMIP5", "/dados/grpeta/Eta_CMIP5")
+PADRAO = ("/pesq/dados/grpeta/Public/daily/CMIP5", "/dados/grpeta/Public/daily/CMIP5")
 DESLIGADO = ("", "0", "nao", "não", "nenhum", "off", "none")
 TTL = float(os.environ.get("ETA_CLIMA_ACERVO_TTL", "3600"))
 
