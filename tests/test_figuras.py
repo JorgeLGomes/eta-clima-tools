@@ -36,6 +36,7 @@ def test_sem_escala(nome, unid, ln):
 
 
 def test_png_usa_a_escala(tmp_path, monkeypatch):
+    pytest.importorskip("matplotlib")  # extra [mapas]; o CI instala
     import netCDF4
     import numpy as np
     p = tmp_path / "tas.nc"
