@@ -435,5 +435,18 @@ def main(argv=None) -> int:
         print(f"erro: {e}", file=sys.stderr)
         return 2
     except KeyboardInterrupt:
-        print("\ninterrompido (o download continua de onde parou na próxima vez)", file=sys.stderr)
+        print("\ninterrompido (o download continua de onde parou na próxima vez)"
+              f"{_onde_parou()}", file=sys.stderr)
         return 130
+
+
+def _onde_parou() -> str:
+    """Onde o Ctrl+C pegou o programa: ajuda a achar o que estava demorando."""
+    import traceback
+    tb = traceback.extract_tb(sys.exc_info()[2])
+    if not tb:
+        return ""
+    proprios = [f for f in tb if "eta_clima_tools" in f.filename] or tb
+    f, ultimo = proprios[-1], tb[-1]
+    return (f"\n  parou em {os.path.basename(f.filename)}:{f.lineno} ({f.name})"
+            f"; dentro de {os.path.basename(ultimo.filename)}:{ultimo.lineno} ({ultimo.name})")

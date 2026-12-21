@@ -133,3 +133,28 @@ def test_nomes_reais_do_acervo(tmp_path, monkeypatch):
     assert [a.nome[-24:-3] for a in arqs] == ["1961010100-2005123100", "2006010100-2040123100",
                                              "2041010100-2070123100"]
     assert all(a.href.startswith(str(tmp_path / "pr")) for a in arqs)
+
+
+def test_acervo_desliga_trava_do_hdf5(pasta, monkeypatch):
+    monkeypatch.delenv("HDF5_USE_FILE_LOCKING", raising=False)
+    assert acervo.raiz() == str(pasta)
+    assert os.environ["HDF5_USE_FILE_LOCKING"] == "FALSE"
+    monkeypatch.setenv("HDF5_USE_FILE_LOCKING", "TRUE")  # quem definiu mantém
+    acervo.raiz()
+    assert os.environ["HDF5_USE_FILE_LOCKING"] == "TRUE"
+
+
+def test_recorte_mostra_cada_etapa(pasta, tmp_path):
+    msgs = []
+    recorte.recortar("pr", "SEB-05", "HadGEM2-ES", "rcp45", "2007-01-01", "2007-01-05",
+                     Area.caixa(-50, -24, -44, -18), saida=str(tmp_path / "o"), quiet=True,
+                     log=msgs.append)
+    assert "lendo os metadados" in msgs[0] and "lido do acervo" in msgs[1]
+
+
+def test_ctrl_c_diz_onde_parou(monkeypatch, capsys):
+    def trava(a):
+        raise KeyboardInterrupt
+    monkeypatch.setattr(cli, "cmd_acervo", trava)
+    assert cli.main(["acervo"]) == 130
+    assert "parou em cli.py" in capsys.readouterr().err
