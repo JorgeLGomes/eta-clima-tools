@@ -1,6 +1,6 @@
 # Changelog
 
-## Em desenvolvimento
+## 0.1.5 (2026-12-21)
 
 - `conjunto`: o arquivo registra as simulações usadas. Os modelos forçantes entram no nome
   (`..._conjunto-Eta-BESM-MIROC5_...`) e nos atributos globais (`membros`, `n_membros`,
