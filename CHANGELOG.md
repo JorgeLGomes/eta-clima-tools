@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.6 (2026-12-21)
+
+- `--interpolar` (em `recorte`, `clima`, `indices` e `conjunto`): PNG em contornos preenchidos,
+  interpolados entre os pontos de grade, em vez de uma caixa por ponto. Biblioteca base
+  netcdf-subset-tools v1.21.
+
 ## 0.1.5 (2026-12-21)
 
 - `conjunto`: o arquivo registra as simulações usadas. Os modelos forçantes entram no nome

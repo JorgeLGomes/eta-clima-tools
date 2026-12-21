@@ -84,6 +84,10 @@ troque `@stable` pela tag dela, por exemplo `@v0.1.0`.
 
 O extra `[gis]` traz o rasterio (tif, cog, xml, wms) e o `[mapas]`, o matplotlib (png).
 
+Os PNG pintam uma caixa com o valor de cada ponto de grade. Com `--interpolar` (em `recorte`,
+`clima`, `indices` e `conjunto`), o mapa sai em contornos preenchidos, interpolados entre os
+pontos, como o shaded do GrADS.
+
 ## Uso
 
 `eta-clima --help` lista os comandos e os formatos de saída; `eta-clima <comando> --help`

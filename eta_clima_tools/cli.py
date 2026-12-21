@@ -24,7 +24,7 @@ import sys
 
 from netcdf_subset_tools import subset as nst
 
-from . import __version__, acervo, catalogo, clima, indices, leitura, local, recorte, servicos, tempo
+from . import __version__, acervo, catalogo, clima, figuras, indices, leitura, local, recorte, servicos, tempo
 from .leitura import Area
 
 ERROS = (acervo.AcervoError, catalogo.CatalogoError, clima.ClimaError, indices.IndiceError, leitura.LeituraError, local.DownloadError, tempo.TempoError,
@@ -137,6 +137,9 @@ def _formatos(p):
     p.add_argument("--formatos", "-F", nargs="+", default=["nc"], metavar="FMT",
                    help=f"formatos de saída, um ou mais (padrão: nc): {', '.join(nst.FORMATS)}. "
                         "Descrição de cada um no fim desta ajuda.")
+    p.add_argument("--interpolar", action="store_true",
+                   help="png: interpola entre os pontos de grade (contornos preenchidos, como o shaded "
+                        "do GrADS) em vez de pintar uma caixa com o valor de cada ponto")
     p.formatter_class = argparse.RawDescriptionHelpFormatter
     p.epilog = ("formatos de saída (-F):\n" + _lista_formatos() +
                 "\n\nOs outros formatos são convertidos a partir do NetCDF, que só fica na saída se nc\nestiver na lista (ex.: -F nc png).")
@@ -436,6 +439,12 @@ def main(argv=None) -> int:
         acervo.usar(a.acervo)
     if getattr(a, "dados", None):
         local.DADOS_DIR = os.path.abspath(os.path.expanduser(a.dados))
+    if getattr(a, "interpolar", False):
+        try:
+            figuras.interpolar(True)
+        except RuntimeError as e:
+            print(f"erro: {e}", file=sys.stderr)
+            return 2
     try:
         return globals()[f"cmd_{a.cmd}"](a)
     except ERROS as e:

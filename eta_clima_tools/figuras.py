@@ -101,6 +101,15 @@ def paletas_sismom():
         nst._escala = original
 
 
+def interpolar(sim: bool = True):
+    """PNG interpolado (contornos preenchidos) em vez de uma caixa por ponto de grade
+    (PNG_INTERPOLADO do netcdf-subset-tools, desde a v1.21)."""
+    if not hasattr(nst, "PNG_INTERPOLADO"):
+        raise RuntimeError("--interpolar precisa do netcdf-subset-tools 1.21 ou mais novo "
+                           "(pip install --upgrade eta-clima-tools)")
+    nst.PNG_INTERPOLADO = bool(sim)
+
+
 def converter(nc: str, formatos, **kw) -> list[str]:
     """nst.convert com as escalas do SisMOM nos PNG."""
     with paletas_sismom():
