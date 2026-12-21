@@ -145,6 +145,12 @@ def features(stac_url: str = STAC_URL, colecao: str = COLECAO, limite: int = 100
 
 
 def itens(stac_url: str = STAC_URL, colecao: str = COLECAO, ttl: float = TTL_CATALOGO) -> list[Item]:
+    """Itens do catálogo. Com o acervo em disco do INPE disponível (ver acervo.py), vêm dos
+    arquivos do disco; senão, do STAC do data.inpe.br."""
+    from . import acervo
+    pasta = acervo.raiz()
+    if pasta:
+        return acervo.itens(pasta)
     chave = f"{stac_url}|{colecao}"
     hit = nst.cache_get("stac", chave, ttl)
     if hit is None:

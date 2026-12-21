@@ -13,6 +13,10 @@ Configuração (variáveis de ambiente):
     ETA_API_MAX_MB     limite de MB lidos do data.inpe.br por requisição no modo remoto
                        (padrão 2000).
     ETA_API_CONEXOES   conexões simultâneas com o data.inpe.br (padrão 8).
+    ETA_CLIMA_ACERVO   pasta do acervo em disco do INPE; nas máquinas onde
+                       /pesq/dados/grpeta/Eta_CMIP5 ou /dados/grpeta/Eta_CMIP5 existe, ela é
+                       usada sem configurar nada: os arquivos são lidos do disco, sem limite
+                       de MB e sem acesso ao data.inpe.br. "nenhum" desliga.
 """
 from __future__ import annotations
 
@@ -27,13 +31,13 @@ from fastapi.responses import FileResponse
 from netcdf_subset_tools import subset as nst
 from starlette.background import BackgroundTask
 
-from . import __version__, catalogo, clima, indices, leitura, local, recorte, servicos, tempo
+from . import __version__, acervo, catalogo, clima, indices, leitura, local, recorte, servicos, tempo
 from .leitura import Area
 
 MODO = os.environ.get("ETA_API_MODO", "remoto")
 MAX_BYTES = int(float(os.environ.get("ETA_API_MAX_MB", "2000")) * 1e6)
 CONEXOES = int(os.environ.get("ETA_API_CONEXOES", "8"))
-ERROS_400 = (catalogo.CatalogoError, clima.ClimaError, indices.IndiceError, tempo.TempoError,
+ERROS_400 = (acervo.AcervoError, catalogo.CatalogoError, clima.ClimaError, indices.IndiceError, tempo.TempoError,
              leitura.LeituraError, nst.SubsetError, nst.ConvertError)
 
 app = FastAPI(
@@ -92,7 +96,7 @@ def _estimativa(pedidos, area) -> dict:
                 locais += 1
                 if not local.tem_copia(a.href):
                     total += a.tamanho or 0
-            else:
+            elif m != "disco":  # o acervo em disco não lê nada do data.inpe.br
                 total += leitura.bytes_estimados(meta, sel, a.tamanho)
     return {"arquivos": arquivos, "copias_locais": locais, "bytes_a_ler": total,
             "limite_bytes": MAX_BYTES if MODO == "remoto" else None, "modo": MODO}
@@ -152,6 +156,7 @@ def _anos(periodo: str) -> tuple[str, str]:
 def raiz():
     return {
         "servico": "eta-clima-tools", "versao": __version__, "docs": "/docs", "modo": MODO,
+        "acervo": acervo.raiz(),
         "exemplos": [
             "/simulacoes?dominio=SAM-20&cenario=rcp85",
             "/simulacoes/SEB-05/Eta-HadGEM2-ES/rcp45/variaveis",

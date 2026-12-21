@@ -45,6 +45,29 @@ Antes de baixar, o espaço livre é conferido (com folga de 512 MB). Sem espaço
 quanto falta. Um download interrompido continua de onde parou (também depois de mover
 a pasta inteira), e o SHA-256 informado pelo catálogo é conferido no fim.
 
+## Uso interno no INPE: acervo em disco
+
+Nas máquinas do INPE os mesmos NetCDF já estão num disco compartilhado:
+`/pesq/dados/grpeta/Eta_CMIP5` no cluster e `/dados/grpeta/Eta_CMIP5` nas outras
+servidoras. Quando uma dessas pastas existe, a ferramenta monta o catálogo a partir dos
+arquivos do disco e lê direto deles: **nada é baixado**, não há cópia local nem limite
+de espaço, e o data.inpe.br não é consultado (funciona em nós sem internet). Os
+comandos são os mesmos; o `--modo` deixa de importar.
+
+```bash
+eta-clima acervo                    # pasta usada, simulações e arquivos encontrados
+eta-clima recorte -v pr -d SAM-20 -g Eta-BESM -c rcp45 -i 2071 -f 2099 --ponto -46.6 -23.5 -o saida/
+
+export ETA_CLIMA_ACERVO=/outra/pasta    # ou --acervo DIR: outra pasta com os NetCDF
+eta-clima recorte ... --acervo nenhum   # ignora o disco e lê do data.inpe.br
+```
+
+Os arquivos são achados pelo nome, no padrão do data.inpe.br
+(`pr_SAM-20_CCCma-CanESM2_rcp45_r1i1p1_INPE-Eta_v1_day_2071010100-2099123100.nc`), em
+qualquer subpasta. `eta-clima acervo` mostra os `.nc` fora do padrão, que ficam de fora.
+A lista de arquivos fica em cache por uma hora (`ETA_CLIMA_ACERVO_TTL`, em segundos);
+`eta-clima acervo --reindexar` varre de novo. A API HTTP usa o acervo do mesmo jeito.
+
 ## Instalação
 
 ```bash
