@@ -13,6 +13,7 @@
         --referencia 1981-2005 --freq sazonal --anomalia percentual --bbox -50 -25 -40 -15
     eta-clima baixar --var pr --dominio SAM-20 --simulacao Eta-BESM --cenario rcp45 --inicio 2071 --fim 2099
     eta-clima cache [--limpar] [--dados DIR]
+    eta-clima acervo [--acervo DIR] [--reindexar]
     eta-clima exemplos [comando]
 """
 from __future__ import annotations
@@ -23,10 +24,10 @@ import sys
 
 from netcdf_subset_tools import subset as nst
 
-from . import __version__, catalogo, clima, indices, leitura, local, recorte, servicos, tempo
+from . import __version__, acervo, catalogo, clima, indices, leitura, local, recorte, servicos, tempo
 from .leitura import Area
 
-ERROS = (catalogo.CatalogoError, clima.ClimaError, indices.IndiceError, leitura.LeituraError, local.DownloadError, tempo.TempoError,
+ERROS = (acervo.AcervoError, catalogo.CatalogoError, clima.ClimaError, indices.IndiceError, leitura.LeituraError, local.DownloadError, tempo.TempoError,
          nst.SubsetError, nst.ConvertError)
 
 
@@ -63,6 +64,9 @@ EXEMPLOS = {
         ("série de 1991 a 2050 num ponto, em CSV (junta o histórico com o RCP4.5)",
          "eta-clima recorte -v tas -d SAM-20 -g Eta-BESM -c rcp45 -i 1991 -f 2050 \\\n"
          "      --ponto -46.6 -23.5 -F csv -o saida/"),
+        ("no INPE, ignora o acervo em disco e lê do data.inpe.br",
+         "eta-clima recorte -v pr -d SAM-20 -g Eta-BESM -c rcp45 -i 2071-01-01 -f 2071-01-31 \\\n"
+         "      --bbox -50 -25 -40 -15 --acervo nenhum -o saida/"),
     ],
     "clima": [
         ("climatologia sazonal 2071-2099 e anomalia percentual contra 1981-2005, com mapas",
@@ -91,6 +95,12 @@ EXEMPLOS = {
     "baixar": [
         ("baixa antes (por exemplo, à noite) os arquivos de 2071-2099 para uma área de projeto",
          "eta-clima baixar -v pr -d SAM-20 -g Eta-MIROC5 -c rcp85 -i 2071 -f 2099 --dados /p/projetos/eta_dados"),
+    ],
+    "acervo": [
+        ("no cluster ou nas servidoras do INPE: mostra o acervo em disco que será lido",
+         "eta-clima acervo"),
+        ("varre a pasta de novo depois que chegaram arquivos novos", "eta-clima acervo --reindexar"),
+        ("acervo numa pasta fora do padrão", "eta-clima acervo --acervo /dados/grpeta/Eta_CMIP5"),
     ],
     "cache": [
         ("lista as cópias locais e o espaço livre", "eta-clima cache"),
@@ -136,7 +146,9 @@ def parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(
         prog="eta-clima", formatter_class=argparse.RawDescriptionHelpFormatter,
         description=("Extração das projeções do modelo Eta (CMIP5) do data.inpe.br, com leitura remota "
-                     "por blocos ou por cópia local do arquivo."),
+                     "por blocos ou por cópia local do arquivo. Nas máquinas do INPE com o acervo em "
+                     "disco (/pesq/dados/grpeta/Eta_CMIP5 ou /dados/grpeta/Eta_CMIP5), lê direto do "
+                     "disco, sem baixar (veja eta-clima acervo)."),
         epilog=("formatos de saída (-F em recorte, clima, indices e conjunto):\n" + _lista_formatos()))
     ap.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     sub = ap.add_subparsers(dest="cmd", required=True, metavar="<comando>",
@@ -235,6 +247,10 @@ def parser() -> argparse.ArgumentParser:
     p.add_argument("--limpar", action="store_true", help="apaga as cópias locais")
     p.add_argument("--limpar-metadados", action="store_true", help="apaga o cache de catálogo e índices")
 
+    p = sub.add_parser("acervo", help="acervo em disco do INPE: pasta, simulações e arquivos encontrados")
+    p.add_argument("--reindexar", action="store_true",
+                   help="varre a pasta de novo (a lista fica em cache por uma hora)")
+
     p = sub.add_parser("exemplos", help="exemplos de uso de todos os comandos (ou de um)",
                        formatter_class=argparse.RawDescriptionHelpFormatter,
                        description="Mostra exemplos prontos para copiar. Sem argumento, mostra todos.",
@@ -245,7 +261,13 @@ def parser() -> argparse.ArgumentParser:
     for nome, p in sub.choices.items():
         _exemplos(p, nome)
     for nome, p in sub.choices.items():
-        if nome not in ("catalogo", "variaveis", "exemplos"):
+        if nome != "exemplos":
+            p.add_argument("--acervo", metavar="DIR",
+                           help="pasta do acervo em disco com os NetCDF do data.inpe.br, lidos direto, sem "
+                                "baixar (padrão: $ETA_CLIMA_ACERVO, ou /pesq/dados/grpeta/Eta_CMIP5 ou "
+                                "/dados/grpeta/Eta_CMIP5 quando existem); 'nenhum' lê do data.inpe.br")
+    for nome, p in sub.choices.items():
+        if nome not in ("catalogo", "variaveis", "exemplos", "acervo"):
             p.add_argument("--dados", metavar="DIR",
                            help="pasta das cópias locais dos arquivos inteiros (padrão: $ETA_CLIMA_DADOS "
                                 "ou ~/.cache/eta_clima/arquivos)")
@@ -291,6 +313,9 @@ def cmd_info(a):
     print(f"blocos:      {meta.chunks}  ({meta.n_chunks} blocos, filtros {', '.join(meta.filters)})")
     print(f"calendário:  {leitura.calendario(meta)}  ({t[0]} a {t[-1]})")
     print(f"unidades:    {meta.attrs.get('units', '')}")
+    if acervo.em_disco(ativo.href):
+        print(f"acervo:      {ativo.href} (lido direto do disco, sem baixar)")
+        return 0
     sel, _ = leitura.selecao(meta, Area.ponto(*_centro(meta)))
     mb = leitura.bytes_estimados(meta, sel, ativo.tamanho) / 1e6
     print(f"série inteira num ponto, modo remoto: ~{mb:,.0f} MB "
@@ -345,6 +370,9 @@ def cmd_baixar(a):
     ativos = catalogo.arquivos(catalogo.itens(), a.var, a.dominio, a.gcm, a.cenario,
                                int(a.inicio[:4]), int(a.fim[:4]))
     for at in ativos:
+        if acervo.em_disco(at.href):
+            print(f"{at.href} (no acervo em disco: nada a baixar)")
+            continue
         print(local.baixar(at.href, tamanho=at.tamanho, sha256=at.sha256,
                            conexoes=a.conexoes, quiet=a.quiet))
     return 0
@@ -363,6 +391,30 @@ def cmd_cache(a):
     return 0
 
 
+def cmd_acervo(a):
+    pasta = acervo.raiz()
+    if pasta is None:
+        print("nenhum acervo em disco: os arquivos vêm do data.inpe.br "
+              f"(procurado em {', '.join(acervo.PADRAO)}; use --acervo DIR ou ETA_CLIMA_ACERVO)")
+        return 1
+    idx = acervo.indice(pasta, refazer=a.reindexar)
+    print(f"acervo: {pasta}")
+    print(f"{len(idx['arquivos'])} NetCDF no padrão do data.inpe.br "
+          f"({sum(n for _, n in idx['arquivos']) / 1e12:,.2f} TB)")
+    if idx["arquivos"]:
+        combos = catalogo.combinacoes(acervo.itens(pasta))
+        print(f"\n{'domínio':8} {'simulação':15} {'cenário':10} períodos (variáveis)")
+        for (d, g, c), its in sorted(combos.items()):
+            print(f"{d:8} {catalogo.simulacao(g):15} {c:10} "
+                  + ", ".join(f"{i.inicio}-{i.fim} ({len(i.ativos)})" for i in its))
+    ign = idx["ignorados"]
+    if ign:
+        print(f"\n{len(ign)} .nc fora do padrão (não entram no catálogo), por exemplo:")
+        for p in ign[:10]:
+            print(f"  {p}")
+    return 0
+
+
 def cmd_exemplos(a):
     cmds = [a.comando] if a.comando else list(EXEMPLOS)
     for c in cmds:
@@ -373,6 +425,8 @@ def cmd_exemplos(a):
 
 def main(argv=None) -> int:
     a = parser().parse_args(argv)
+    if getattr(a, "acervo", None):
+        acervo.usar(a.acervo)
     if getattr(a, "dados", None):
         local.DADOS_DIR = os.path.abspath(os.path.expanduser(a.dados))
     try:

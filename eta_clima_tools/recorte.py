@@ -6,7 +6,7 @@ import sys
 
 from netcdf_subset_tools import subset as nst
 
-from . import catalogo, leitura, local, tempo
+from . import acervo, catalogo, leitura, local, tempo
 from .leitura import Area, Parte
 
 
@@ -28,6 +28,9 @@ def planejar(variavel: str, dominio: str, gcm: str, cenario: str, inicio: str, f
         meta = leitura.carregar_meta(a.href, variavel)
         sel, new_lon = leitura.selecao(meta, area, inicio, fim)
         if meta.axes.get("T") in meta.dims and len(sel[meta.dims.index(meta.axes["T"])]) == 0:
+            continue
+        if acervo.em_disco(a.href):
+            plano.append((a, meta, sel, new_lon, "disco"))  # acervo em disco: lê direto, nada a baixar
             continue
         m = leitura.escolhe_modo(meta, sel, modo, local.tem_copia(a.href, pasta_local))
         if m == "local" and modo == "auto" and not local.cabe(a.href, a.tamanho, pasta_local):
@@ -58,12 +61,16 @@ def recortar(variavel: str, dominio: str, gcm: str, cenario: str, inicio: str, f
     modo: "remoto" (só os blocos necessários), "local" (baixa o arquivo inteiro e lê
     da cópia) ou "auto" (local quando a leitura tocaria mais de LIMITE_LOCAL dos
     blocos do arquivo, ou quando a cópia já existe; remoto se não houver espaço para
-    a cópia)."""
+    a cópia). Com o acervo em disco do INPE (acervo.py), os arquivos são lidos direto
+    do disco e o modo não se aplica."""
     log = log or (lambda msg: None if quiet else print(msg, file=sys.stderr))
     plano = planejar(variavel, dominio, gcm, cenario, inicio, fim, area, modo, itens, pasta_local)
     partes = []
     for a, meta, sel, new_lon, m in plano:
-        if m == "local":
+        if m == "disco":
+            log(f"{a.nome}: lido do acervo em disco ({os.path.dirname(a.href)})")
+            partes.append(Parte(meta, sel, new_lon, a.href))
+        elif m == "local":
             log(f"{a.nome}: modo local ({leitura.fracao_blocos(meta, sel):.0%} dos blocos)")
             caminho = local.baixar(a.href, tamanho=a.tamanho, sha256=a.sha256, pasta=pasta_local,
                                    conexoes=conexoes, quiet=quiet)

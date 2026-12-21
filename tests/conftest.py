@@ -86,6 +86,10 @@ class _Range(http.server.SimpleHTTPRequestHandler):
 @pytest.fixture(autouse=True)
 def cache_isolado(tmp_path, monkeypatch):
     monkeypatch.setattr(nst, "CACHE_DIR", str(tmp_path / "cache"))
+    # os testes não podem achar um acervo em disco da máquina (/dados/grpeta/...)
+    monkeypatch.setenv("ETA_CLIMA_ACERVO", "nenhum")
+    from eta_clima_tools import acervo
+    acervo.usar(None)
     nst._VALIDATORS.clear()
     yield
 
