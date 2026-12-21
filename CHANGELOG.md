@@ -1,5 +1,12 @@
 # Changelog
 
+## Em desenvolvimento
+
+- PNG com as cores e os níveis das figuras operacionais do SisMOM (as mesmas escalas do
+  sismom-subset): chuva diária e acumulada, temperatura (tas, tasmax, tasmin, ts), pressão ao
+  nível do mar, vento a 10 m e umidade específica, com a conversão de unidade feita pela
+  unidade do arquivo. Anomalias e as outras variáveis seguem com a escala automática.
+
 ## 0.1.3 (2026-12-21)
 
 - Uso interno no INPE: com o acervo em disco (`/pesq/dados/grpeta/Public/daily/CMIP5` no cluster,

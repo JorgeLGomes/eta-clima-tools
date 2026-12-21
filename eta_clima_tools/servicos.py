@@ -8,7 +8,7 @@ import tempfile
 
 from netcdf_subset_tools import subset as nst
 
-from . import __version__, catalogo, clima, recorte
+from . import __version__, catalogo, clima, figuras, recorte
 from .leitura import Area
 
 
@@ -61,7 +61,7 @@ def produto(variavel: str, dominio: str, gcm: str, cenario: str, periodo: str,
         out = [nc]
         outros = [f for f in formatos if f != "nc"]
         if outros:
-            out += nst.convert(nc, outros, out_dir=saida, var=variavel)
+            out += figuras.converter(nc, outros, out_dir=saida, var=variavel)
             if "nc" not in formatos:
                 os.remove(nc)
                 out.remove(nc)
@@ -118,7 +118,7 @@ def produto_indices(lista, dominio: str, gcm: str, cenario: str, periodo: str,
             out.append(nc)
             outros = [f for f in formatos if f != "nc"]
             if outros:
-                out += nst.convert(nc, outros, out_dir=saida, var=nome)
+                out += figuras.converter(nc, outros, out_dir=saida, var=nome)
                 if "nc" not in formatos:
                     os.remove(nc)
                     out.remove(nc)
@@ -218,7 +218,7 @@ def produto_conjunto(alvo: str, dominio: str, cenario: str, periodo: str, membro
     outros = [f for f in formatos if f != "nc"]
     if outros:
         for v in ds.data_vars:
-            out += nst.convert(nc, outros, out_dir=saida, var=v, base_name=f"{nome}_{v.split('_')[-1]}")
+            out += figuras.converter(nc, outros, out_dir=saida, var=v, base_name=f"{nome}_{v.split('_')[-1]}")
         if "nc" not in formatos:
             os.remove(nc)
             out.remove(nc)
